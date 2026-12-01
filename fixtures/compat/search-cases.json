@@ -1,0 +1,2167 @@
+[
+ {
+  "id": "stem-words",
+  "kind": "stem_table",
+  "description": "Основа слова (после приведения к верхнему регистру и замены Ё на Е). Для слов на -ОВ/-ЕВ в реальном индексе добавляются дополнительные основы, см. stem-surname-*. is_stop: основа входит в список стоп-слов и в индекс/запрос не попадает.",
+  "pairs": [
+   {
+    "word": "телефон",
+    "stem": "ТЕЛЕФОН",
+    "is_stop": false
+   },
+   {
+    "word": "телефона",
+    "stem": "ТЕЛЕФОН",
+    "is_stop": false
+   },
+   {
+    "word": "телефоны",
+    "stem": "ТЕЛЕФОН",
+    "is_stop": false
+   },
+   {
+    "word": "телефонов",
+    "stem": "ТЕЛЕФОН",
+    "is_stop": false
+   },
+   {
+    "word": "телефоном",
+    "stem": "ТЕЛЕФОН",
+    "is_stop": false
+   },
+   {
+    "word": "телефонах",
+    "stem": "ТЕЛЕФОН",
+    "is_stop": false
+   },
+   {
+    "word": "смартфон",
+    "stem": "СМАРТФОН",
+    "is_stop": false
+   },
+   {
+    "word": "смартфоны",
+    "stem": "СМАРТФОН",
+    "is_stop": false
+   },
+   {
+    "word": "красный",
+    "stem": "КРАСН",
+    "is_stop": false
+   },
+   {
+    "word": "красная",
+    "stem": "КРАСН",
+    "is_stop": false
+   },
+   {
+    "word": "красное",
+    "stem": "КРАСН",
+    "is_stop": false
+   },
+   {
+    "word": "красные",
+    "stem": "КРАСН",
+    "is_stop": false
+   },
+   {
+    "word": "красного",
+    "stem": "КРАСН",
+    "is_stop": false
+   },
+   {
+    "word": "красному",
+    "stem": "КРАСН",
+    "is_stop": false
+   },
+   {
+    "word": "красным",
+    "stem": "КРАСН",
+    "is_stop": false
+   },
+   {
+    "word": "красных",
+    "stem": "КРАСН",
+    "is_stop": false
+   },
+   {
+    "word": "синий",
+    "stem": "СИН",
+    "is_stop": false
+   },
+   {
+    "word": "синяя",
+    "stem": "СИН",
+    "is_stop": false
+   },
+   {
+    "word": "синее",
+    "stem": "СИН",
+    "is_stop": false
+   },
+   {
+    "word": "синие",
+    "stem": "СИН",
+    "is_stop": false
+   },
+   {
+    "word": "синего",
+    "stem": "СИН",
+    "is_stop": false
+   },
+   {
+    "word": "ноутбук",
+    "stem": "НОУТБУК",
+    "is_stop": false
+   },
+   {
+    "word": "ноутбуки",
+    "stem": "НОУТБУК",
+    "is_stop": false
+   },
+   {
+    "word": "ноутбука",
+    "stem": "НОУТБУК",
+    "is_stop": false
+   },
+   {
+    "word": "ноутбуков",
+    "stem": "НОУТБУК",
+    "is_stop": false
+   },
+   {
+    "word": "чайник",
+    "stem": "ЧАЙНИК",
+    "is_stop": false
+   },
+   {
+    "word": "чайники",
+    "stem": "ЧАЙНИК",
+    "is_stop": false
+   },
+   {
+    "word": "чайника",
+    "stem": "ЧАЙНИК",
+    "is_stop": false
+   },
+   {
+    "word": "куртка",
+    "stem": "КУРТК",
+    "is_stop": false
+   },
+   {
+    "word": "куртки",
+    "stem": "КУРТК",
+    "is_stop": false
+   },
+   {
+    "word": "куртку",
+    "stem": "КУРТК",
+    "is_stop": false
+   },
+   {
+    "word": "курткой",
+    "stem": "КУРТК",
+    "is_stop": false
+   },
+   {
+    "word": "курток",
+    "stem": "КУРТОК",
+    "is_stop": false
+   },
+   {
+    "word": "зимний",
+    "stem": "ЗИМН",
+    "is_stop": false
+   },
+   {
+    "word": "зимняя",
+    "stem": "ЗИМН",
+    "is_stop": false
+   },
+   {
+    "word": "зимние",
+    "stem": "ЗИМН",
+    "is_stop": false
+   },
+   {
+    "word": "зимней",
+    "stem": "ЗИМН",
+    "is_stop": false
+   },
+   {
+    "word": "мужской",
+    "stem": "МУЖСК",
+    "is_stop": false
+   },
+   {
+    "word": "мужские",
+    "stem": "МУЖСК",
+    "is_stop": false
+   },
+   {
+    "word": "мужская",
+    "stem": "МУЖСК",
+    "is_stop": false
+   },
+   {
+    "word": "мужского",
+    "stem": "МУЖСК",
+    "is_stop": false
+   },
+   {
+    "word": "женский",
+    "stem": "ЖЕНСК",
+    "is_stop": false
+   },
+   {
+    "word": "женские",
+    "stem": "ЖЕНСК",
+    "is_stop": false
+   },
+   {
+    "word": "женская",
+    "stem": "ЖЕНСК",
+    "is_stop": false
+   },
+   {
+    "word": "детский",
+    "stem": "ДЕТСК",
+    "is_stop": false
+   },
+   {
+    "word": "детские",
+    "stem": "ДЕТСК",
+    "is_stop": false
+   },
+   {
+    "word": "детская",
+    "stem": "ДЕТСК",
+    "is_stop": false
+   },
+   {
+    "word": "платье",
+    "stem": "ПЛАТ",
+    "is_stop": false
+   },
+   {
+    "word": "платья",
+    "stem": "ПЛАТ",
+    "is_stop": false
+   },
+   {
+    "word": "платьев",
+    "stem": "ПЛАТ",
+    "is_stop": false
+   },
+   {
+    "word": "платьями",
+    "stem": "ПЛАТ",
+    "is_stop": false
+   },
+   {
+    "word": "обувь",
+    "stem": "ОБУВ",
+    "is_stop": false
+   },
+   {
+    "word": "обуви",
+    "stem": "ОБУВ",
+    "is_stop": false
+   },
+   {
+    "word": "обувью",
+    "stem": "ОБУВ",
+    "is_stop": false
+   },
+   {
+    "word": "кроссовки",
+    "stem": "КРОССОВК",
+    "is_stop": false
+   },
+   {
+    "word": "кроссовок",
+    "stem": "КРОССОВОК",
+    "is_stop": false
+   },
+   {
+    "word": "кроссовкам",
+    "stem": "КРОССОВК",
+    "is_stop": false
+   },
+   {
+    "word": "стол",
+    "stem": "СТОЛ",
+    "is_stop": false
+   },
+   {
+    "word": "столы",
+    "stem": "СТОЛ",
+    "is_stop": false
+   },
+   {
+    "word": "стола",
+    "stem": "СТОЛ",
+    "is_stop": false
+   },
+   {
+    "word": "столов",
+    "stem": "СТОЛ",
+    "is_stop": false
+   },
+   {
+    "word": "стулья",
+    "stem": "СТУЛ",
+    "is_stop": false
+   },
+   {
+    "word": "стул",
+    "stem": "СТУЛ",
+    "is_stop": false
+   },
+   {
+    "word": "стульев",
+    "stem": "СТУЛ",
+    "is_stop": false
+   },
+   {
+    "word": "диван",
+    "stem": "ДИВА",
+    "is_stop": false
+   },
+   {
+    "word": "диваны",
+    "stem": "ДИВА",
+    "is_stop": false
+   },
+   {
+    "word": "дивана",
+    "stem": "ДИВА",
+    "is_stop": false
+   },
+   {
+    "word": "кровать",
+    "stem": "КРОВА",
+    "is_stop": false
+   },
+   {
+    "word": "кровати",
+    "stem": "КРОВАТ",
+    "is_stop": false
+   },
+   {
+    "word": "кроватей",
+    "stem": "КРОВАТ",
+    "is_stop": false
+   },
+   {
+    "word": "шкаф",
+    "stem": "ШКАФ",
+    "is_stop": false
+   },
+   {
+    "word": "шкафы",
+    "stem": "ШКАФ",
+    "is_stop": false
+   },
+   {
+    "word": "шкафа",
+    "stem": "ШКАФ",
+    "is_stop": false
+   },
+   {
+    "word": "шкафов",
+    "stem": "ШКАФ",
+    "is_stop": false
+   },
+   {
+    "word": "электрический",
+    "stem": "ЭЛЕКТРИЧЕСК",
+    "is_stop": false
+   },
+   {
+    "word": "электрическая",
+    "stem": "ЭЛЕКТРИЧЕСК",
+    "is_stop": false
+   },
+   {
+    "word": "электрические",
+    "stem": "ЭЛЕКТРИЧЕСК",
+    "is_stop": false
+   },
+   {
+    "word": "электрических",
+    "stem": "ЭЛЕКТРИЧЕСК",
+    "is_stop": false
+   },
+   {
+    "word": "беспроводной",
+    "stem": "БЕСПРОВОДН",
+    "is_stop": false
+   },
+   {
+    "word": "беспроводные",
+    "stem": "БЕСПРОВОДН",
+    "is_stop": false
+   },
+   {
+    "word": "беспроводная",
+    "stem": "БЕСПРОВОДН",
+    "is_stop": false
+   },
+   {
+    "word": "наушники",
+    "stem": "НАУШНИК",
+    "is_stop": false
+   },
+   {
+    "word": "наушников",
+    "stem": "НАУШНИК",
+    "is_stop": false
+   },
+   {
+    "word": "наушниками",
+    "stem": "НАУШНИК",
+    "is_stop": false
+   },
+   {
+    "word": "наушнику",
+    "stem": "НАУШНИК",
+    "is_stop": false
+   },
+   {
+    "word": "купить",
+    "stem": "КУП",
+    "is_stop": false
+   },
+   {
+    "word": "покупка",
+    "stem": "ПОКУПК",
+    "is_stop": false
+   },
+   {
+    "word": "покупки",
+    "stem": "ПОКУПК",
+    "is_stop": false
+   },
+   {
+    "word": "покупок",
+    "stem": "ПОКУПОК",
+    "is_stop": false
+   },
+   {
+    "word": "покупаю",
+    "stem": "ПОКУПА",
+    "is_stop": false
+   },
+   {
+    "word": "покупать",
+    "stem": "ПОКУПА",
+    "is_stop": false
+   },
+   {
+    "word": "покупает",
+    "stem": "ПОКУПА",
+    "is_stop": false
+   },
+   {
+    "word": "покупают",
+    "stem": "ПОКУПА",
+    "is_stop": false
+   },
+   {
+    "word": "купил",
+    "stem": "КУП",
+    "is_stop": false
+   },
+   {
+    "word": "купила",
+    "stem": "КУП",
+    "is_stop": false
+   },
+   {
+    "word": "быстрый",
+    "stem": "БЫСТР",
+    "is_stop": false
+   },
+   {
+    "word": "быстрая",
+    "stem": "БЫСТР",
+    "is_stop": false
+   },
+   {
+    "word": "быстрее",
+    "stem": "БЫСТР",
+    "is_stop": false
+   },
+   {
+    "word": "быстрейший",
+    "stem": "БЫСТР",
+    "is_stop": false
+   },
+   {
+    "word": "доставка",
+    "stem": "ДОСТАВК",
+    "is_stop": false
+   },
+   {
+    "word": "доставки",
+    "stem": "ДОСТАВК",
+    "is_stop": false
+   },
+   {
+    "word": "доставку",
+    "stem": "ДОСТАВК",
+    "is_stop": false
+   },
+   {
+    "word": "доставкой",
+    "stem": "ДОСТАВК",
+    "is_stop": false
+   },
+   {
+    "word": "доставке",
+    "stem": "ДОСТАВК",
+    "is_stop": false
+   },
+   {
+    "word": "оплата",
+    "stem": "ОПЛАТ",
+    "is_stop": false
+   },
+   {
+    "word": "оплаты",
+    "stem": "ОПЛАТ",
+    "is_stop": false
+   },
+   {
+    "word": "оплату",
+    "stem": "ОПЛАТ",
+    "is_stop": false
+   },
+   {
+    "word": "оплатой",
+    "stem": "ОПЛАТ",
+    "is_stop": false
+   },
+   {
+    "word": "цена",
+    "stem": "ЦЕН",
+    "is_stop": false
+   },
+   {
+    "word": "цены",
+    "stem": "ЦЕН",
+    "is_stop": false
+   },
+   {
+    "word": "цену",
+    "stem": "ЦЕН",
+    "is_stop": false
+   },
+   {
+    "word": "ценой",
+    "stem": "ЦЕН",
+    "is_stop": false
+   },
+   {
+    "word": "ценах",
+    "stem": "ЦЕН",
+    "is_stop": false
+   },
+   {
+    "word": "стоимость",
+    "stem": "СТОИМОСТ",
+    "is_stop": false
+   },
+   {
+    "word": "стоимости",
+    "stem": "СТОИМОСТ",
+    "is_stop": false
+   },
+   {
+    "word": "стоимостью",
+    "stem": "СТОИМОСТ",
+    "is_stop": false
+   },
+   {
+    "word": "скидка",
+    "stem": "СКИДК",
+    "is_stop": false
+   },
+   {
+    "word": "скидки",
+    "stem": "СКИДК",
+    "is_stop": false
+   },
+   {
+    "word": "скидку",
+    "stem": "СКИДК",
+    "is_stop": false
+   },
+   {
+    "word": "скидок",
+    "stem": "СКИДОК",
+    "is_stop": false
+   },
+   {
+    "word": "скидками",
+    "stem": "СКИДК",
+    "is_stop": false
+   },
+   {
+    "word": "ёлка",
+    "stem": "ЕЛК",
+    "is_stop": false
+   },
+   {
+    "word": "елка",
+    "stem": "ЕЛК",
+    "is_stop": false
+   },
+   {
+    "word": "ёлки",
+    "stem": "ЕЛК",
+    "is_stop": false
+   },
+   {
+    "word": "ёж",
+    "stem": "ЕЖ",
+    "is_stop": false
+   },
+   {
+    "word": "ежи",
+    "stem": "ЕЖ",
+    "is_stop": false
+   },
+   {
+    "word": "белый",
+    "stem": "БЕЛ",
+    "is_stop": false
+   },
+   {
+    "word": "белая",
+    "stem": "БЕЛ",
+    "is_stop": false
+   },
+   {
+    "word": "белое",
+    "stem": "БЕЛ",
+    "is_stop": false
+   },
+   {
+    "word": "белые",
+    "stem": "БЕЛ",
+    "is_stop": false
+   },
+   {
+    "word": "чёрный",
+    "stem": "ЧЕРН",
+    "is_stop": false
+   },
+   {
+    "word": "черный",
+    "stem": "ЧЕРН",
+    "is_stop": false
+   },
+   {
+    "word": "чёрная",
+    "stem": "ЧЕРН",
+    "is_stop": false
+   },
+   {
+    "word": "чёрные",
+    "stem": "ЧЕРН",
+    "is_stop": false
+   },
+   {
+    "word": "молоко",
+    "stem": "МОЛОК",
+    "is_stop": false
+   },
+   {
+    "word": "молока",
+    "stem": "МОЛОК",
+    "is_stop": false
+   },
+   {
+    "word": "молоку",
+    "stem": "МОЛОК",
+    "is_stop": false
+   },
+   {
+    "word": "молоком",
+    "stem": "МОЛОК",
+    "is_stop": false
+   },
+   {
+    "word": "молоке",
+    "stem": "МОЛОК",
+    "is_stop": false
+   },
+   {
+    "word": "сыр",
+    "stem": "СЫР",
+    "is_stop": false
+   },
+   {
+    "word": "сыры",
+    "stem": "СЫР",
+    "is_stop": false
+   },
+   {
+    "word": "сыра",
+    "stem": "СЫР",
+    "is_stop": false
+   },
+   {
+    "word": "сыров",
+    "stem": "СЫР",
+    "is_stop": false
+   },
+   {
+    "word": "хлеб",
+    "stem": "ХЛЕБ",
+    "is_stop": false
+   },
+   {
+    "word": "хлеба",
+    "stem": "ХЛЕБ",
+    "is_stop": false
+   },
+   {
+    "word": "хлебу",
+    "stem": "ХЛЕБ",
+    "is_stop": false
+   },
+   {
+    "word": "хлебом",
+    "stem": "ХЛЕБ",
+    "is_stop": false
+   },
+   {
+    "word": "книга",
+    "stem": "КНИГ",
+    "is_stop": false
+   },
+   {
+    "word": "книги",
+    "stem": "КНИГ",
+    "is_stop": false
+   },
+   {
+    "word": "книгу",
+    "stem": "КНИГ",
+    "is_stop": false
+   },
+   {
+    "word": "книгой",
+    "stem": "КНИГ",
+    "is_stop": false
+   },
+   {
+    "word": "книг",
+    "stem": "КНИГ",
+    "is_stop": false
+   },
+   {
+    "word": "книгам",
+    "stem": "КНИГ",
+    "is_stop": false
+   },
+   {
+    "word": "книгами",
+    "stem": "КНИГ",
+    "is_stop": false
+   },
+   {
+    "word": "книгах",
+    "stem": "КНИГ",
+    "is_stop": false
+   },
+   {
+    "word": "большой",
+    "stem": "БОЛЬШ",
+    "is_stop": false
+   },
+   {
+    "word": "большая",
+    "stem": "БОЛЬШ",
+    "is_stop": false
+   },
+   {
+    "word": "большое",
+    "stem": "БОЛЬШ",
+    "is_stop": false
+   },
+   {
+    "word": "большие",
+    "stem": "БОЛЬШ",
+    "is_stop": false
+   },
+   {
+    "word": "большого",
+    "stem": "БОЛЬШ",
+    "is_stop": false
+   },
+   {
+    "word": "маленький",
+    "stem": "МАЛЕНЬК",
+    "is_stop": false
+   },
+   {
+    "word": "маленькая",
+    "stem": "МАЛЕНЬК",
+    "is_stop": false
+   },
+   {
+    "word": "маленькие",
+    "stem": "МАЛЕНЬК",
+    "is_stop": false
+   },
+   {
+    "word": "работа",
+    "stem": "РАБОТ",
+    "is_stop": false
+   },
+   {
+    "word": "работы",
+    "stem": "РАБОТ",
+    "is_stop": false
+   },
+   {
+    "word": "работу",
+    "stem": "РАБОТ",
+    "is_stop": false
+   },
+   {
+    "word": "работой",
+    "stem": "РАБОТ",
+    "is_stop": false
+   },
+   {
+    "word": "работе",
+    "stem": "РАБОТ",
+    "is_stop": false
+   },
+   {
+    "word": "работ",
+    "stem": "РАБОТ",
+    "is_stop": false
+   },
+   {
+    "word": "работам",
+    "stem": "РАБОТ",
+    "is_stop": false
+   },
+   {
+    "word": "работами",
+    "stem": "РАБОТ",
+    "is_stop": false
+   },
+   {
+    "word": "работать",
+    "stem": "РАБОТА",
+    "is_stop": false
+   },
+   {
+    "word": "работает",
+    "stem": "РАБОТА",
+    "is_stop": false
+   },
+   {
+    "word": "работают",
+    "stem": "РАБОТА",
+    "is_stop": false
+   },
+   {
+    "word": "работал",
+    "stem": "РАБОТА",
+    "is_stop": false
+   },
+   {
+    "word": "компьютер",
+    "stem": "КОМПЬЮТЕР",
+    "is_stop": false
+   },
+   {
+    "word": "компьютеры",
+    "stem": "КОМПЬЮТЕР",
+    "is_stop": false
+   },
+   {
+    "word": "компьютера",
+    "stem": "КОМПЬЮТЕР",
+    "is_stop": false
+   },
+   {
+    "word": "компьютеров",
+    "stem": "КОМПЬЮТЕР",
+    "is_stop": false
+   },
+   {
+    "word": "компьютеру",
+    "stem": "КОМПЬЮТЕР",
+    "is_stop": false
+   },
+   {
+    "word": "компьютером",
+    "stem": "КОМПЬЮТЕР",
+    "is_stop": false
+   },
+   {
+    "word": "принтер",
+    "stem": "ПРИНТЕР",
+    "is_stop": false
+   },
+   {
+    "word": "принтеры",
+    "stem": "ПРИНТЕР",
+    "is_stop": false
+   },
+   {
+    "word": "принтера",
+    "stem": "ПРИНТЕР",
+    "is_stop": false
+   },
+   {
+    "word": "принтеров",
+    "stem": "ПРИНТЕР",
+    "is_stop": false
+   },
+   {
+    "word": "вода",
+    "stem": "ВОД",
+    "is_stop": false
+   },
+   {
+    "word": "воды",
+    "stem": "ВОД",
+    "is_stop": false
+   },
+   {
+    "word": "воду",
+    "stem": "ВОД",
+    "is_stop": false
+   },
+   {
+    "word": "водой",
+    "stem": "ВОД",
+    "is_stop": false
+   },
+   {
+    "word": "воде",
+    "stem": "ВОД",
+    "is_stop": false
+   },
+   {
+    "word": "вод",
+    "stem": "ВОД",
+    "is_stop": false
+   },
+   {
+    "word": "водам",
+    "stem": "ВОД",
+    "is_stop": false
+   },
+   {
+    "word": "водами",
+    "stem": "ВОД",
+    "is_stop": false
+   },
+   {
+    "word": "водах",
+    "stem": "ВОД",
+    "is_stop": false
+   },
+   {
+    "word": "окно",
+    "stem": "ОКН",
+    "is_stop": false
+   },
+   {
+    "word": "окна",
+    "stem": "ОКН",
+    "is_stop": false
+   },
+   {
+    "word": "окон",
+    "stem": "ОКОН",
+    "is_stop": false
+   },
+   {
+    "word": "окнам",
+    "stem": "ОКН",
+    "is_stop": false
+   },
+   {
+    "word": "окнами",
+    "stem": "ОКН",
+    "is_stop": false
+   },
+   {
+    "word": "окне",
+    "stem": "ОКН",
+    "is_stop": false
+   },
+   {
+    "word": "дом",
+    "stem": "ДОМ",
+    "is_stop": false
+   },
+   {
+    "word": "дома",
+    "stem": "ДОМ",
+    "is_stop": false
+   },
+   {
+    "word": "домов",
+    "stem": "ДОМ",
+    "is_stop": false
+   },
+   {
+    "word": "дому",
+    "stem": "ДОМ",
+    "is_stop": false
+   },
+   {
+    "word": "домом",
+    "stem": "ДОМ",
+    "is_stop": false
+   },
+   {
+    "word": "доме",
+    "stem": "ДОМ",
+    "is_stop": false
+   },
+   {
+    "word": "дома",
+    "stem": "ДОМ",
+    "is_stop": false
+   },
+   {
+    "word": "домам",
+    "stem": "ДОМ",
+    "is_stop": false
+   },
+   {
+    "word": "домами",
+    "stem": "ДОМ",
+    "is_stop": false
+   },
+   {
+    "word": "газ",
+    "stem": "ГАЗ",
+    "is_stop": false
+   },
+   {
+    "word": "газа",
+    "stem": "ГАЗ",
+    "is_stop": false
+   },
+   {
+    "word": "газу",
+    "stem": "ГАЗ",
+    "is_stop": false
+   },
+   {
+    "word": "газом",
+    "stem": "ГАЗ",
+    "is_stop": false
+   },
+   {
+    "word": "газе",
+    "stem": "ГАЗ",
+    "is_stop": false
+   },
+   {
+    "word": "гранат",
+    "stem": "ГРАНАТ",
+    "is_stop": false
+   },
+   {
+    "word": "гранит",
+    "stem": "ГРАНИТ",
+    "is_stop": false
+   },
+   {
+    "word": "терминал",
+    "stem": "ТЕРМИНАЛ",
+    "is_stop": false
+   },
+   {
+    "word": "рукав",
+    "stem": "РУКАВ",
+    "is_stop": false
+   },
+   {
+    "word": "приём",
+    "stem": "ПРИЕМ",
+    "is_stop": false
+   },
+   {
+    "word": "прием",
+    "stem": "ПРИЕМ",
+    "is_stop": false
+   },
+   {
+    "word": "охрана",
+    "stem": "ОХРАН",
+    "is_stop": false
+   },
+   {
+    "word": "охраны",
+    "stem": "ОХРАН",
+    "is_stop": false
+   },
+   {
+    "word": "зажим",
+    "stem": "ЗАЖИМ",
+    "is_stop": false
+   },
+   {
+    "word": "меню",
+    "stem": "МЕНЮ",
+    "is_stop": false
+   },
+   {
+    "word": "быль",
+    "stem": "БЫЛЬ",
+    "is_stop": false
+   },
+   {
+    "word": "без",
+    "stem": "БЕЗ",
+    "is_stop": true
+   },
+   {
+    "word": "бы",
+    "stem": "БЫ",
+    "is_stop": true
+   },
+   {
+    "word": "был",
+    "stem": "БЫЛ",
+    "is_stop": true
+   },
+   {
+    "word": "вот",
+    "stem": "ВОТ",
+    "is_stop": true
+   },
+   {
+    "word": "все",
+    "stem": "ВСЕ",
+    "is_stop": true
+   },
+   {
+    "word": "где",
+    "stem": "ГДЕ",
+    "is_stop": true
+   },
+   {
+    "word": "для",
+    "stem": "ДЛЯ",
+    "is_stop": true
+   },
+   {
+    "word": "если",
+    "stem": "ЕСЛ",
+    "is_stop": true
+   },
+   {
+    "word": "есть",
+    "stem": "ЕСТ",
+    "is_stop": true
+   },
+   {
+    "word": "еще",
+    "stem": "ЕЩ",
+    "is_stop": true
+   },
+   {
+    "word": "или",
+    "stem": "ИЛИ",
+    "is_stop": true
+   },
+   {
+    "word": "как",
+    "stem": "КАК",
+    "is_stop": true
+   },
+   {
+    "word": "когда",
+    "stem": "КОГД",
+    "is_stop": true
+   },
+   {
+    "word": "нет",
+    "stem": "НЕТ",
+    "is_stop": true
+   },
+   {
+    "word": "они",
+    "stem": "ОН",
+    "is_stop": true
+   },
+   {
+    "word": "очень",
+    "stem": "ОЧЕН",
+    "is_stop": true
+   },
+   {
+    "word": "при",
+    "stem": "ПРИ",
+    "is_stop": true
+   },
+   {
+    "word": "про",
+    "stem": "ПРО",
+    "is_stop": true
+   },
+   {
+    "word": "так",
+    "stem": "ТАК",
+    "is_stop": true
+   },
+   {
+    "word": "там",
+    "stem": "ТАМ",
+    "is_stop": true
+   },
+   {
+    "word": "тоже",
+    "stem": "ТОЖ",
+    "is_stop": true
+   },
+   {
+    "word": "только",
+    "stem": "ТОЛЬК",
+    "is_stop": true
+   },
+   {
+    "word": "тут",
+    "stem": "ТУТ",
+    "is_stop": true
+   },
+   {
+    "word": "что",
+    "stem": "ЧТО",
+    "is_stop": true
+   },
+   {
+    "word": "чтобы",
+    "stem": "ЧТОБ",
+    "is_stop": true
+   },
+   {
+    "word": "этот",
+    "stem": "ЭТОТ",
+    "is_stop": true
+   },
+   {
+    "word": "Иванов",
+    "stem": "ИВАН",
+    "is_stop": false
+   },
+   {
+    "word": "Иванова",
+    "stem": "ИВАНОВ",
+    "is_stop": false
+   },
+   {
+    "word": "Иванову",
+    "stem": "ИВАНОВ",
+    "is_stop": false
+   },
+   {
+    "word": "Петров",
+    "stem": "ПЕТР",
+    "is_stop": false
+   },
+   {
+    "word": "Петрова",
+    "stem": "ПЕТРОВ",
+    "is_stop": false
+   },
+   {
+    "word": "Смирнов",
+    "stem": "СМИРН",
+    "is_stop": false
+   },
+   {
+    "word": "Смирнова",
+    "stem": "СМИРНОВ",
+    "is_stop": false
+   },
+   {
+    "word": "Кузнецов",
+    "stem": "КУЗНЕЦ",
+    "is_stop": false
+   },
+   {
+    "word": "Кузнецова",
+    "stem": "КУЗНЕЦОВ",
+    "is_stop": false
+   },
+   {
+    "word": "бренд",
+    "stem": "БРЕНД",
+    "is_stop": false
+   },
+   {
+    "word": "бренды",
+    "stem": "БРЕНД",
+    "is_stop": false
+   },
+   {
+    "word": "бренда",
+    "stem": "БРЕНД",
+    "is_stop": false
+   },
+   {
+    "word": "брендов",
+    "stem": "БРЕНД",
+    "is_stop": false
+   },
+   {
+    "word": "samsung",
+    "stem": "SAMSUNG",
+    "is_stop": false
+   },
+   {
+    "word": "apple",
+    "stem": "APPLE",
+    "is_stop": false
+   },
+   {
+    "word": "iphone",
+    "stem": "IPHONE",
+    "is_stop": false
+   },
+   {
+    "word": "сто",
+    "stem": "СТО",
+    "is_stop": false
+   },
+   {
+    "word": "пятьсот",
+    "stem": "ПЯТЬСОТ",
+    "is_stop": false
+   },
+   {
+    "word": "тысяча",
+    "stem": "ТЫСЯЧ",
+    "is_stop": false
+   },
+   {
+    "word": "тысячи",
+    "stem": "ТЫСЯЧ",
+    "is_stop": false
+   },
+   {
+    "word": "ремонт",
+    "stem": "РЕМОНТ",
+    "is_stop": false
+   },
+   {
+    "word": "ремонты",
+    "stem": "РЕМОНТ",
+    "is_stop": false
+   },
+   {
+    "word": "ремонта",
+    "stem": "РЕМОНТ",
+    "is_stop": false
+   },
+   {
+    "word": "ремонтов",
+    "stem": "РЕМОНТ",
+    "is_stop": false
+   },
+   {
+    "word": "ремонтный",
+    "stem": "РЕМОНТН",
+    "is_stop": false
+   },
+   {
+    "word": "ремонтная",
+    "stem": "РЕМОНТН",
+    "is_stop": false
+   },
+   {
+    "word": "свобода",
+    "stem": "СВОБОД",
+    "is_stop": false
+   },
+   {
+    "word": "свободы",
+    "stem": "СВОБОД",
+    "is_stop": false
+   },
+   {
+    "word": "свободу",
+    "stem": "СВОБОД",
+    "is_stop": false
+   },
+   {
+    "word": "свободой",
+    "stem": "СВОБОД",
+    "is_stop": false
+   },
+   {
+    "word": "скорость",
+    "stem": "СКОРОСТ",
+    "is_stop": false
+   },
+   {
+    "word": "скорости",
+    "stem": "СКОРОСТ",
+    "is_stop": false
+   },
+   {
+    "word": "скоростью",
+    "stem": "СКОРОСТ",
+    "is_stop": false
+   },
+   {
+    "word": "новость",
+    "stem": "НОВОСТ",
+    "is_stop": false
+   },
+   {
+    "word": "новости",
+    "stem": "НОВОСТ",
+    "is_stop": false
+   },
+   {
+    "word": "новостей",
+    "stem": "НОВОСТ",
+    "is_stop": false
+   },
+   {
+    "word": "новостью",
+    "stem": "НОВОСТ",
+    "is_stop": false
+   },
+   {
+    "word": "красивейший",
+    "stem": "КРАСИВ",
+    "is_stop": false
+   },
+   {
+    "word": "красивейшая",
+    "stem": "КРАСИВ",
+    "is_stop": false
+   },
+   {
+    "word": "красивее",
+    "stem": "КРАСИВ",
+    "is_stop": false
+   },
+   {
+    "word": "лучший",
+    "stem": "ЛУЧШ",
+    "is_stop": false
+   },
+   {
+    "word": "лучшая",
+    "stem": "ЛУЧШ",
+    "is_stop": false
+   },
+   {
+    "word": "лучше",
+    "stem": "ЛУЧШ",
+    "is_stop": false
+   },
+   {
+    "word": "читающий",
+    "stem": "ЧИТА",
+    "is_stop": false
+   },
+   {
+    "word": "читающая",
+    "stem": "ЧИТА",
+    "is_stop": false
+   },
+   {
+    "word": "читающие",
+    "stem": "ЧИТА",
+    "is_stop": false
+   },
+   {
+    "word": "читавший",
+    "stem": "ЧИТА",
+    "is_stop": false
+   },
+   {
+    "word": "прочитавшись",
+    "stem": "ПРОЧИТА",
+    "is_stop": false
+   },
+   {
+    "word": "читаясь",
+    "stem": "ЧИТ",
+    "is_stop": false
+   },
+   {
+    "word": "читаемый",
+    "stem": "ЧИТА",
+    "is_stop": false
+   },
+   {
+    "word": "говорить",
+    "stem": "ГОВОР",
+    "is_stop": false
+   },
+   {
+    "word": "говорит",
+    "stem": "ГОВОР",
+    "is_stop": false
+   },
+   {
+    "word": "говорят",
+    "stem": "ГОВОР",
+    "is_stop": false
+   },
+   {
+    "word": "говорил",
+    "stem": "ГОВОР",
+    "is_stop": false
+   },
+   {
+    "word": "говорила",
+    "stem": "ГОВОР",
+    "is_stop": false
+   },
+   {
+    "word": "говорили",
+    "stem": "ГОВОР",
+    "is_stop": false
+   },
+   {
+    "word": "говорите",
+    "stem": "ГОВОР",
+    "is_stop": false
+   },
+   {
+    "word": "говоря",
+    "stem": "ГОВОР",
+    "is_stop": false
+   },
+   {
+    "word": "делать",
+    "stem": "ДЕЛА",
+    "is_stop": false
+   },
+   {
+    "word": "делает",
+    "stem": "ДЕЛА",
+    "is_stop": false
+   },
+   {
+    "word": "делают",
+    "stem": "ДЕЛА",
+    "is_stop": false
+   },
+   {
+    "word": "делал",
+    "stem": "ДЕЛА",
+    "is_stop": false
+   },
+   {
+    "word": "делала",
+    "stem": "ДЕЛА",
+    "is_stop": false
+   },
+   {
+    "word": "делали",
+    "stem": "ДЕЛА",
+    "is_stop": false
+   },
+   {
+    "word": "делайте",
+    "stem": "ДЕЛА",
+    "is_stop": false
+   },
+   {
+    "word": "большим",
+    "stem": "БОЛЬШ",
+    "is_stop": false
+   },
+   {
+    "word": "большими",
+    "stem": "БОЛЬШ",
+    "is_stop": false
+   },
+   {
+    "word": "больших",
+    "stem": "БОЛЬШ",
+    "is_stop": false
+   },
+   {
+    "word": "большому",
+    "stem": "БОЛЬШ",
+    "is_stop": false
+   },
+   {
+    "word": "большой",
+    "stem": "БОЛЬШ",
+    "is_stop": false
+   },
+   {
+    "word": "ночной",
+    "stem": "НОЧН",
+    "is_stop": false
+   },
+   {
+    "word": "ночная",
+    "stem": "НОЧН",
+    "is_stop": false
+   },
+   {
+    "word": "ночные",
+    "stem": "НОЧН",
+    "is_stop": false
+   },
+   {
+    "word": "ночного",
+    "stem": "НОЧН",
+    "is_stop": false
+   },
+   {
+    "word": "ночному",
+    "stem": "НОЧН",
+    "is_stop": false
+   },
+   {
+    "word": "земля",
+    "stem": "ЗЕМЛ",
+    "is_stop": false
+   },
+   {
+    "word": "земли",
+    "stem": "ЗЕМЛ",
+    "is_stop": false
+   },
+   {
+    "word": "землю",
+    "stem": "ЗЕМЛ",
+    "is_stop": false
+   },
+   {
+    "word": "землёй",
+    "stem": "ЗЕМЛ",
+    "is_stop": false
+   },
+   {
+    "word": "землей",
+    "stem": "ЗЕМЛ",
+    "is_stop": false
+   },
+   {
+    "word": "земель",
+    "stem": "ЗЕМЕЛ",
+    "is_stop": false
+   },
+   {
+    "word": "землям",
+    "stem": "ЗЕМЛ",
+    "is_stop": false
+   },
+   {
+    "word": "неделя",
+    "stem": "НЕДЕЛ",
+    "is_stop": false
+   },
+   {
+    "word": "недели",
+    "stem": "НЕДЕЛ",
+    "is_stop": false
+   },
+   {
+    "word": "неделю",
+    "stem": "НЕДЕЛ",
+    "is_stop": false
+   },
+   {
+    "word": "неделей",
+    "stem": "НЕДЕЛ",
+    "is_stop": false
+   },
+   {
+    "word": "недель",
+    "stem": "НЕДЕЛ",
+    "is_stop": false
+   },
+   {
+    "word": "неделям",
+    "stem": "НЕДЕЛ",
+    "is_stop": false
+   },
+   {
+    "word": "эксперимент",
+    "stem": "ЭКСПЕРИМЕНТ",
+    "is_stop": false
+   },
+   {
+    "word": "эксперименты",
+    "stem": "ЭКСПЕРИМЕНТ",
+    "is_stop": false
+   },
+   {
+    "word": "эксперимента",
+    "stem": "ЭКСПЕРИМЕНТ",
+    "is_stop": false
+   },
+   {
+    "word": "экспериментов",
+    "stem": "ЭКСПЕРИМЕНТ",
+    "is_stop": false
+   },
+   {
+    "word": "экспериментальный",
+    "stem": "ЭКСПЕРИМЕНТАЛЬН",
+    "is_stop": false
+   },
+   {
+    "word": "ставка",
+    "stem": "СТАВК",
+    "is_stop": false
+   },
+   {
+    "word": "ставки",
+    "stem": "СТАВК",
+    "is_stop": false
+   },
+   {
+    "word": "ставку",
+    "stem": "СТАВК",
+    "is_stop": false
+   },
+   {
+    "word": "ставкой",
+    "stem": "СТАВК",
+    "is_stop": false
+   },
+   {
+    "word": "ставок",
+    "stem": "СТАВОК",
+    "is_stop": false
+   },
+   {
+    "word": "пара",
+    "stem": "ПАР",
+    "is_stop": false
+   },
+   {
+    "word": "пары",
+    "stem": "ПАР",
+    "is_stop": false
+   },
+   {
+    "word": "пару",
+    "stem": "ПАР",
+    "is_stop": false
+   },
+   {
+    "word": "парой",
+    "stem": "ПАР",
+    "is_stop": false
+   },
+   {
+    "word": "пар",
+    "stem": "ПАР",
+    "is_stop": false
+   },
+   {
+    "word": "парам",
+    "stem": "ПАР",
+    "is_stop": false
+   }
+  ]
+ },
+ {
+  "id": "index-texts",
+  "kind": "text_to_stems",
+  "description": "Текст -> набор основ со счётчиками (как при индексации и при разборе запроса). Порядок ключей — порядок первого появления. Латиница не стеммится (только верхний регистр). Дефис внутри слова — часть слова. Слова короче 2 символов после основы отбрасываются.",
+  "items": [
+   {
+    "text": "Красные телефоны Samsung",
+    "stems": {
+     "КРАСН": 1,
+     "ТЕЛЕФОН": 1,
+     "SAMSUNG": 1
+    }
+   },
+   {
+    "text": "тёмно-синий чайник",
+    "stems": {
+     "ТЕМНО-СИН": 1,
+     "ЧАЙНИК": 1
+    }
+   },
+   {
+    "text": "Куртки зимние, мужские!",
+    "stems": {
+     "КУРТК": 1,
+     "ЗИМН": 1,
+     "МУЖСК": 1
+    }
+   },
+   {
+    "text": "wireless headphones",
+    "stems": {
+     "WIRELESS": 1,
+     "HEADPHONES": 1
+    }
+   },
+   {
+    "text": "running shoes",
+    "stems": {
+     "RUNNING": 1,
+     "SHOES": 1
+    }
+   },
+   {
+    "text": "iPhone 15 Pro",
+    "stems": {
+     "IPHONE": 1,
+     "15": 1,
+     "PRO": 1
+    }
+   },
+   {
+    "text": "ё Ё елка",
+    "stems": {
+     "ЕЛК": 1
+    }
+   },
+   {
+    "text": "Иванов и Петров",
+    "stems": {
+     "ИВАНОВ": 1,
+     "ИВАН": 1,
+     "ИВА": 1,
+     "ПЕТРОВ": 1,
+     "ПЕТР": 2
+    }
+   },
+   {
+    "text": "а я в с",
+    "stems": []
+   },
+   {
+    "text": "телефонов",
+    "stems": {
+     "ТЕЛЕФОНОВ": 1,
+     "ТЕЛЕФОН": 2
+    }
+   },
+   {
+    "text": "ноутбук 15.6 дюймов",
+    "stems": {
+     "НОУТБУК": 1,
+     "15": 1,
+     "ДЮЙМОВ": 1,
+     "ДЮЙМ": 2
+    }
+   },
+   {
+    "text": "SKU-12345",
+    "stems": {
+     "SKU-12345": 1
+    }
+   },
+   {
+    "text": "a/b",
+    "stems": []
+   },
+   {
+    "text": "Привет, мир! Это тест. Работает?",
+    "stems": {
+     "ПРИВЕТ": 1,
+     "МИР": 1,
+     "ТЕСТ": 1,
+     "РАБОТА": 1
+    }
+   },
+   {
+    "text": "коровы",
+    "stems": {
+     "КОРОВ": 1
+    }
+   },
+   {
+    "text": "Один и тот же телефон, телефоны, телефона",
+    "stems": {
+     "ОДИН": 1,
+     "ТОТ": 1,
+     "ТЕЛЕФОН": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "query-parse",
+  "kind": "query_normalize",
+  "description": "Запрос -> логическое выражение. Каждое слово заменяется группой основ (в скобках, ИЛИ между основами одного слова), слова в кавычках остаются как есть (поиск подстроки без стемминга). && = И, || = ИЛИ, ! = НЕ. Стоп-слова (в т.ч. по ошибке пустого запроса) выбрасываются; если остались только они - ошибка 3. normalized: после замены слов на основы; слова в кавычках показаны как <фраза N>.",
+  "items": [
+   {
+    "query": "телефон",
+    "error": null,
+    "error_code": 0,
+    "normalized": "( ( ТЕЛЕФОН ) )"
+   },
+   {
+    "query": "красные телефоны",
+    "error": null,
+    "error_code": 0,
+    "normalized": "( ( КРАСН ) && ( ТЕЛЕФОН ) )"
+   },
+   {
+    "query": "красный или синий",
+    "error": null,
+    "error_code": 0,
+    "normalized": "( ( КРАСН ) || ( СИН ) )"
+   },
+   {
+    "query": "красный не синий",
+    "error": null,
+    "error_code": 0,
+    "normalized": "( ( КРАСН ) && ! ( СИН ) )"
+   },
+   {
+    "query": "красный without синий",
+    "error": null,
+    "error_code": 0,
+    "normalized": "( ( КРАСН ) && ! ( СИН ) )"
+   },
+   {
+    "query": "(красный или синий) телефон",
+    "error": null,
+    "error_code": 0,
+    "normalized": "( ( ( КРАСН ) || ( СИН ) ) && ( ТЕЛЕФОН ) )"
+   },
+   {
+    "query": "красный AND синий",
+    "error": null,
+    "error_code": 0,
+    "normalized": "( ( КРАСН ) && ( СИН ) )"
+   },
+   {
+    "query": "\"красный телефон\"",
+    "error": null,
+    "error_code": 0,
+    "normalized": "( <фраза 0> )"
+   },
+   {
+    "query": "телефон \"samsung galaxy\"",
+    "error": null,
+    "error_code": 0,
+    "normalized": "( ( ТЕЛЕФОН ) && <фраза 0> )"
+   },
+   {
+    "query": "и",
+    "error": "Пустой",
+    "error_code": 3,
+    "normalized": "( )"
+   },
+   {
+    "query": "а я",
+    "error": "Пустой",
+    "error_code": 3,
+    "normalized": ""
+   },
+   {
+    "query": "что",
+    "error": "Пустой",
+    "error_code": 3,
+    "normalized": ""
+   },
+   {
+    "query": "телефон -",
+    "error": null,
+    "error_code": 0,
+    "normalized": "( ( ТЕЛЕФОН ) )"
+   },
+   {
+    "query": "телефон ~samsung",
+    "error": null,
+    "error_code": 0,
+    "normalized": "( ( ТЕЛЕФОН ) && ! ( SAMSUNG ) )"
+   },
+   {
+    "query": "(телефон",
+    "error": "Непарная скобка",
+    "error_code": 1,
+    "normalized": "( ( ( ТЕЛЕФОН ) )"
+   },
+   {
+    "query": "телефон)",
+    "error": "Непарная скобка",
+    "error_code": 1,
+    "normalized": "( ( ТЕЛЕФОН ) ) )"
+   },
+   {
+    "query": "телефон | ноутбук",
+    "error": null,
+    "error_code": 0,
+    "normalized": "( ( ТЕЛЕФОН ) || ( НОУТБУК ) )"
+   },
+   {
+    "query": "телефон + samsung",
+    "error": null,
+    "error_code": 0,
+    "normalized": "( ( ТЕЛЕФОН ) && ( SAMSUNG ) )"
+   },
+   {
+    "query": "сто один два три четыре пять шесть семь восемь девять десять одиннадцать",
+    "error": null,
+    "error_code": 0,
+    "normalized": "( ( СТО ) && ( ОДИН ) && ( ДВА ) && ( ТРИ ) && ( ЧЕТЫР ) && ( ПЯТ ) && ( ШЕСТ ) && ( СЕМ ) && ( ВОСЕМ ) && ( ДЕВЯ ) && ( ДЕСЯ ) && ( ОДИННАДЦА ) )"
+   },
+   {
+    "query": "елка Ёлка",
+    "error": null,
+    "error_code": 0,
+    "normalized": "( ( ЕЛК ) && ( ЕЛК ) )"
+   },
+   {
+    "query": "123",
+    "error": null,
+    "error_code": 0,
+    "normalized": "( ( 123 ) )"
+   },
+   {
+    "query": "!!!",
+    "error": "Пустой",
+    "error_code": 3,
+    "normalized": "( )"
+   },
+   {
+    "query": "samsung/galaxy",
+    "error": null,
+    "error_code": 0,
+    "normalized": "( ( SAMSUNG ) && ( GALAXY ) )"
+   },
+   {
+    "query": "тёмно-синий",
+    "error": null,
+    "error_code": 0,
+    "normalized": "( ( ТЕМНО-СИН ) )"
+   },
+   {
+    "query": "Иванов",
+    "error": null,
+    "error_code": 0,
+    "normalized": "( ( ИВАНОВ || ИВАН || ИВА ) )"
+   },
+   {
+    "query": "телефон и",
+    "error": null,
+    "error_code": 0,
+    "normalized": "( ( ТЕЛЕФОН ) )"
+   },
+   {
+    "query": "и телефон",
+    "error": null,
+    "error_code": 0,
+    "normalized": "( ( ТЕЛЕФОН ) )"
+   },
+   {
+    "query": "не",
+    "error": "Пустой",
+    "error_code": 3,
+    "normalized": "( )"
+   },
+   {
+    "query": "красный не",
+    "error": null,
+    "error_code": 0,
+    "normalized": "( ( КРАСН ) )"
+   },
+   {
+    "query": "\"\"",
+    "error": "Пустой",
+    "error_code": 3,
+    "normalized": ""
+   }
+  ]
+ },
+ {
+  "id": "layout-guess",
+  "kind": "keyboard_layout",
+  "description": "Запрос набран в неверной раскладке: если определена другая раскладка, запрос заменяется на пересчитанный по положению клавиш; исходный остаётся доступным по ссылке «искать как набрано» (параметр spell).",
+  "items": [
+   {
+    "query": "ghbdtn",
+    "converted": "привет"
+   },
+   {
+    "query": "ntktajy",
+    "converted": "телефон"
+   },
+   {
+    "query": "cvfhnajy",
+    "converted": "смартфон"
+   },
+   {
+    "query": "iphone",
+    "converted": null
+   },
+   {
+    "query": "samsung galaxy",
+    "converted": null
+   },
+   {
+    "query": "телефон",
+    "converted": null
+   },
+   {
+    "query": "rhfcysq ntktajy",
+    "converted": "красный телефон"
+   },
+   {
+    "query": "ноутбук",
+    "converted": null
+   },
+   {
+    "query": "lenovo",
+    "converted": null
+   },
+   {
+    "query": "hello",
+    "converted": null
+   },
+   {
+    "query": "руддщ",
+    "converted": "hello"
+   },
+   {
+    "query": "15",
+    "converted": null
+   },
+   {
+    "query": "nokia 3310",
+    "converted": null
+   },
+   {
+    "query": "xiaomi",
+    "converted": null
+   },
+   {
+    "query": "iPhone 15",
+    "converted": null
+   },
+   {
+    "query": "htvjyn",
+    "converted": "ремонт"
+   },
+   {
+    "query": "ntktdbpjh",
+    "converted": "телевизор"
+   }
+  ]
+ }
+]

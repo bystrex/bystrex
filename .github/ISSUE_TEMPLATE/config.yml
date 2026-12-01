@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Vulnerability
+    url: https://github.com/bystrex/bystrex/security/advisories/new
+    about: Report vulnerabilities privately, not in public issues.
+  - name: Turnkey site move
+    url: https://bystrex.dev
+    about: A service for moving sites from 1C-Bitrix, WordPress and OpenCart.

@@ -1,0 +1,1592 @@
+[
+ {
+  "id": "seg-list-xmlid-simple",
+  "kind": "value_to_segment",
+  "description": "Значение списка с внешним кодом RED",
+  "input": {
+   "property_kind": "list",
+   "xml_id": "RED",
+   "name": "Красный"
+  },
+  "expected": {
+   "segment": "red"
+  }
+ },
+ {
+  "id": "seg-list-xmlid-space-slash",
+  "kind": "value_to_segment",
+  "description": "Внешний код с пробелом и слэшем: слэш -> дефис, пробел -> %20, нижний регистр",
+  "input": {
+   "property_kind": "list",
+   "xml_id": "Dark Blue/Navy",
+   "name": "Тёмно-синий"
+  },
+  "expected": {
+   "segment": "dark%20blue-navy"
+  }
+ },
+ {
+  "id": "seg-list-no-xmlid",
+  "kind": "value_to_segment",
+  "description": "Нет внешнего кода: у значения нет сегмента, в ЧПУ оно не попадает и выбрать его по ссылке нельзя",
+  "input": {
+   "property_kind": "list",
+   "xml_id": "",
+   "name": "Без кода"
+  },
+  "expected": {
+   "segment": null
+  }
+ },
+ {
+  "id": "seg-string-cyrillic-slash",
+  "kind": "value_to_segment",
+  "description": "Строковое свойство: само значение в нижнем регистре, слэш -> дефис, остальное percent-кодируется (UTF-8), транслитерации нет",
+  "input": {
+   "property_kind": "string",
+   "value": "Красный/Белый"
+  },
+  "expected": {
+   "segment": "%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D1%8B%D0%B9-%D0%B1%D0%B5%D0%BB%D1%8B%D0%B9"
+  }
+ },
+ {
+  "id": "seg-string-latin",
+  "kind": "value_to_segment",
+  "description": "Латиница приводится к нижнему регистру",
+  "input": {
+   "property_kind": "string",
+   "value": "Samsung"
+  },
+  "expected": {
+   "segment": "samsung"
+  }
+ },
+ {
+  "id": "seg-string-specials",
+  "kind": "value_to_segment",
+  "description": "Спецсимволы и кавычки кодируются (rawurlencode: остаются только A-Za-z0-9 - _ . ~)",
+  "input": {
+   "property_kind": "string",
+   "value": "A&B \"x\""
+  },
+  "expected": {
+   "segment": "a%26b%20%22x%22"
+  }
+ },
+ {
+  "id": "seg-element-with-code",
+  "kind": "value_to_segment",
+  "description": "Привязка к элементу: символьный код элемента в нижнем регистре",
+  "input": {
+   "property_kind": "element",
+   "code": "Nike",
+   "name": "Nike Air"
+  },
+  "expected": {
+   "segment": "nike"
+  }
+ },
+ {
+  "id": "seg-element-no-code",
+  "kind": "value_to_segment",
+  "description": "Привязка к элементу без кода: название в нижнем регистре, пробел -> %20",
+  "input": {
+   "property_kind": "element",
+   "code": "",
+   "name": "Adidas Originals"
+  },
+  "expected": {
+   "segment": "adidas%20originals"
+  }
+ },
+ {
+  "id": "seg-section-with-code",
+  "kind": "value_to_segment",
+  "description": "Привязка к разделу: код раздела в нижнем регистре",
+  "input": {
+   "property_kind": "section",
+   "code": "shoes",
+   "name": "Обувь",
+   "depth": 1
+  },
+  "expected": {
+   "segment": "shoes"
+  }
+ },
+ {
+  "id": "seg-section-no-code-depth2",
+  "kind": "value_to_segment",
+  "description": "Раздел без кода: название с префиксом из точек по глубине вложенности (глубина 2 -> две точки)",
+  "input": {
+   "property_kind": "section",
+   "code": "",
+   "name": "Куртки",
+   "depth": 2
+  },
+  "expected": {
+   "segment": "..%D0%BA%D1%83%D1%80%D1%82%D0%BA%D0%B8"
+  }
+ },
+ {
+  "id": "seg-string-percent",
+  "kind": "value_to_segment",
+  "description": "Знак процента кодируется как %25",
+  "input": {
+   "property_kind": "string",
+   "value": "100%"
+  },
+  "expected": {
+   "segment": "100%25"
+  }
+ },
+ {
+  "id": "seg-string-plus",
+  "kind": "value_to_segment",
+  "description": "Плюс кодируется как %2B",
+  "input": {
+   "property_kind": "string",
+   "value": "a+b"
+  },
+  "expected": {
+   "segment": "a%2Bb"
+  }
+ },
+ {
+  "id": "seg-string-space",
+  "kind": "value_to_segment",
+  "description": "Пробел кодируется как %20 (не плюс)",
+  "input": {
+   "property_kind": "string",
+   "value": "a b"
+  },
+  "expected": {
+   "segment": "a%20b"
+  }
+ },
+ {
+  "id": "seg-string-upper-cyr",
+  "kind": "value_to_segment",
+  "description": "Кириллица: понижение регистра до кодирования",
+  "input": {
+   "property_kind": "string",
+   "value": "ЗАГЛАВНЫЙ"
+  },
+  "expected": {
+   "segment": "%D0%B7%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9"
+  }
+ },
+ {
+  "id": "seg-string-zero",
+  "kind": "value_to_segment",
+  "description": "Значение 0 допустимо",
+  "input": {
+   "property_kind": "string",
+   "value": "0"
+  },
+  "expected": {
+   "segment": "0"
+  }
+ },
+ {
+  "id": "seg-string-case-collision",
+  "kind": "value_to_segment",
+  "description": "Два значения, различающиеся только регистром, дают один сегмент; при разборе выбирается первое в порядке отображения. Различимы только если хранилище значений различает регистр",
+  "input": {
+   "property_kind": "string",
+   "values": [
+    "plain",
+    "Plain"
+   ]
+  },
+  "expected": {
+   "segment": "plain"
+  }
+ },
+ {
+  "id": "seg-price-code",
+  "kind": "value_to_segment",
+  "description": "Тип цены: сегмент берётся из названия типа цены, нижний регистр, слэш -> дефис; в адресе предваряется price-",
+  "input": {
+   "property_kind": "price",
+   "code": "Opt/Price"
+  },
+  "expected": {
+   "segment": "opt-price",
+   "path_part_prefix": "price-opt-price"
+  }
+ },
+ {
+  "id": "seg-directory-and-date",
+  "kind": "value_to_segment",
+  "description": "Справочник (highload): внешний код записи справочника в нижнем регистре; пустой код -> значения нет в ЧПУ. Дата-свойство: значение в коротком формате даты сайта (например 05.03.2024), точки не кодируются",
+  "input": {
+   "property_kind": "directory|datetime",
+   "example": {
+    "directory_xml_id": "Black_01",
+    "date": "05.03.2024"
+   }
+  },
+  "expected": {
+   "segment": [
+    "black_01",
+    "05.03.2024"
+   ]
+  }
+ },
+ {
+  "id": "url-build-full",
+  "kind": "build_url",
+  "description": "Полный адрес: сначала цены, затем свойства в порядке (сортировка свойства, ID); внутри свойства значения в порядке показа (сортировка значения, затем название в верхнем регистре побайтно), первое через -is-, остальные через -or-; значения без сегмента пропускаются; диапазоны -from-/-to-; свойство без кода -> ID",
+  "input": {
+   "url_template": "/catalog/phones/filter/#SMART_FILTER_PATH#/apply/",
+   "order_of_properties": [
+    "color_ref(id3)",
+    "(no code)(id4)",
+    "brand_ref(id5)",
+    "cat(id6)",
+    "weight(id12)"
+   ],
+   "selected": {
+    "price base": {
+     "from": "1000",
+     "to": "50000"
+    },
+    "color_ref": [
+     "Красный",
+     "Тёмно-синий",
+     "Без кода (нет внешнего кода)"
+    ],
+    "id4 (строка, без кода)": [
+     "Красный/Белый",
+     "Samsung"
+    ],
+    "brand_ref": [
+     "Nike Air",
+     "Adidas Originals"
+    ],
+    "cat": [
+     "Куртки (раздел без кода, глубина 2)"
+    ],
+    "weight": {
+     "from": "1.5",
+     "to": "20"
+    }
+   }
+  },
+  "expected": {
+   "url": "/catalog/phones/filter/price-base-from-1000-to-50000/color_ref-is-red-or-dark%20blue-navy/4-is-samsung-or-%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D1%8B%D0%B9-%D0%B1%D0%B5%D0%BB%D1%8B%D0%B9/brand_ref-is-nike-or-adidas%20originals/cat-is-..%D0%BA%D1%83%D1%80%D1%82%D0%BA%D0%B8/weight-from-1.5-to-20/apply/"
+  }
+ },
+ {
+  "id": "url-build-clear",
+  "kind": "build_url",
+  "description": "Ничего не выбрано -> сегмент clear",
+  "input": {
+   "url_template": "/catalog/phones/filter/#SMART_FILTER_PATH#/apply/",
+   "selected": {}
+  },
+  "expected": {
+   "url": "/catalog/phones/filter/clear/apply/"
+  }
+ },
+ {
+  "id": "url-build-price-only-from",
+  "kind": "build_url",
+  "description": "Цена только с нижней границей",
+  "input": {
+   "url_template": "/catalog/phones/filter/#SMART_FILTER_PATH#/apply/",
+   "selected": {
+    "price Opt/Price": {
+     "from": "5"
+    }
+   }
+  },
+  "expected": {
+   "url": "/catalog/phones/filter/price-opt-price-from-5/apply/"
+  }
+ },
+ {
+  "id": "parse-01",
+  "kind": "parse_url",
+  "description": "Список (два значения, ИЛИ), число (диапазон), цена (только от)",
+  "input": {
+   "smart_filter_path_decoded": "color_ref-is-red-or-dark blue-navy/weight-from-1.5-to-20/price-base-from-1000",
+   "dataset": "parse-dataset-1"
+  },
+  "expected": {
+   "conditions": [
+    {
+     "property": "color_ref",
+     "values": [
+      "Красный",
+      "Тёмно-синий"
+     ]
+    },
+    {
+     "property": "weight",
+     "from": "1.5",
+     "to": "20"
+    },
+    {
+     "property": "price:base",
+     "from": "1000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "parse-02",
+  "kind": "parse_url",
+  "description": "Сегмент clear не соответствует ни одному свойству: условий нет, ошибки нет",
+  "input": {
+   "smart_filter_path_decoded": "clear",
+   "dataset": "parse-dataset-1"
+  },
+  "expected": {
+   "conditions": []
+  }
+ },
+ {
+  "id": "parse-03",
+  "kind": "parse_url",
+  "description": "Код свойства в адресе чувствителен к регистру: верхний регистр не распознан, условие молча отбрасывается (без редиректа и 404)",
+  "input": {
+   "smart_filter_path_decoded": "COLOR_REF-is-red",
+   "dataset": "parse-dataset-1"
+  },
+  "expected": {
+   "conditions": []
+  }
+ },
+ {
+  "id": "parse-04",
+  "kind": "parse_url",
+  "description": "Вместо кода допускается числовой ID свойства",
+  "input": {
+   "smart_filter_path_decoded": "3-is-red",
+   "dataset": "parse-dataset-1"
+  },
+  "expected": {
+   "conditions": [
+    {
+     "property": "color_ref",
+     "values": [
+      "Красный"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "parse-05",
+  "kind": "parse_url",
+  "description": "Привязка к элементу: два значения через -or-",
+  "input": {
+   "smart_filter_path_decoded": "brand_ref-is-nike-or-adidas originals",
+   "dataset": "parse-dataset-1"
+  },
+  "expected": {
+   "conditions": [
+    {
+     "property": "brand_ref",
+     "values": [
+      "Nike Air",
+      "Adidas Originals"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "parse-06",
+  "kind": "parse_url",
+  "description": "Неизвестное свойство игнорируется",
+  "input": {
+   "smart_filter_path_decoded": "unknown-is-x",
+   "dataset": "parse-dataset-1"
+  },
+  "expected": {
+   "conditions": []
+  }
+ },
+ {
+  "id": "parse-07",
+  "kind": "parse_url",
+  "description": "Известное свойство, неизвестное значение: игнорируется",
+  "input": {
+   "smart_filter_path_decoded": "color_ref-is-unknown",
+   "dataset": "parse-dataset-1"
+  },
+  "expected": {
+   "conditions": []
+  }
+ },
+ {
+  "id": "parse-08",
+  "kind": "parse_url",
+  "description": "Свойство без кода: по ID",
+  "input": {
+   "smart_filter_path_decoded": "4-is-samsung",
+   "dataset": "parse-dataset-1"
+  },
+  "expected": {
+   "conditions": [
+    {
+     "property": "(id4, без кода)",
+     "values": [
+      "Samsung"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "parse-09",
+  "kind": "parse_url",
+  "description": "Цена только до",
+  "input": {
+   "smart_filter_path_decoded": "price-base-to-500",
+   "dataset": "parse-dataset-1"
+  },
+  "expected": {
+   "conditions": [
+    {
+     "property": "price:base",
+     "to": "500"
+    }
+   ]
+  }
+ },
+ {
+  "id": "parse-10",
+  "kind": "parse_url",
+  "description": "Одно свойство в двух сегментах: условия объединяются",
+  "input": {
+   "smart_filter_path_decoded": "color_ref-is-red/color_ref-is-dark blue-navy",
+   "dataset": "parse-dataset-1"
+  },
+  "expected": {
+   "conditions": [
+    {
+     "property": "color_ref",
+     "values": [
+      "Красный",
+      "Тёмно-синий"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "parse-11",
+  "kind": "parse_url",
+  "description": "Пустое значение: ничего не выбрано",
+  "input": {
+   "smart_filter_path_decoded": "color_ref-is-",
+   "dataset": "parse-dataset-1"
+  },
+  "expected": {
+   "conditions": []
+  }
+ },
+ {
+  "id": "parse-12",
+  "kind": "parse_url",
+  "description": "Значение, которого нет в списке допустимых (значение без внешнего кода выбрать нельзя)",
+  "input": {
+   "smart_filter_path_decoded": "color_ref-is-without-code",
+   "dataset": "parse-dataset-1"
+  },
+  "expected": {
+   "conditions": []
+  }
+ },
+ {
+  "id": "parse-roundtrip-bad-is",
+  "kind": "parse_url",
+  "description": "Значение, содержащее -is- или -or-, не восстанавливается: адрес разрезается по разделителям",
+  "input": {
+   "smart_filter_path_decoded": "model-is-a-is-b",
+   "dataset": "parse-dataset-2"
+  },
+  "expected": {
+   "conditions": []
+  }
+ },
+ {
+  "id": "parse-range-from-only-dash",
+  "kind": "parse_url",
+  "description": "Пустая граница: from- даёт пустое значение границы",
+  "input": {
+   "smart_filter_path_decoded": "weight-from-",
+   "dataset": "parse-dataset-2"
+  },
+  "expected": {
+   "conditions": [
+    {
+     "property": "weight",
+     "from": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "parse-range-reversed",
+  "kind": "parse_url",
+  "description": "Порядок from/to в адресе не важен",
+  "input": {
+   "smart_filter_path_decoded": "weight-to-5-from-1",
+   "dataset": "parse-dataset-2"
+  },
+  "expected": {
+   "conditions": [
+    {
+     "property": "weight",
+     "to": "5",
+     "from": "1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "parse-range-id",
+  "kind": "parse_url",
+  "description": "Диапазон по ID свойства",
+  "input": {
+   "smart_filter_path_decoded": "12-from-3",
+   "dataset": "parse-dataset-2"
+  },
+  "expected": {
+   "conditions": [
+    {
+     "property": "weight",
+     "from": "3"
+    }
+   ]
+  }
+ },
+ {
+  "id": "parse-range-nonnumeric",
+  "kind": "parse_url",
+  "description": "Нечисловая граница принимается как есть (строкой)",
+  "input": {
+   "smart_filter_path_decoded": "weight-from-abc",
+   "dataset": "parse-dataset-2"
+  },
+  "expected": {
+   "conditions": [
+    {
+     "property": "weight",
+     "from": "abc"
+    }
+   ]
+  }
+ },
+ {
+  "id": "parse-price-case",
+  "kind": "parse_url",
+  "description": "Код цены сравнивается с названием типа цены в нижнем регистре; верхний регистр в адресе не распознан",
+  "input": {
+   "smart_filter_path_decoded": "price-Base-from-10",
+   "dataset": "parse-dataset-2"
+  },
+  "expected": {
+   "conditions": []
+  }
+ },
+ {
+  "id": "parse-price-slash",
+  "kind": "parse_url",
+  "description": "Название типа цены со слэшем: в адресе дефис",
+  "input": {
+   "smart_filter_path_decoded": "price-opt-price-from-1",
+   "dataset": "parse-dataset-2"
+  },
+  "expected": {
+   "conditions": [
+    {
+     "property": "price:opt/price",
+     "from": "1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "parse-price-by-id",
+  "kind": "parse_url",
+  "description": "Цена по числовому ID не распознаётся",
+  "input": {
+   "smart_filter_path_decoded": "price-2-from-1",
+   "dataset": "parse-dataset-2"
+  },
+  "expected": {
+   "conditions": []
+  }
+ },
+ {
+  "id": "parse-value-percent",
+  "kind": "parse_url",
+  "description": "Значение с процентом: в адресе %25 (после декодирования сервером остаётся %)",
+  "input": {
+   "smart_filter_path_decoded": "model-is-100%",
+   "dataset": "parse-dataset-2"
+  },
+  "expected": {
+   "conditions": [
+    {
+     "property": "model",
+     "values": [
+      "100%"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "parse-value-plus",
+  "kind": "parse_url",
+  "description": "Плюс в декодированном пути остаётся плюсом",
+  "input": {
+   "smart_filter_path_decoded": "model-is-a+b",
+   "dataset": "parse-dataset-2"
+  },
+  "expected": {
+   "conditions": [
+    {
+     "property": "model",
+     "values": [
+      "a+b"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "parse-value-space",
+  "kind": "parse_url",
+  "description": "Пробел в декодированном пути",
+  "input": {
+   "smart_filter_path_decoded": "model-is-a b",
+   "dataset": "parse-dataset-2"
+  },
+  "expected": {
+   "conditions": [
+    {
+     "property": "model",
+     "values": [
+      "a b"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "parse-value-zero",
+  "kind": "parse_url",
+  "description": "Нулевое значение",
+  "input": {
+   "smart_filter_path_decoded": "model-is-0",
+   "dataset": "parse-dataset-2"
+  },
+  "expected": {
+   "conditions": [
+    {
+     "property": "model",
+     "values": [
+      "0"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "parse-segment-duplicate",
+  "kind": "parse_url",
+  "description": "Повтор сегмента не меняет результат",
+  "input": {
+   "smart_filter_path_decoded": "model-is-plain/model-is-plain",
+   "dataset": "parse-dataset-2"
+  },
+  "expected": {
+   "conditions": [
+    {
+     "property": "model",
+     "values": [
+      "plain"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "parse-dataset-1",
+  "kind": "dataset",
+  "description": "Набор свойств раздела для кейсов parse-NN и url-build-*: свойства в порядке показа",
+  "input": {
+   "properties": [
+    {
+     "id": 3,
+     "code": "COLOR_REF",
+     "type": "список",
+     "values": [
+      {
+       "name": "Красный",
+       "xml_id": "RED"
+      },
+      {
+       "name": "Тёмно-синий",
+       "xml_id": "Dark Blue/Navy"
+      },
+      {
+       "name": "Без кода",
+       "xml_id": ""
+      },
+      {
+       "name": "Зелёный",
+       "xml_id": "green"
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "code": "",
+     "type": "строка",
+     "values": [
+      "Красный/Белый",
+      "A&B \"x\"",
+      "Samsung"
+     ]
+    },
+    {
+     "id": 5,
+     "code": "BRAND_REF",
+     "type": "привязка к элементам",
+     "values": [
+      {
+       "name": "Nike Air",
+       "code": "Nike"
+      },
+      {
+       "name": "Adidas Originals",
+       "code": ""
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "code": "CAT",
+     "type": "привязка к разделам",
+     "values": [
+      {
+       "name": "Куртки",
+       "code": "",
+       "depth": 2
+      },
+      {
+       "name": "Обувь",
+       "code": "shoes",
+       "depth": 1
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "code": "WEIGHT",
+     "type": "число"
+    },
+    {
+     "id": 1,
+     "code": "BASE",
+     "type": "цена"
+    }
+   ]
+  },
+  "expected": null
+ },
+ {
+  "id": "parse-dataset-2",
+  "kind": "dataset",
+  "description": "Набор для кейсов parse-* из второй группы",
+  "input": {
+   "properties": [
+    {
+     "id": 4,
+     "code": "MODEL",
+     "type": "строка",
+     "values": [
+      "a-is-b",
+      "x-or-y",
+      "plain",
+      "Plain",
+      "ЗАГЛАВНЫЙ",
+      "100%",
+      "a+b",
+      "a b",
+      "0"
+     ]
+    },
+    {
+     "id": 12,
+     "code": "WEIGHT",
+     "type": "число"
+    },
+    {
+     "id": 1,
+     "code": "Base",
+     "type": "цена"
+    },
+    {
+     "id": 2,
+     "code": "Opt/Price",
+     "type": "цена"
+    }
+   ]
+  },
+  "expected": null
+ },
+ {
+  "id": "route-basic",
+  "kind": "route",
+  "description": "Адрес фильтра внутри каталога: <раздел>/filter/<путь фильтра>/apply/ ; раздел определяется по символьному коду (может быть вложенным путём)",
+  "input": {
+   "requests": [
+    "/catalog/phones/filter/brand-is-nike/apply/",
+    "/catalog/phones/smart/filter/clear/apply/"
+   ]
+  },
+  "expected": {
+   "section_path": [
+    "phones",
+    "phones/smart"
+   ],
+   "filter_path": [
+    "brand-is-nike",
+    "clear"
+   ],
+   "page": "страница раздела с применённым фильтром"
+  }
+ },
+ {
+  "id": "route-no-apply",
+  "kind": "route",
+  "description": "Без завершающего apply/ адрес не считается адресом фильтра",
+  "input": {
+   "request": "/catalog/phones/filter/brand-is-nike/"
+  },
+  "expected": {
+   "is_filter_url": false,
+   "note": "обрабатывается как обычный раздел; если такого пути раздела нет - ответ 404 (если включена отдача статуса 404)"
+  }
+ },
+ {
+  "id": "route-unknown-section",
+  "kind": "route",
+  "description": "Несуществующий раздел в адресе фильтра",
+  "input": {
+   "request": "/catalog/nope/filter/brand-is-nike/apply/"
+  },
+  "expected": {
+   "http_status": 404
+  }
+ },
+ {
+  "id": "route-unknown-filter-parts",
+  "kind": "route",
+  "description": "Раздел существует, а свойство/значение в фильтре неизвестно: страница раздела отдаётся без условий (HTTP 200), редиректа нет",
+  "input": {
+   "request": "/catalog/phones/filter/xxx-is-yyy/apply/"
+  },
+  "expected": {
+   "http_status": 200,
+   "conditions": []
+  }
+ },
+ {
+  "id": "facet-none",
+  "kind": "facet_counts",
+  "description": "Без выбранных значений: счётчики по всей выборке раздела с подразделами; неактивные, ещё не начавшиеся, уже закончившиеся и чужие элементы не учитываются; min/max по всей выборке; отфильтрованные границы пусты",
+  "input": {
+   "dataset": "см. facet-dataset ниже",
+   "section": "S1",
+   "selected": {}
+  },
+  "expected": {
+   "matching_elements": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10
+   ],
+   "brand": [
+    {
+     "value": "A",
+     "count": 3,
+     "disabled": false
+    },
+    {
+     "value": "B",
+     "count": 2,
+     "disabled": false
+    },
+    {
+     "value": "C",
+     "count": 1,
+     "disabled": false
+    }
+   ],
+   "color": [
+    {
+     "value": "blue",
+     "count": 2,
+     "disabled": false
+    },
+    {
+     "value": "green",
+     "count": 1,
+     "disabled": false
+    },
+    {
+     "value": "red",
+     "count": 3,
+     "disabled": false
+    }
+   ],
+   "weight": {
+    "min": 1.5,
+    "max": 7,
+    "filtered_min": null,
+    "filtered_max": null
+   },
+   "price": {
+    "min": 1000,
+    "max": 6000,
+    "filtered_min": null,
+    "filtered_max": null
+   }
+  }
+ },
+ {
+  "id": "facet-brand-A",
+  "kind": "facet_counts",
+  "description": "Выбран бренд A: счётчики брендов НЕ сужаются выбором самого бренда (остаются B и C ненулевыми), счётчики цветов сужены до бренда A",
+  "input": {
+   "dataset": "см. facet-dataset ниже",
+   "section": "S1",
+   "selected": {
+    "brand": [
+     "A"
+    ]
+   }
+  },
+  "expected": {
+   "matching_elements": [
+    1,
+    2,
+    10
+   ],
+   "brand": [
+    {
+     "value": "A",
+     "count": 3,
+     "disabled": false
+    },
+    {
+     "value": "B",
+     "count": 2,
+     "disabled": false
+    },
+    {
+     "value": "C",
+     "count": 1,
+     "disabled": false
+    }
+   ],
+   "color": [
+    {
+     "value": "blue",
+     "count": 1,
+     "disabled": false
+    },
+    {
+     "value": "green",
+     "count": 0,
+     "disabled": true
+    },
+    {
+     "value": "red",
+     "count": 2,
+     "disabled": false
+    }
+   ],
+   "weight": {
+    "min": 1.5,
+    "max": 7,
+    "filtered_min": 1.5,
+    "filtered_max": 2
+   },
+   "price": {
+    "min": 1000,
+    "max": 6000,
+    "filtered_min": 1000,
+    "filtered_max": 6000
+   }
+  }
+ },
+ {
+  "id": "facet-brand-A-B",
+  "kind": "facet_counts",
+  "description": "Два значения одного свойства объединяются по ИЛИ",
+  "input": {
+   "dataset": "см. facet-dataset ниже",
+   "section": "S1",
+   "selected": {
+    "brand": [
+     "A",
+     "B"
+    ]
+   }
+  },
+  "expected": {
+   "matching_elements": [
+    1,
+    2,
+    3,
+    4,
+    10
+   ],
+   "brand": [
+    {
+     "value": "A",
+     "count": 3,
+     "disabled": false
+    },
+    {
+     "value": "B",
+     "count": 2,
+     "disabled": false
+    },
+    {
+     "value": "C",
+     "count": 1,
+     "disabled": false
+    }
+   ],
+   "color": [
+    {
+     "value": "blue",
+     "count": 2,
+     "disabled": false
+    },
+    {
+     "value": "green",
+     "count": 1,
+     "disabled": false
+    },
+    {
+     "value": "red",
+     "count": 2,
+     "disabled": false
+    }
+   ],
+   "weight": {
+    "min": 1.5,
+    "max": 7,
+    "filtered_min": 1.5,
+    "filtered_max": 5
+   },
+   "price": {
+    "min": 1000,
+    "max": 6000,
+    "filtered_min": 1000,
+    "filtered_max": 6000
+   }
+  }
+ },
+ {
+  "id": "facet-brand-A-color-red",
+  "kind": "facet_counts",
+  "description": "Между свойствами И; каждое свойство считается с учётом остальных, но не своего выбора",
+  "input": {
+   "dataset": "см. facet-dataset ниже",
+   "section": "S1",
+   "selected": {
+    "brand": [
+     "A"
+    ],
+    "color": [
+     "red"
+    ]
+   }
+  },
+  "expected": {
+   "matching_elements": [
+    1,
+    2
+   ],
+   "brand": [
+    {
+     "value": "A",
+     "count": 2,
+     "disabled": false
+    },
+    {
+     "value": "B",
+     "count": 0,
+     "disabled": true
+    },
+    {
+     "value": "C",
+     "count": 1,
+     "disabled": false
+    }
+   ],
+   "color": [
+    {
+     "value": "blue",
+     "count": 1,
+     "disabled": false
+    },
+    {
+     "value": "green",
+     "count": 0,
+     "disabled": true
+    },
+    {
+     "value": "red",
+     "count": 2,
+     "disabled": false
+    }
+   ],
+   "weight": {
+    "min": 1.5,
+    "max": 7,
+    "filtered_min": 1.5,
+    "filtered_max": 2
+   },
+   "price": {
+    "min": 1000,
+    "max": 6000,
+    "filtered_min": 1000,
+    "filtered_max": 2000
+   }
+  }
+ },
+ {
+  "id": "facet-weight-range",
+  "kind": "facet_counts",
+  "description": "Диапазон числового свойства: счётчики значений списков сужены диапазоном; min/max веса (filtered) считаются без собственного диапазона, т.е. по всей выборке",
+  "input": {
+   "dataset": "см. facet-dataset ниже",
+   "section": "S1",
+   "selected": {
+    "weight": {
+     "from": 2,
+     "to": 5
+    }
+   }
+  },
+  "expected": {
+   "matching_elements": [
+    2,
+    3,
+    4
+   ],
+   "brand": [
+    {
+     "value": "A",
+     "count": 1,
+     "disabled": false
+    },
+    {
+     "value": "B",
+     "count": 2,
+     "disabled": false
+    },
+    {
+     "value": "C",
+     "count": 0,
+     "disabled": true
+    }
+   ],
+   "color": [
+    {
+     "value": "blue",
+     "count": 2,
+     "disabled": false
+    },
+    {
+     "value": "green",
+     "count": 1,
+     "disabled": false
+    },
+    {
+     "value": "red",
+     "count": 1,
+     "disabled": false
+    }
+   ],
+   "weight": {
+    "min": 1.5,
+    "max": 7,
+    "filtered_min": 1.5,
+    "filtered_max": 7
+   },
+   "price": {
+    "min": 1000,
+    "max": 6000,
+    "filtered_min": 2000,
+    "filtered_max": 4000
+   }
+  }
+ },
+ {
+  "id": "facet-price-and-brand",
+  "kind": "facet_counts",
+  "description": "Диапазон цены и бренд вместе: отфильтрованные границы цены считаются с учётом бренда, но без цены",
+  "input": {
+   "dataset": "см. facet-dataset ниже",
+   "section": "S1",
+   "selected": {
+    "brand": [
+     "B"
+    ],
+    "price": {
+     "from": 2500,
+     "to": 3500
+    }
+   }
+  },
+  "expected": {
+   "matching_elements": [
+    3
+   ],
+   "brand": [
+    {
+     "value": "A",
+     "count": 0,
+     "disabled": true
+    },
+    {
+     "value": "B",
+     "count": 1,
+     "disabled": false
+    },
+    {
+     "value": "C",
+     "count": 0,
+     "disabled": true
+    }
+   ],
+   "color": [
+    {
+     "value": "blue",
+     "count": 1,
+     "disabled": false
+    },
+    {
+     "value": "green",
+     "count": 0,
+     "disabled": true
+    },
+    {
+     "value": "red",
+     "count": 0,
+     "disabled": true
+    }
+   ],
+   "weight": {
+    "min": 1.5,
+    "max": 7,
+    "filtered_min": 3.25,
+    "filtered_max": 3.25
+   },
+   "price": {
+    "min": 1000,
+    "max": 6000,
+    "filtered_min": 3000,
+    "filtered_max": 4000
+   }
+  }
+ },
+ {
+  "id": "facet-empty-result",
+  "kind": "facet_counts",
+  "description": "Выбор, дающий пустое пересечение: все значения остаются в списке, но с нулём и признаком отключено; отфильтрованные границы пусты",
+  "input": {
+   "dataset": "см. facet-dataset ниже",
+   "section": "S1",
+   "selected": {
+    "brand": [
+     "B"
+    ],
+    "color": [
+     "red"
+    ]
+   }
+  },
+  "expected": {
+   "matching_elements": [],
+   "brand": [
+    {
+     "value": "A",
+     "count": 2,
+     "disabled": false
+    },
+    {
+     "value": "B",
+     "count": 0,
+     "disabled": true
+    },
+    {
+     "value": "C",
+     "count": 1,
+     "disabled": false
+    }
+   ],
+   "color": [
+    {
+     "value": "blue",
+     "count": 1,
+     "disabled": false
+    },
+    {
+     "value": "green",
+     "count": 1,
+     "disabled": false
+    },
+    {
+     "value": "red",
+     "count": 0,
+     "disabled": true
+    }
+   ],
+   "weight": {
+    "min": 1.5,
+    "max": 7,
+    "filtered_min": null,
+    "filtered_max": null
+   },
+   "price": {
+    "min": 1000,
+    "max": 6000,
+    "filtered_min": null,
+    "filtered_max": null
+   }
+  }
+ },
+ {
+  "id": "facet-subsection-scope",
+  "kind": "facet_counts",
+  "description": "Контекст подраздела: только его элементы",
+  "input": {
+   "dataset": "см. facet-dataset ниже",
+   "section": "S1A",
+   "selected": {}
+  },
+  "expected": {
+   "matching_elements": [
+    1,
+    2
+   ],
+   "brand": [
+    {
+     "value": "A",
+     "count": 2,
+     "disabled": false
+    }
+   ],
+   "color": [
+    {
+     "value": "blue",
+     "count": 1,
+     "disabled": false
+    },
+    {
+     "value": "red",
+     "count": 2,
+     "disabled": false
+    }
+   ],
+   "weight": {
+    "min": 1.5,
+    "max": 2,
+    "filtered_min": null,
+    "filtered_max": null
+   },
+   "price": {
+    "min": 1000,
+    "max": 2000,
+    "filtered_min": null,
+    "filtered_max": null
+   }
+  }
+ },
+ {
+  "id": "facet-dataset",
+  "kind": "dataset",
+  "description": "Набор данных для кейсов facet-*",
+  "input": {
+   "now": "2026-11-24T12:00:00",
+   "sections": {
+    "S1": "корневой раздел (содержит подраздел S1A)",
+    "S1A": "подраздел S1",
+    "S2": "другой раздел"
+   },
+   "elements": [
+    {
+     "id": 1,
+     "section": "S1A",
+     "active": true,
+     "active_from": null,
+     "active_to": null,
+     "brand": [
+      "A"
+     ],
+     "color": [
+      "red"
+     ],
+     "weight": 1.5,
+     "price": 1000
+    },
+    {
+     "id": 2,
+     "section": "S1A",
+     "active": true,
+     "active_from": null,
+     "active_to": null,
+     "brand": [
+      "A"
+     ],
+     "color": [
+      "red",
+      "blue"
+     ],
+     "weight": 2,
+     "price": 2000
+    },
+    {
+     "id": 3,
+     "section": "S1",
+     "active": true,
+     "active_from": null,
+     "active_to": null,
+     "brand": [
+      "B"
+     ],
+     "color": [
+      "blue"
+     ],
+     "weight": 3.25,
+     "price": 3000
+    },
+    {
+     "id": 4,
+     "section": "S1",
+     "active": true,
+     "active_from": null,
+     "active_to": null,
+     "brand": [
+      "B"
+     ],
+     "color": [
+      "green"
+     ],
+     "weight": 5,
+     "price": 4000
+    },
+    {
+     "id": 5,
+     "section": "S1",
+     "active": true,
+     "active_from": null,
+     "active_to": null,
+     "brand": [
+      "C"
+     ],
+     "color": [
+      "red"
+     ],
+     "weight": 7,
+     "price": 5000
+    },
+    {
+     "id": 6,
+     "section": "S1",
+     "active": false,
+     "active_from": null,
+     "active_to": null,
+     "brand": [
+      "A"
+     ],
+     "color": [
+      "green"
+     ],
+     "weight": 0.5,
+     "price": 100
+    },
+    {
+     "id": 7,
+     "section": "S1",
+     "active": true,
+     "active_from": "2027-01-01T00:00:00",
+     "active_to": null,
+     "brand": [
+      "C"
+     ],
+     "color": [
+      "blue"
+     ],
+     "weight": 10,
+     "price": 9000
+    },
+    {
+     "id": 8,
+     "section": "S1",
+     "active": true,
+     "active_from": null,
+     "active_to": "2026-01-01T00:00:00",
+     "brand": [
+      "C"
+     ],
+     "color": [
+      "red"
+     ],
+     "weight": 11,
+     "price": 9500
+    },
+    {
+     "id": 9,
+     "section": "S2",
+     "active": true,
+     "active_from": null,
+     "active_to": null,
+     "brand": [
+      "A"
+     ],
+     "color": [
+      "red"
+     ],
+     "weight": 1,
+     "price": 1
+    },
+    {
+     "id": 10,
+     "section": "S1",
+     "active": true,
+     "active_from": null,
+     "active_to": null,
+     "brand": [
+      "A"
+     ],
+     "color": [],
+     "weight": null,
+     "price": 6000
+    }
+   ]
+  },
+  "expected": null
+ }
+]

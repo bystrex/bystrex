@@ -1,0 +1,48 @@
+[package]
+name = "bystrex-cli"
+description = "Bystrex CMS: cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "bystrex_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bystrex"
+path = "src/main.rs"
+
+[dependencies]
+bystrex-admin.workspace = true
+bystrex-core.workspace = true
+bystrex-migrate.workspace = true
+bystrex-db.workspace = true
+bystrex-mcp.workspace = true
+bystrex-web.workspace = true
+anyhow.workspace = true
+axum.workspace = true
+clap.workspace = true
+hyper.workspace = true
+hyper-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+semver.workspace = true
+sha2.workspace = true
+reqwest.workspace = true
+tokio = { workspace = true, features = ["io-std"] }
+toml.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+http-body-util.workspace = true
+sqlx.workspace = true

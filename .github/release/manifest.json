@@ -1,0 +1,47 @@
+{
+  "manifest_version": "0.3",
+  "name": "bystrex",
+  "display_name": "Bystrex",
+  "version": "@VERSION@",
+  "description": "MCP server of Bystrex, a single-binary Rust CMS compatible with 1C-Bitrix: site schema, checks, page rendering, plugin events and the 1C exchange log.",
+  "long_description": "Bystrex is an open-source content management system in one binary. A site is a folder of TOML, HTML (Jinja) and JavaScript files plus one SQLite database. This extension runs `bystrex mcp` for the site folder you choose, so an AI agent can read the site schema, run the same checks as `bystrex check`, render pages, list plugin events and read the 1C exchange log. Create a site first with `bystrex init my-site`. The tools never return users' personal data.",
+  "author": {
+    "name": "Bystrex",
+    "url": "https://bystrex.dev"
+  },
+  "homepage": "https://bystrex.dev",
+  "documentation": "https://github.com/bystrex/bystrex/blob/main/AGENTS.md",
+  "support": "https://github.com/bystrex/bystrex/issues",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bystrex/bystrex"
+  },
+  "license": "MIT",
+  "keywords": ["cms", "bitrix", "1c", "website", "rust", "sqlite"],
+  "server": {
+    "type": "binary",
+    "entry_point": "server/@BINARY@",
+    "mcp_config": {
+      "command": "${__dirname}/server/bystrex",
+      "args": ["mcp", "--dir", "${user_config.site_dir}"]
+    }
+  },
+  "tools": [
+    { "name": "get_schema", "description": "Site settings and infoblocks with fields, properties and URL masks" },
+    { "name": "check", "description": "Validate config, schema, templates, plugins and redirects, as `bystrex check`" },
+    { "name": "render_page", "description": "GET a site page: status, timing, redirect and HTML" },
+    { "name": "list_events", "description": "Events available to plugins and their fields" },
+    { "name": "exchange_log", "description": "1C exchange log by session" }
+  ],
+  "user_config": {
+    "site_dir": {
+      "type": "directory",
+      "title": "Site folder",
+      "description": "Folder of a Bystrex site, the one with bystrex.toml. Create it with `bystrex init my-site`.",
+      "required": true
+    }
+  },
+  "compatibility": {
+    "platforms": ["@PLATFORM@"]
+  }
+}

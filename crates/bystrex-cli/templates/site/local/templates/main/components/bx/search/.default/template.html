@@ -1,0 +1,7 @@
+<form class="relative" action="{{ url }}" method="get" role="search">
+  <input class="w-40 rounded border border-zinc-300 px-2 py-1 text-sm" type="search" name="q"
+         value="{{ query }}" placeholder="Search" aria-label="Site search" autocomplete="off"
+         hx-get="{{ url }}?ajax_call=y" hx-trigger="input changed delay:300ms, search"
+         hx-target="next .search-suggest" hx-sync="this:replace">
+  <div class="search-suggest"></div>
+</form>

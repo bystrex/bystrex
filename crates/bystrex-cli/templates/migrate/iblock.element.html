@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block content %}
+<article>
+  {% if element.date %}<time class="text-sm text-zinc-500" datetime="{{ element.date }}">{{ element.date }}</time>{% endif %}
+  <h1 class="mt-1 text-3xl font-bold tracking-tight">{{ seo.h1 }}{{ edit_area(element) }}</h1>
+  <div class="prose-page mt-6">{{ element.detail_text | safe }}</div>
+  {# All properties are output in a row: keep the ones you need, as in news.element.html. #}
+  {% if element.props %}
+  <dl class="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+    {% for code, value in element.props|items %}{% if value %}
+    <dt class="text-zinc-500">{{ code }}</dt>
+    <dd>{% if value is sequence and value is not string %}{{ value|join(", ") }}{% else %}{{ value }}{% endif %}</dd>
+    {% endif %}{% endfor %}
+  </dl>
+  {% endif %}
+</article>
+{% if iblock.url %}<p class="mt-8"><a class="underline" href="{{ iblock.url }}">← Back to the list</a></p>{% endif %}
+{% endblock %}

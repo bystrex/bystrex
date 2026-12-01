@@ -1,0 +1,9 @@
+{#- Search hint: a fragment under the search field, returned for ?ajax_call=y&q=… -#}
+{% if suggest.items %}
+<ul class="absolute right-0 z-10 mt-1 w-72 rounded border border-zinc-200 bg-white py-1 text-sm shadow">
+  {% for item in suggest.items %}
+  <li><a class="block px-3 py-1 hover:bg-zinc-100" href="{{ item.url }}">{{ item.title_html | safe }}</a></li>
+  {% endfor %}
+  <li class="border-t border-zinc-100"><a class="block px-3 py-1 text-zinc-500 hover:bg-zinc-100" href="{{ suggest.all_url }}">All results</a></li>
+</ul>
+{% endif %}

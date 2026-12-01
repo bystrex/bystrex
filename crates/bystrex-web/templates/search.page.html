@@ -1,0 +1,47 @@
+{#- Built-in `bx:search.page` template. Data: `arResult`/`arParams` as in the
+    search component: `KEY` is already escaped (output with `|safe`),
+    `~KEY` is the original value (Jinja escapes it). A site template replaces this
+    one with its own: components/bx/search.page/.default/template.html. -#}
+{%- set req = arResult.REQUEST -%}
+<div class="bx-search-page">
+  <form class="bx-search-form" action="{{ request.path }}" method="get" role="search">
+    <input type="search" name="q" value="{{ req['~QUERY'] if req['~QUERY'] else '' }}" aria-label="What to search for">
+    {% if arParams.SHOW_WHERE and arResult.DROPDOWN is mapping %}
+    <select name="where" aria-label="Where to search">
+      <option value="">everywhere</option>
+      {% for code, name in arResult.DROPDOWN|items %}
+      <option value="{{ code }}"{% if req.WHERE == code %} selected{% endif %}>{{ name|safe }}</option>
+      {% endfor %}
+    </select>
+    {% endif %}
+    {% if req['~TAGS'] %}<input type="hidden" name="tags" value="{{ req['~TAGS'] }}">{% endif %}
+    <input type="hidden" name="how" value="{{ req.HOW }}">
+    <button type="submit">Find</button>
+  </form>
+  {% if arResult.TAGS_CHAIN %}
+  <p class="bx-search-tags">Tags:
+    {% for tag in arResult.TAGS_CHAIN %}<a href="{{ tag.TAG_PATH|safe }}">{{ tag.TAG_NAME|safe }}</a> <a href="{{ tag.TAG_WITHOUT|safe }}" aria-label="remove tag">×</a>{% if not loop.last %}, {% endif %}{% endfor %}
+  </p>
+  {% endif %}
+  {% if req.ORIGINAL_QUERY %}
+  <p>Showing results for “{{ req.QUERY|safe }}”. <a href="{{ arResult.ORIGINAL_QUERY_URL|safe }}">Search for “{{ req.ORIGINAL_QUERY|safe }}”</a></p>
+  {% endif %}
+  {% if req['~QUERY'] == false and req['~TAGS'] == false %}
+  {% elif arResult.ERROR_CODE %}
+  <p class="bx-search-error">{{ arResult.ERROR_TEXT }}</p>
+  {% elif not arResult.SEARCH %}
+  <p>Nothing found.</p>
+  {% else %}
+  {% if arParams.DISPLAY_TOP_PAGER != "N" %}{{ arResult.NAV_STRING|safe }}{% endif %}
+  {% for item in arResult.SEARCH %}
+  <article class="bx-search-item">
+    <h3><a href="{{ item.URL|safe }}">{{ item.TITLE_FORMATED|safe }}</a></h3>
+    {% if item.BODY_FORMATED %}<p>{{ item.BODY_FORMATED|safe }}</p>{% endif %}
+    {% if item.DATE_CHANGE %}<time>{{ item.DATE_CHANGE }}</time>{% endif %}
+    {% if item.CHAIN_PATH %}<p class="bx-search-path">{{ item.CHAIN_PATH|safe }}</p>{% endif %}
+    {% if item.TAGS %}<p class="bx-search-tags">{% for tag in item.TAGS %}<a href="{{ tag.URL|safe }}">{{ tag.TAG_NAME|safe }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+  </article>
+  {% endfor %}
+  {% if arParams.DISPLAY_BOTTOM_PAGER != "N" %}{{ arResult.NAV_STRING|safe }}{% endif %}
+  {% endif %}
+</div>

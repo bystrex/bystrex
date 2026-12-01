@@ -1,0 +1,17 @@
+---
+title: My site
+description: A site on Bystrex, a website management system in Rust.
+---
+<section class="py-10">
+  <h1 class="text-4xl font-bold tracking-tight">The site is running</h1>
+  <p class="mt-4 max-w-2xl text-lg text-zinc-600">
+    This is the Bystrex sample site. Its structure lives in files: infoblocks in <code>schema/</code>,
+    templates in <code>local/templates/</code>, pages in <code>pages/</code>, menus in <code>menu/</code>.
+    Edits are picked up without a restart.
+  </p>
+</section>
+
+<section class="py-6">
+  <h2 class="text-2xl font-semibold">Latest news</h2>
+  {{ block("bx:iblock.list", iblock="news", limit=3) }}
+</section>

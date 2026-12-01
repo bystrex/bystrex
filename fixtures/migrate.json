@@ -1,0 +1,105 @@
+{
+  "manifest": {
+    "format": 1,
+    "source": "synthetic",
+    "source_encoding": "windows-1251",
+    "counts": { "iblock": 2, "section": 3, "element": 6, "page": 2, "redirect": 2, "media": 1 }
+  },
+  "records": [
+    {
+      "kind": "iblock",
+      "id": 3, "code": "news",
+      "name": "News",
+      "url_list": "#SITE_DIR#/news/",
+      "url_section": "#SITE_DIR#/news/#SECTION_CODE_PATH#/",
+      "url_element": "#SITE_DIR#/news/#SECTION_CODE_PATH#/#ELEMENT_CODE#/",
+      "seo_element_title": "{=this.Name} — {=parent.Name}"
+    },
+    { "kind": "property", "iblock": "news", "code": "SOURCE", "name": "Source", "type": "string" },
+    { "kind": "property", "iblock": "news", "code": "TAGS", "name": "Tags", "type": "string", "multiple": true },
+    {
+      "kind": "section", "iblock": "news", "id": 10, "xml_id": "s-1", "code": "company",
+      "name": "Company news", "sort": 100,
+      "description": "What is happening at the company.",
+      "legacy_path": "/новости/компания/",
+      "seo": { "title": "Company news — Example", "h1": "Company news" }
+    },
+    {
+      "kind": "section", "iblock": "news", "id": 11, "xml_id": "s-2", "parent_xml_id": "s-1", "code": "2026",
+      "name": "Year 2026", "legacy_path": "/новости/компания/2026/"
+    },
+    {
+      "kind": "section", "iblock": "news", "id": 12, "xml_id": "s-3", "code": "industry",
+      "name": "Industry news", "sort": 200
+    },
+    {
+      "kind": "element", "iblock": "news", "id": 102, "xml_id": "e-1", "section_xml_id": "s-2",
+      "code": "otkrytie-novogo-ofisa", "name": "New office opening",
+      "active_from": "2026-03-14T10:00:00",
+      "preview_text": "We have moved to a new office.",
+      "detail_text": "<p>We have moved to a new office on the embankment.</p>",
+      "props": { "SOURCE": "Press office", "TAGS": ["office", "company"] },
+      "tags": " office,company , office,",
+      "legacy_path": "/новости/компания/2026/открытие-нового-офиса/",
+      "seo": { "title": "New office opening — company news", "description": "We have moved to a new office." }
+    },
+    {
+      "kind": "element", "iblock": "news", "id": 85, "xml_id": "e-2", "section_xml_id": "s-1",
+      "code": "itogi-goda", "name": "Year in review",
+      "active_from": "2025-12-25T09:00:00",
+      "preview_text": "Summing up.",
+      "detail_text": "<p>It was a busy year.</p>",
+      "props": { "SOURCE": "Editorial team" },
+      "legacy_path": "/news/detail.php?ID=102"
+    },
+    {
+      "kind": "element", "iblock": "news", "id": 97, "xml_id": "e-3", "section_xml_id": "s-3",
+      "code": "novyy-standart", "name": "New standard adopted",
+      "active_from": "2026-02-01T12:00:00",
+      "preview_text": "The industry is moving to a new standard.",
+      "detail_text": "<p>The standard takes effect in July.</p>",
+      "props": { "TAGS": ["standard"] }
+    },
+    {
+      "kind": "element", "iblock": "news", "id": 110, "xml_id": "e-4",
+      "code": "chernovik", "name": "Draft", "active": false,
+      "legacy_path": "/новости/черновик/"
+    },
+    {
+      "kind": "iblock",
+      "id": 7, "code": "services",
+      "name": "Services",
+      "url_list": "#SITE_DIR#/services/",
+      "url_element": "#SITE_DIR#/services/#ELEMENT_CODE#/"
+    },
+    { "kind": "property", "iblock": "services", "code": "DURATION", "name": "Duration, days", "type": "number" },
+    {
+      "kind": "element", "iblock": "services", "id": 204, "xml_id": "srv-1",
+      "code": "audit-sayta", "name": "Site audit", "sort": 100,
+      "preview_text": "We check speed and errors.",
+      "detail_text": "<p>A report with prioritized fixes.</p>",
+      "props": { "DURATION": 5 },
+      "legacy_path": "/услуги/аудит-сайта/"
+    },
+    {
+      "kind": "element", "iblock": "services", "xml_id": "srv-2",
+      "code": "pereezd", "name": "Site move", "sort": 200,
+      "preview_text": "We move the site and keep its addresses.",
+      "detail_text": "<p>Page addresses and search rankings are kept.</p>",
+      "props": { "DURATION": 14 }
+    },
+    {
+      "kind": "page", "path": "/about/", "title": "About the company",
+      "description": "Who we are and what we do.",
+      "legacy_path": "/about/index.php",
+      "html": "<h1>About the company</h1>\n<p>We have been building websites since 2010.</p>\n"
+    },
+    {
+      "kind": "page", "path": "/contacts/", "title": "Contacts",
+      "html": "<h1>Contacts</h1>\n<p>Write to info@example.test.</p>\n"
+    },
+    { "kind": "redirect", "from": "/company.html", "to": "/about/" },
+    { "kind": "redirect", "from": "/old-news/*", "to": "/news/*", "code": 301 },
+    { "kind": "media", "id": 1, "path": "/upload/iblock/a1/office.jpg", "width": 800, "height": 600 }
+  ]
+}

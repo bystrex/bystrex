@@ -1,0 +1,30 @@
+{#- Built-in `bx:news.detail` template. `KEY` is already escaped (`|safe`),
+    `~KEY` is the original value. A site template replaces this one with its own:
+    components/bx/news.detail/.default/template.html. -#}
+{% macro value(prop) -%}
+{%- if prop.DISPLAY_VALUE is sequence and prop.DISPLAY_VALUE is not string -%}
+{%- for v in prop.DISPLAY_VALUE %}{{ v|safe }}{% if not loop.last %} / {% endif %}{% endfor -%}
+{%- else %}{{ prop.DISPLAY_VALUE|safe }}{% endif -%}
+{%- endmacro %}
+<article class="bx-news-detail">
+  {% if arParams.DISPLAY_PICTURE != "N" and arResult.DETAIL_PICTURE %}
+  <img src="{{ arResult.DETAIL_PICTURE.SRC }}" width="{{ arResult.DETAIL_PICTURE.WIDTH }}" height="{{ arResult.DETAIL_PICTURE.HEIGHT }}" alt="{{ arResult.DETAIL_PICTURE.ALT|safe }}" title="{{ arResult.DETAIL_PICTURE.TITLE|safe }}">
+  {% endif %}
+  {% if arParams.DISPLAY_DATE != "N" and arResult.DISPLAY_ACTIVE_FROM %}<time>{{ arResult.DISPLAY_ACTIVE_FROM }}</time>{% endif %}
+  {% if arParams.DISPLAY_NAME != "N" %}<h3>{{ arResult['~NAME'] }}</h3>{% endif %}
+  {% if arParams.DISPLAY_TOP_PAGER == "Y" and arResult.NAV_STRING is defined %}{{ arResult.NAV_STRING|safe }}{% endif %}
+  {% if arResult.NAV_RESULT %}
+  <div>{{ arResult.NAV_TEXT|safe }}</div>
+  {% elif arResult.DETAIL_TEXT %}
+  <div>{{ arResult.DETAIL_TEXT|safe }}</div>
+  {% else %}
+  <div>{{ arResult.PREVIEW_TEXT|safe }}</div>
+  {% endif %}
+  {% if arParams.DISPLAY_BOTTOM_PAGER != "N" and arResult.NAV_STRING is defined %}{{ arResult.NAV_STRING|safe }}{% endif %}
+  {% if arResult.DISPLAY_PROPERTIES is mapping %}
+  {% for code, prop in arResult.DISPLAY_PROPERTIES|items %}<p><b>{{ prop['~NAME'] }}:</b> {{ value(prop) }}</p>{% endfor %}
+  {% endif %}
+  {% if arParams.USE_SHARE is defined and arParams.USE_SHARE == "Y" %}
+  <div class="news-detail-share">{{ block("bx:main.share", HANDLERS=arParams.SHARE_HANDLERS, PAGE_URL=arResult["~DETAIL_PAGE_URL"], PAGE_TITLE=arResult["~NAME"], HIDE=arParams.SHARE_HIDE) }}</div>
+  {% endif %}
+</article>

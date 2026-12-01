@@ -1,0 +1,7789 @@
+[
+ {
+  "id": "tr-basic",
+  "kind": "translit",
+  "input": {
+   "text": "Привет мир",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "privet-mir"
+ },
+ {
+  "id": "tr-yo",
+  "kind": "translit",
+  "input": {
+   "text": "Ёлка",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "yelka"
+ },
+ {
+  "id": "tr-multi",
+  "kind": "translit",
+  "input": {
+   "text": "Щука и Хурма",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "shchuka-i-khurma"
+ },
+ {
+  "id": "tr-hard-sign",
+  "kind": "translit",
+  "input": {
+   "text": "Объявление",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "obyavlenie"
+ },
+ {
+  "id": "tr-podezd",
+  "kind": "translit",
+  "input": {
+   "text": "Подъезд",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "podezd"
+ },
+ {
+  "id": "tr-punct-tail",
+  "kind": "translit",
+  "input": {
+   "text": "Цена: 100 руб.",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "tsena-100-rub"
+ },
+ {
+  "id": "tr-lead-spaces",
+  "kind": "translit",
+  "input": {
+   "text": "  Ведущие пробелы",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "-vedushchie-probely"
+ },
+ {
+  "id": "tr-trail-space",
+  "kind": "translit",
+  "input": {
+   "text": "Конец ",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "konets-"
+ },
+ {
+  "id": "tr-amp",
+  "kind": "translit",
+  "input": {
+   "text": "A&B",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "a-b"
+ },
+ {
+  "id": "tr-hyphen",
+  "kind": "translit",
+  "input": {
+   "text": "Рок-н-ролл",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "rok-n-roll"
+ },
+ {
+  "id": "tr-plus",
+  "kind": "translit",
+  "input": {
+   "text": "C++ для всех",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "c-dlya-vsekh"
+ },
+ {
+  "id": "tr-latin",
+  "kind": "translit",
+  "input": {
+   "text": "iPhone 15 Pro Max",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "iphone-15-pro-max"
+ },
+ {
+  "id": "tr-ukr",
+  "kind": "translit",
+  "input": {
+   "text": "Їжак ґанок",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "izhak-ganok"
+ },
+ {
+  "id": "tr-accent",
+  "kind": "translit",
+  "input": {
+   "text": "Café",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "caf"
+ },
+ {
+  "id": "tr-percent",
+  "kind": "translit",
+  "input": {
+   "text": "100%",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "100"
+ },
+ {
+  "id": "tr-y-e",
+  "kind": "translit",
+  "input": {
+   "text": "Ыы Эхо",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "yy-ekho"
+ },
+ {
+  "id": "tr-dot-num",
+  "kind": "translit",
+  "input": {
+   "text": "1.5 кг",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "1-5-kg"
+ },
+ {
+  "id": "tr-underscore",
+  "kind": "translit",
+  "input": {
+   "text": "Тест_код",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "test-kod"
+ },
+ {
+  "id": "tr-emoji",
+  "kind": "translit",
+  "input": {
+   "text": "Кофе ☕ с молоком",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "kofe-s-molokom"
+ },
+ {
+  "id": "tr-tab",
+  "kind": "translit",
+  "input": {
+   "text": "Слово\tслово\nслово",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "slovo-slovo-slovo"
+ },
+ {
+  "id": "tr-lead-punct",
+  "kind": "translit",
+  "input": {
+   "text": "«Ромашка»",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "romashka"
+ },
+ {
+  "id": "tr-quote-mid",
+  "kind": "translit",
+  "input": {
+   "text": "Чай «Ромашка» 50 г",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "chay-romashka-50-g"
+ },
+ {
+  "id": "tr-maxlen",
+  "kind": "translit",
+  "input": {
+   "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+ },
+ {
+  "id": "tr-maxlen-overflow",
+  "kind": "translit",
+  "input": {
+   "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaщ",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaashch"
+ },
+ {
+  "id": "tr-maxlen-cut20",
+  "kind": "translit",
+  "input": {
+   "text": "Очень длинное название товара для проверки",
+   "params": {
+    "max_len": 20,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "ochen-dlinnoe-nazvan"
+ },
+ {
+  "id": "tr-upper",
+  "kind": "translit",
+  "input": {
+   "text": "Привет мир",
+   "params": {
+    "max_len": 100,
+    "change_case": "U",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "PRIVET-MIR"
+ },
+ {
+  "id": "tr-keepcase",
+  "kind": "translit",
+  "input": {
+   "text": "Привет Мир",
+   "params": {
+    "max_len": 100,
+    "change_case": false,
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "Privet-Mir"
+ },
+ {
+  "id": "tr-noeat",
+  "kind": "translit",
+  "input": {
+   "text": "a  b--c",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": false
+   }
+  },
+  "expected": "a--b--c"
+ },
+ {
+  "id": "tr-noeat-lead",
+  "kind": "translit",
+  "input": {
+   "text": " a",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": false
+   }
+  },
+  "expected": "-a"
+ },
+ {
+  "id": "tr-defaults",
+  "kind": "translit",
+  "input": {
+   "text": "Привет, мир!",
+   "params": {}
+  },
+  "expected": "privet_mir"
+ },
+ {
+  "id": "tr-x-ts",
+  "kind": "translit",
+  "input": {
+   "text": "Цыц Хохлома",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "tsyts-khokhloma"
+ },
+ {
+  "id": "tr-shch-yu-ya",
+  "kind": "translit",
+  "input": {
+   "text": "Щёлково Юля Яна",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "shchyelkovo-yulya-yana"
+ },
+ {
+  "id": "tr-ii",
+  "kind": "translit",
+  "input": {
+   "text": "Йогурт Мой",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "yogurt-moy"
+ },
+ {
+  "id": "tpl-basic",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=this.Name}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "Кроссовки Nike Air"
+ },
+ {
+  "id": "tpl-case-insensitive",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=THIS.NAME} {=This.Code}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "Кроссовки Nike Air krossovki-nike-air"
+ },
+ {
+  "id": "tpl-text-around",
+  "kind": "seo_template",
+  "input": {
+   "template": "Купить {=this.Name} в разделе {=parent.Name} — {=iblock.Name}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "Купить Кроссовки Nike Air в разделе Обувь — Каталог"
+ },
+ {
+  "id": "tpl-unknown-field",
+  "kind": "seo_template",
+  "input": {
+   "template": "[{=this.Foo}]",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "[]"
+ },
+ {
+  "id": "tpl-unknown-entity",
+  "kind": "seo_template",
+  "input": {
+   "template": "[{=grandparent.Name}]",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "[]"
+ },
+ {
+  "id": "tpl-lower",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=lower this.Name}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "кроссовки nike air"
+ },
+ {
+  "id": "tpl-upper",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=upper this.Name}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "КРОССОВКИ NIKE AIR"
+ },
+ {
+  "id": "tpl-sections-concat",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=concat this.sections.name \" / \"}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "Каталог / Мужчинам / Обувь"
+ },
+ {
+  "id": "tpl-sections-concat-name",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=concat this.sections.name this.name \" / \"}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "Каталог / Мужчинам / Обувь / Кроссовки Nike Air"
+ },
+ {
+  "id": "tpl-limit-words",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=limit this.PreviewText \" \" 3}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "Лёгкие беговые кроссовки"
+ },
+ {
+  "id": "tpl-translit-fn",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=translit this.Name}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "KrossovkiNikeAir"
+ },
+ {
+  "id": "tpl-mod-l",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=this.Name}/l",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "кроссовки nike air"
+ },
+ {
+  "id": "tpl-mod-t",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=this.Name}/t-",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "Krossovki-Nike-Air"
+ },
+ {
+  "id": "tpl-mod-lt",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=this.Name} {=parent.Name}/lt-",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "krossovki-nike-air-obuv"
+ },
+ {
+  "id": "tpl-mod-tl",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=this.Name}/t_l",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "krossovki_nike_air"
+ },
+ {
+  "id": "tpl-mod-t-nochar",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=this.Name}/t",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "KrossovkiNikeAir"
+ },
+ {
+  "id": "tpl-multi-prop",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=this.property.color}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "Красный Синий Красный"
+ },
+ {
+  "id": "tpl-distinct",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=distinct this.property.color}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "Красный Синий"
+ },
+ {
+  "id": "tpl-concat-distinct",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=concat {=distinct this.property.color} \", \"}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "Красный, Синий"
+ },
+ {
+  "id": "tpl-min",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=min this.property.prices}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "500 руб."
+ },
+ {
+  "id": "tpl-max",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=max this.property.prices}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "2 500 руб."
+ },
+ {
+  "id": "tpl-ucfirst",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=ucfirst {=lower this.Name}}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "Кроссовки nike air"
+ },
+ {
+  "id": "tpl-ucwords",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=ucwords {=lower this.Name}}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "Кроссовки Nike Air"
+ },
+ {
+  "id": "tpl-striptags",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=striptags this.DetailText}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "Описание жирное"
+ },
+ {
+  "id": "tpl-unknown-fn",
+  "kind": "seo_template",
+  "input": {
+   "template": "[{=foo this.Name}]",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "[]"
+ },
+ {
+  "id": "tpl-concat-skip-empty",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=concat this.property.empty this.property.brand \" | \"}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "Nike"
+ },
+ {
+  "id": "tpl-concat-number",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=concat this.Code 2024 \"-\"}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "krossovki-nike-air-2024"
+ },
+ {
+  "id": "tpl-space-after-open",
+  "kind": "seo_template",
+  "input": {
+   "template": "[{= this.Name}]",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "[]"
+ },
+ {
+  "id": "tpl-space-before-close",
+  "kind": "seo_template",
+  "input": {
+   "template": "[{=this.Name }]",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "[Кроссовки Nike Air]"
+ },
+ {
+  "id": "tpl-unclosed",
+  "kind": "seo_template",
+  "input": {
+   "template": "Купить {=this.Name",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "Купить Кроссовки Nike Air"
+ },
+ {
+  "id": "tpl-stray-brace",
+  "kind": "seo_template",
+  "input": {
+   "template": "a } b {=this.Code}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "a } b krossovki-nike-air"
+ },
+ {
+  "id": "tpl-property-by-code-case",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=this.property.BRAND}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "Nike"
+ },
+ {
+  "id": "tpl-no-formula",
+  "kind": "seo_template",
+  "input": {
+   "template": "Просто текст",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "Просто текст"
+ },
+ {
+  "id": "tpl-contrast",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=contrast this.PreviewText \" \" 2}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "Красный",
+      "Синий",
+      "Красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ]
+    }
+   }
+  },
+  "expected": "Лёгкие беговые"
+ },
+ {
+  "id": "url-canonical-absolute",
+  "kind": "url_template",
+  "input": {
+   "template": "https://#SERVER_NAME##SITE_DIR#catalog/#SECTION_CODE#/#ELEMENT_CODE#/",
+   "page": "element",
+   "id": 5,
+   "code": "krossovki",
+   "section_path": [
+    "obuv"
+   ],
+   "site_dir": "/",
+   "server_name": "shop.example"
+  },
+  "expected": "https://shop.example/catalog/obuv/krossovki/",
+  "description": "#SERVER_NAME# подставляется только при построении абсолютного адреса (канонический URL)"
+ },
+ {
+  "id": "sm-name-underscore",
+  "kind": "sitemap_filename",
+  "input": {
+   "name": "sitemap_iblock_3"
+  },
+  "expected": "sitemap-iblock-3.xml"
+ },
+ {
+  "id": "sm-name-ext-kept",
+  "kind": "sitemap_filename",
+  "input": {
+   "name": "sitemap.xml"
+  },
+  "expected": "sitemap.xml"
+ },
+ {
+  "id": "sm-name-no-ext",
+  "kind": "sitemap_filename",
+  "input": {
+   "name": "sitemap-files"
+  },
+  "expected": "sitemap-files.xml"
+ },
+ {
+  "id": "robots-sitemap-dedup-case",
+  "kind": "robots_add_sitemap",
+  "input": {
+   "robots": "User-Agent: *\r\nDisallow: /bitrix/\r\nsitemap: https://shop.example/SITEMAP.xml\r\n",
+   "sitemap_url": "https://shop.example/sitemap.xml"
+  },
+  "expected": {
+   "changed": false
+  }
+ },
+ {
+  "id": "robots-sitemap-add",
+  "kind": "robots_add_sitemap",
+  "input": {
+   "robots": "User-Agent: *\r\nDisallow: /bitrix/\r\n",
+   "sitemap_url": "https://shop.example/sitemap.xml"
+  },
+  "expected": {
+   "changed": true,
+   "contains_line": "Sitemap: https://shop.example/sitemap.xml"
+  }
+ },
+ {
+  "id": "tr2-keep-Щука",
+  "kind": "translit",
+  "input": {
+   "text": "Щука",
+   "params": {
+    "max_len": 100,
+    "change_case": false,
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "SHCHuka"
+ },
+ {
+  "id": "tr2-keep-ЩУКА",
+  "kind": "translit",
+  "input": {
+   "text": "ЩУКА",
+   "params": {
+    "max_len": 100,
+    "change_case": false,
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "SHCHUKA"
+ },
+ {
+  "id": "tr2-keep-Ёлка",
+  "kind": "translit",
+  "input": {
+   "text": "Ёлка",
+   "params": {
+    "max_len": 100,
+    "change_case": false,
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "YElka"
+ },
+ {
+  "id": "tr2-keep-ЁЛКА",
+  "kind": "translit",
+  "input": {
+   "text": "ЁЛКА",
+   "params": {
+    "max_len": 100,
+    "change_case": false,
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "YELKA"
+ },
+ {
+  "id": "tr2-keep-Хлеб",
+  "kind": "translit",
+  "input": {
+   "text": "Хлеб",
+   "params": {
+    "max_len": 100,
+    "change_case": false,
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "KHleb"
+ },
+ {
+  "id": "tr2-keep-Цех",
+  "kind": "translit",
+  "input": {
+   "text": "Цех",
+   "params": {
+    "max_len": 100,
+    "change_case": false,
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "TSekh"
+ },
+ {
+  "id": "tr2-keep-Жук",
+  "kind": "translit",
+  "input": {
+   "text": "Жук",
+   "params": {
+    "max_len": 100,
+    "change_case": false,
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "ZHuk"
+ },
+ {
+  "id": "tr2-keep-Юла",
+  "kind": "translit",
+  "input": {
+   "text": "Юла",
+   "params": {
+    "max_len": 100,
+    "change_case": false,
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "YUla"
+ },
+ {
+  "id": "tr2-keep-Яма",
+  "kind": "translit",
+  "input": {
+   "text": "Яма",
+   "params": {
+    "max_len": 100,
+    "change_case": false,
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "YAma"
+ },
+ {
+  "id": "tr2-keep-Чай",
+  "kind": "translit",
+  "input": {
+   "text": "Чай",
+   "params": {
+    "max_len": 100,
+    "change_case": false,
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "CHay"
+ },
+ {
+  "id": "tr2-keep-Шум",
+  "kind": "translit",
+  "input": {
+   "text": "Шум",
+   "params": {
+    "max_len": 100,
+    "change_case": false,
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "SHum"
+ },
+ {
+  "id": "tr2-keep-ЩЁКИ",
+  "kind": "translit",
+  "input": {
+   "text": "ЩЁКИ",
+   "params": {
+    "max_len": 100,
+    "change_case": false,
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "SHCHYEKI"
+ },
+ {
+  "id": "tr2-ws-nbsp",
+  "kind": "translit",
+  "input": {
+   "text": "Привет мир",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "privet-mir"
+ },
+ {
+  "id": "tr2-ws-cr",
+  "kind": "translit",
+  "input": {
+   "text": "Привет\r\nмир",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "privet-mir"
+ },
+ {
+  "id": "tr2-ws-vt",
+  "kind": "translit",
+  "input": {
+   "text": "Привет\u000bмир",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "privet-mir"
+ },
+ {
+  "id": "tr2-ws-emsp",
+  "kind": "translit",
+  "input": {
+   "text": "Привет мир",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "privet-mir"
+ },
+ {
+  "id": "tr2-ws-ff",
+  "kind": "translit",
+  "input": {
+   "text": "Привет\fмир",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "privet-mir"
+ },
+ {
+  "id": "tr2-ws-nnbsp",
+  "kind": "translit",
+  "input": {
+   "text": "100 г",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "100-g"
+ },
+ {
+  "id": "tr2-creme",
+  "kind": "translit",
+  "input": {
+   "text": "Crème brûlée",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "cr-me-br-l-e"
+ },
+ {
+  "id": "tr2-eszett",
+  "kind": "translit",
+  "input": {
+   "text": "Straße",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "stra-e"
+ },
+ {
+  "id": "tr2-arabic-digit",
+  "kind": "translit",
+  "input": {
+   "text": "Цена ٣",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "tsena-"
+ },
+ {
+  "id": "tr2-greek",
+  "kind": "translit",
+  "input": {
+   "text": "Альфа α бета β",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "alfa-beta-"
+ },
+ {
+  "id": "tr2-greek-only",
+  "kind": "translit",
+  "input": {
+   "text": "αβγ",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "-"
+ },
+ {
+  "id": "tr2-empty-repl",
+  "kind": "translit",
+  "input": {
+   "text": "Кроссовки Nike Air",
+   "params": {
+    "max_len": 100,
+    "change_case": false,
+    "replace_space": "",
+    "replace_other": "",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "KrossovkiNikeAir"
+ },
+ {
+  "id": "tr2-empty-repl-punct",
+  "kind": "translit",
+  "input": {
+   "text": "Цена: 100, руб.",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "",
+    "replace_other": "",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "tsena100rub"
+ },
+ {
+  "id": "tr2-multi-repl",
+  "kind": "translit",
+  "input": {
+   "text": "Привет мир!",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "--",
+    "replace_other": "--",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "privet--mir"
+ },
+ {
+  "id": "tr2-multi-repl-double",
+  "kind": "translit",
+  "input": {
+   "text": "а  б",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "--",
+    "replace_other": "--",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "a--b"
+ },
+ {
+  "id": "tr2-diff-repl",
+  "kind": "translit",
+  "input": {
+   "text": "а б,в",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "_",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "a_b-v"
+ },
+ {
+  "id": "tr2-diff-repl-adjacent",
+  "kind": "translit",
+  "input": {
+   "text": "а, б",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "_",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "a-_b"
+ },
+ {
+  "id": "tr2-first-space-quote",
+  "kind": "translit",
+  "input": {
+   "text": " «Ромашка»",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "-romashka"
+ },
+ {
+  "id": "tr2-first-hard-quote",
+  "kind": "translit",
+  "input": {
+   "text": "ъ«Ромашка»",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "-romashka",
+  "description": "«первый символ» — позиция во входе, а не пустой вывод"
+ },
+ {
+  "id": "tr2-quotes-bang",
+  "kind": "translit",
+  "input": {
+   "text": "\"ab\"!",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "ab-"
+ },
+ {
+  "id": "tr2-only-punct",
+  "kind": "translit",
+  "input": {
+   "text": "!!!",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "-"
+ },
+ {
+  "id": "tr2-two-punct",
+  "kind": "translit",
+  "input": {
+   "text": "!!",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": ""
+ },
+ {
+  "id": "tr2-last-space-after-punct",
+  "kind": "translit",
+  "input": {
+   "text": "а! ",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "a-"
+ },
+ {
+  "id": "tr2-soft-between-repl",
+  "kind": "translit",
+  "input": {
+   "text": "а ь б",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "a-b"
+ },
+ {
+  "id": "tr2-soft-then-punct",
+  "kind": "translit",
+  "input": {
+   "text": "аь!б",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "a-b"
+ },
+ {
+  "id": "tr2-maxlen-chars",
+  "kind": "translit",
+  "input": {
+   "text": "щщщщщ",
+   "params": {
+    "max_len": 4,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "shch"
+ },
+ {
+  "id": "tr2-maxlen-upper-keep",
+  "kind": "translit",
+  "input": {
+   "text": "ЩЩЩ",
+   "params": {
+    "max_len": 5,
+    "change_case": false,
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "SHCHSHCH",
+  "description": "лимит в символах, проверка после добавления: 5 → 8"
+ },
+ {
+  "id": "tr2-maxlen-nonascii-repl",
+  "kind": "translit",
+  "input": {
+   "text": "а б в г",
+   "params": {
+    "max_len": 3,
+    "change_case": "L",
+    "replace_space": "—",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "a—b"
+ },
+ {
+  "id": "tr2-maxlen-exact",
+  "kind": "translit",
+  "input": {
+   "text": "abcde",
+   "params": {
+    "max_len": 5,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "abcde"
+ },
+ {
+  "id": "tr2-maxlen-repl-tail",
+  "kind": "translit",
+  "input": {
+   "text": "abcd ef",
+   "params": {
+    "max_len": 5,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "abcd-"
+ },
+ {
+  "id": "tr2-ukr-ye",
+  "kind": "translit",
+  "input": {
+   "text": "Європа",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "vropa"
+ },
+ {
+  "id": "tr2-ukr-ye-lower",
+  "kind": "translit",
+  "input": {
+   "text": "є",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": ""
+ },
+ {
+  "id": "tr2-bel-u",
+  "kind": "translit",
+  "input": {
+   "text": "Ўладзімір ў",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "ladzimir-"
+ },
+ {
+  "id": "tr2-ukr-I",
+  "kind": "translit",
+  "input": {
+   "text": "Іван Їжак Ґудзик",
+   "params": {
+    "max_len": 100,
+    "change_case": false,
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "Ivan-Izhak-Gudzik"
+ },
+ {
+  "id": "tr2-ukr-apos",
+  "kind": "translit",
+  "input": {
+   "text": "м'ята",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "m-yata"
+ },
+ {
+  "id": "tr2-safe-chars-off",
+  "kind": "translit",
+  "input": {
+   "text": "a.b",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   }
+  },
+  "expected": "a-b"
+ },
+ {
+  "id": "tr2-lang-en",
+  "kind": "translit",
+  "input": {
+   "text": "Привет мир",
+   "params": {
+    "max_len": 100,
+    "change_case": "L",
+    "replace_space": "-",
+    "replace_other": "-",
+    "delete_repeat_replace": true
+   },
+   "lang": "en"
+  },
+  "expected": "-",
+  "description": "язык интерфейса en: таблица пуста, кириллица целиком уходит в заменители"
+ },
+ {
+  "id": "tpl2-lower-list",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=lower this.property.color}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "красный синий красный"
+ },
+ {
+  "id": "tpl2-ucfirst-list",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=ucfirst this.property.color}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "Красный синий красный"
+ },
+ {
+  "id": "tpl2-translit-list",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=translit this.property.color}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "krasnyysiniykrasnyy"
+ },
+ {
+  "id": "tpl2-upper-list",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=upper this.property.multiword}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "ТЁМНО СИНИЙ СВЕТЛО ЗЕЛЁНЫЙ"
+ },
+ {
+  "id": "tpl2-ucwords-list",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=ucwords this.property.multiword}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "Тёмно Синий Светло Зелёный"
+ },
+ {
+  "id": "tpl2-limit-class",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=limit this.property.txt \", .\" 10}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "раз два три четыре"
+ },
+ {
+  "id": "tpl2-limit-class-2",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=limit this.property.txt \", .\" 2}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "раз два"
+ },
+ {
+  "id": "tpl2-limit-n-big",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=limit this.PreviewText \" \" 99}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "Лёгкие беговые кроссовки для города и парка"
+ },
+ {
+  "id": "tpl2-limit-n-zero",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=limit this.PreviewText \" \" 0}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": ""
+ },
+ {
+  "id": "tpl2-limit-n-neg",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=limit this.PreviewText \" \" -2}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "Лёгкие беговые"
+ },
+ {
+  "id": "tpl2-limit-n-text",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=limit this.PreviewText \" \" \"abc\"}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": {
+   "error": "исключение при вычислении"
+  },
+  "description": "нечисловой N — ошибка выполнения, значение не вычисляется"
+ },
+ {
+  "id": "tpl2-limit-list",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=limit this.property.color \" \" 2}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "красный синий"
+ },
+ {
+  "id": "tpl2-limit-list-concat",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=concat {=limit this.property.color \" \" 2} \", \"}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "красный, синий"
+ },
+ {
+  "id": "tpl2-limit-multispace",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=limit \"a   b  c\" \" \" 2}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "a b"
+ },
+ {
+  "id": "tpl2-limit-lead-delim",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=limit \" a b\" \" \" 2}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": " a"
+ },
+ {
+  "id": "tpl2-contrast-rep",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=contrast this.property.rep \" \" 3}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "кот пёс мышь"
+ },
+ {
+  "id": "tpl2-contrast-tie",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=contrast this.property.rep2 \" \" 3}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "бета альфа гамма"
+ },
+ {
+  "id": "tpl2-contrast-tags",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=contrast this.property.tagged \" \" 5}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "кот кот, пёс"
+ },
+ {
+  "id": "tpl2-contrast-punct",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=contrast this.property.tagged \" ,\" 5}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "кот пёс"
+ },
+ {
+  "id": "tpl2-contrast-concat",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=concat {=contrast this.property.rep \" \" 2} \", \"}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "кот, пёс"
+ },
+ {
+  "id": "tpl2-contrast-short",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=contrast this.property.rep \" \" 10}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "кот пёс мышь Кот"
+ },
+ {
+  "id": "tpl2-min-dec-vs-int",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=min this.property.mixed}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "999 руб."
+ },
+ {
+  "id": "tpl2-max-dec-vs-int",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=max this.property.mixed}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "1 000,50 руб."
+ },
+ {
+  "id": "tpl2-min-neg",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=min this.property.neg \"3\"}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "3"
+ },
+ {
+  "id": "tpl2-min-from",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=min this.property.from \"200 руб.\"}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "200 руб."
+ },
+ {
+  "id": "tpl2-min-nodigits",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=min this.property.nodig \"200\"}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "договорная"
+ },
+ {
+  "id": "tpl2-max-nodigits",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=max this.property.nodig \"abc\"}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "договорная"
+ },
+ {
+  "id": "tpl2-min-empty",
+  "kind": "seo_template",
+  "input": {
+   "template": "[{=min this.property.emptylist}]",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "[]"
+ },
+ {
+  "id": "tpl2-min-one",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=min this.property.one}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "единственный"
+ },
+ {
+  "id": "tpl2-min-tie",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=min this.property.eq}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "100 руб."
+ },
+ {
+  "id": "tpl2-max-tie",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=max this.property.eq}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "100 руб."
+ },
+ {
+  "id": "tpl2-max-entity",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=max this.property.ent}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "10&#160;000 руб."
+ },
+ {
+  "id": "tpl2-ucwords-delims",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=ucwords this.property.words}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "Рок-Н-Ролл O'neil «Ёлка» (Мир) Mc Donald"
+ },
+ {
+  "id": "tpl2-ucfirst-empty",
+  "kind": "seo_template",
+  "input": {
+   "template": "[{=ucfirst this.property.empty}]",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "[]"
+ },
+ {
+  "id": "tpl2-ucfirst-yo",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=ucfirst \"ёлка\"}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "Ёлка"
+ },
+ {
+  "id": "tpl2-striptags",
+  "kind": "seo_template",
+  "input": {
+   "template": "[{=striptags this.property.html}]",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "[A &amp; B&nbsp;CDalert(1) E  F]"
+ },
+ {
+  "id": "tpl2-mod-mid",
+  "kind": "seo_template",
+  "input": {
+   "template": "a/lb {=this.Code}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "a/lb krossovki-nike-air"
+ },
+ {
+  "id": "tpl2-mod-text-t",
+  "kind": "seo_template",
+  "input": {
+   "template": "Скидки 1/t",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "Skidki1",
+  "description": "текст, законно кончающийся на /t, съедается как модификатор"
+ },
+ {
+  "id": "tpl2-mod-text-l",
+  "kind": "seo_template",
+  "input": {
+   "template": "Размер XL/l",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "размер xl"
+ },
+ {
+  "id": "tpl2-mod-l-then-t",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=this.Name}/l/t-",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "Krossovki-Nike-Air-l"
+ },
+ {
+  "id": "tpl2-mod-tl-char",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=this.Name}/tl",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "KrossovkilNikelAir"
+ },
+ {
+  "id": "tpl2-mod-unclosed",
+  "kind": "seo_template",
+  "input": {
+   "template": "Купить {=this.Name/l",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "купить кроссовки nike air"
+ },
+ {
+  "id": "tpl2-mod-only",
+  "kind": "seo_template",
+  "input": {
+   "template": "/l",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": ""
+ },
+ {
+  "id": "tpl2-mod-upper-L",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=this.Name}/L",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "Кроссовки Nike Air/L"
+ },
+ {
+  "id": "tpl2-mod-t-dash-mb",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=this.Name}/t—",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "Кроссовки Nike Air/t—",
+  "description": "многобайтный заменитель после /t не распознаётся как модификатор"
+ },
+ {
+  "id": "tpl2-mod-ltl",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=this.Name}/lt_l",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "krossovki_nike_air"
+ },
+ {
+  "id": "tpl2-mod-t-space",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=this.Name}/t ",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "Krossovki Nike Air"
+ },
+ {
+  "id": "tpl2-brace-in-quotes",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=concat \"a}b\" this.Name \"\"}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "b\" this.Name \"\"}",
+  "description": "} внутри кавычек закрывает формулу; хвост выводится как текст"
+ },
+ {
+  "id": "tpl2-open-in-quotes",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=concat \"x{=this.Code}y\" \"-\"}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "krossovki-nike-air"
+ },
+ {
+  "id": "tpl2-quotes-outside",
+  "kind": "seo_template",
+  "input": {
+   "template": "Кроссовки \"{=this.Name}\"",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "Кроссовки \"Кроссовки Nike Air\""
+ },
+ {
+  "id": "tpl2-quote-sep-space",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=concat \"a\" \"b\" \" \"}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "a b"
+ },
+ {
+  "id": "tpl2-amp",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=this.property.amp}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "Tom & Jerry"
+ },
+ {
+  "id": "tpl2-amp-html",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=this.property.html}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>"
+ },
+ {
+  "id": "tpl2-num-decimal",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=concat this.Code 2024.50 \"-\"}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "krossovki-nike-air",
+  "description": "2024.50 разбирается как поле сущности и даёт пусто"
+ },
+ {
+  "id": "tpl2-num-lead-zero",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=concat this.Code 007 \"-\"}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "krossovki-nike-air-007"
+ },
+ {
+  "id": "tpl2-num-neg",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=concat this.Code -3 \"-\"}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "krossovki-nike-air-3"
+ },
+ {
+  "id": "tpl2-num-quoted",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=concat this.Code \"2024.50\" \"-\"}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "krossovki-nike-air-2024.50"
+ },
+ {
+  "id": "tpl2-word-arg",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=concat this.Code abc \"-\"}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "krossovki-nike-air"
+ },
+ {
+  "id": "tpl2-fn-upper-name",
+  "kind": "seo_template",
+  "input": {
+   "template": "[{=LOWER this.Name}]",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "[кроссовки nike air]"
+ },
+ {
+  "id": "tpl2-concat-sep-only",
+  "kind": "seo_template",
+  "input": {
+   "template": "[{=concat \"-\"}]",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "[]"
+ },
+ {
+  "id": "tpl2-concat-nosep",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=concat this.Name}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": ""
+ },
+ {
+  "id": "tpl2-nested-entity",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=this.parent.Name}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "Обувь"
+ },
+ {
+  "id": "tpl2-no-this-prefix",
+  "kind": "seo_template",
+  "input": {
+   "template": "{=sections.name}",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "Каталог Мужчинам Обувь"
+ },
+ {
+  "id": "tpl2-field-only",
+  "kind": "seo_template",
+  "input": {
+   "template": "[{=name}]",
+   "context": {
+    "this": {
+     "Name": "Кроссовки Nike Air",
+     "Code": "krossovki-nike-air",
+     "PreviewText": "Лёгкие беговые кроссовки для города и парка",
+     "DetailText": "<p>Описание <b>жирное</b></p>"
+    },
+    "parent": {
+     "Name": "Обувь",
+     "Code": "obuv"
+    },
+    "iblock": {
+     "Name": "Каталог",
+     "Code": "catalog"
+    },
+    "sections": [
+     "Каталог",
+     "Мужчинам",
+     "Обувь"
+    ],
+    "this.property": {
+     "color": [
+      "красный",
+      "синий",
+      "красный"
+     ],
+     "brand": "Nike",
+     "empty": "",
+     "prices": [
+      "1 000 руб.",
+      "500 руб.",
+      "2 500 руб."
+     ],
+     "txt": "раз, два. три,, четыре",
+     "rep": "кот пёс кот мышь пёс кот Кот а а а",
+     "rep2": "бета альфа бета альфа гамма",
+     "tagged": "<b>кот</b> кот, <i>пёс</i>",
+     "dec": "1 000,50 руб.",
+     "neg": "-5",
+     "from": "от 300",
+     "nodig": "договорная",
+     "eq": [
+      "100 руб.",
+      "100 р."
+     ],
+     "mixed": [
+      "1 000,50 руб.",
+      "999 руб."
+     ],
+     "ent": [
+      "10&#160;000 руб.",
+      "9 000 руб."
+     ],
+     "words": "рок-н-ролл o'neil «ёлка» (мир) mc donald",
+     "html": "A &amp; B&nbsp;C<br>D<script>alert(1)</script> E  <p>F</p>",
+     "amp": "Tom & Jerry",
+     "emptylist": [],
+     "one": [
+      "единственный"
+     ],
+     "multiword": [
+      "тёмно синий",
+      "светло зелёный"
+     ]
+    }
+   }
+  },
+  "expected": "[]"
+ },
+ {
+  "id": "url-v-element-path",
+  "kind": "url_template",
+  "input": {
+   "template": "#SITE_DIR#/catalog/#SECTION_CODE_PATH#/#ELEMENT_CODE#/",
+   "page": "element",
+   "id": 5,
+   "code": "krossovki",
+   "section_path": [
+    "muzhchinam",
+    "obuv"
+   ],
+   "site_dir": "/"
+  },
+  "expected": "/catalog/muzhchinam/obuv/krossovki/"
+ },
+ {
+  "id": "url-v-element-root",
+  "kind": "url_template",
+  "input": {
+   "template": "#SITE_DIR#/catalog/#SECTION_CODE_PATH#/#ELEMENT_CODE#/",
+   "page": "element",
+   "id": 5,
+   "code": "krossovki",
+   "site_dir": "/"
+  },
+  "expected": "/catalog/krossovki/"
+ },
+ {
+  "id": "url-v-unreserved",
+  "kind": "url_template",
+  "input": {
+   "template": "#SITE_DIR#/c/#ELEMENT_CODE#/",
+   "page": "element",
+   "id": 5,
+   "code": "a-b_c.d~e",
+   "site_dir": "/"
+  },
+  "expected": "/c/a-b_c.d~e/"
+ },
+ {
+  "id": "url-v-special",
+  "kind": "url_template",
+  "input": {
+   "template": "#SITE_DIR#/c/#ELEMENT_CODE#/",
+   "page": "element",
+   "id": 5,
+   "code": "a+b%c?d#e&f=g",
+   "site_dir": "/"
+  },
+  "expected": "/c/a%2Bb%25c%3Fd%23e%26f%3Dg/"
+ },
+ {
+  "id": "url-v-slash-in-code",
+  "kind": "url_template",
+  "input": {
+   "template": "#SITE_DIR#/c/#ELEMENT_CODE#/",
+   "page": "element",
+   "id": 5,
+   "code": "a/b",
+   "site_dir": "/"
+  },
+  "expected": "/c/a%2Fb/"
+ },
+ {
+  "id": "url-v-space-cyr",
+  "kind": "url_template",
+  "input": {
+   "template": "#SITE_DIR#/c/#ELEMENT_CODE#/",
+   "page": "element",
+   "id": 5,
+   "code": "обувь 1",
+   "site_dir": "/"
+  },
+  "expected": "/c/%D0%BE%D0%B1%D1%83%D0%B2%D1%8C%201/"
+ },
+ {
+  "id": "url-v-section-path-slash-in-code",
+  "kind": "url_template",
+  "input": {
+   "template": "#SITE_DIR#/catalog/#SECTION_CODE_PATH#/#ELEMENT_CODE#/",
+   "page": "element",
+   "id": 5,
+   "code": "x",
+   "section_path": [
+    "a/b",
+    "c d"
+   ],
+   "site_dir": "/"
+  },
+  "expected": "/catalog/a%2Fb/c%20d/x/"
+ },
+ {
+  "id": "url-v-sitedir-raw",
+  "kind": "url_template",
+  "input": {
+   "template": "#SITE_DIR#/c/#ELEMENT_CODE#/",
+   "page": "element",
+   "id": 5,
+   "code": "x",
+   "site_dir": "/мой сайт/"
+  },
+  "expected": "/мой сайт/c/x/",
+  "description": "SITE_DIR и текст шаблона не кодируются"
+ },
+ {
+  "id": "url-v-template-text-raw",
+  "kind": "url_template",
+  "input": {
+   "template": "#SITE_DIR#/каталог товаров/#ELEMENT_CODE#/",
+   "page": "element",
+   "id": 5,
+   "code": "x",
+   "site_dir": "/"
+  },
+  "expected": "/каталог товаров/x/"
+ },
+ {
+  "id": "url-v-query-double-slash",
+  "kind": "url_template",
+  "input": {
+   "template": "#SITE_DIR#/c/detail.php?ID=#ELEMENT_ID#&back=//x//y",
+   "page": "element",
+   "id": 5,
+   "code": "x",
+   "site_dir": "/"
+  },
+  "expected": "/c/detail.php?ID=5&back=/x/y",
+  "description": "схлопывание действует и в строке запроса"
+ },
+ {
+  "id": "url-v-https-kept",
+  "kind": "url_template",
+  "input": {
+   "template": "https://shop.example#SITE_DIR#/c/#ELEMENT_CODE#/",
+   "page": "element",
+   "id": 5,
+   "code": "x",
+   "site_dir": "/"
+  },
+  "expected": "https://shop.example/c/x/"
+ },
+ {
+  "id": "url-v-triple-slash",
+  "kind": "url_template",
+  "input": {
+   "template": "http:///x//#ELEMENT_CODE#",
+   "page": "element",
+   "id": 5,
+   "code": "y",
+   "site_dir": "/"
+  },
+  "expected": "http://x/y",
+  "description": "после «:» сохраняется ровно «//»"
+ },
+ {
+  "id": "url-v-empty-middle-section",
+  "kind": "url_template",
+  "input": {
+   "template": "#SITE_DIR#/catalog/#SECTION_CODE_PATH#/#ELEMENT_CODE#/",
+   "page": "element",
+   "id": 5,
+   "code": "x",
+   "section_path": [
+    "a",
+    "",
+    "c"
+   ],
+   "site_dir": "/"
+  },
+  "expected": "/catalog/a/c/x/"
+ },
+ {
+  "id": "url-v-section-code-no-section",
+  "kind": "url_template",
+  "input": {
+   "template": "#SITE_DIR#/c/#SECTION_CODE#/#ELEMENT_CODE#/",
+   "page": "element",
+   "id": 5,
+   "code": "x",
+   "site_dir": "/"
+  },
+  "expected": "/c/x/"
+ },
+ {
+  "id": "url-v-empty-code",
+  "kind": "url_template",
+  "input": {
+   "template": "#SITE_DIR#/c/#ELEMENT_CODE#/",
+   "page": "element",
+   "id": 5,
+   "code": "",
+   "site_dir": "/"
+  },
+  "expected": "/c/",
+  "description": "пустой код: адрес элемента совпадает с адресом раздела/каталога"
+ },
+ {
+  "id": "url-v-id-zero",
+  "kind": "url_template",
+  "input": {
+   "template": "#SITE_DIR#/c/#ELEMENT_ID#/",
+   "page": "element",
+   "id": 0,
+   "code": "x",
+   "site_dir": "/"
+  },
+  "expected": "/c/"
+ },
+ {
+  "id": "url-v-section-own",
+  "kind": "url_template",
+  "input": {
+   "template": "#SITE_DIR#/catalog/#SECTION_CODE_PATH#/",
+   "page": "section",
+   "id": 0,
+   "code": "obuv",
+   "section_path": [
+    "muzhchinam",
+    "obuv"
+   ],
+   "site_dir": "/"
+  },
+  "expected": "/catalog/muzhchinam/obuv/"
+ },
+ {
+  "id": "url-v-section-id-code-alias",
+  "kind": "url_template",
+  "input": {
+   "template": "#SITE_DIR#/catalog/#ID#-#CODE#/",
+   "page": "section",
+   "id": 7,
+   "code": "obuv",
+   "site_dir": "/"
+  },
+  "expected": "/catalog/7-obuv/"
+ },
+ {
+  "id": "url-v-iblock-macros",
+  "kind": "url_template",
+  "input": {
+   "template": "#SITE_DIR#/#IBLOCK_TYPE_ID#/#IBLOCK_CODE#/#IBLOCK_ID#/#EXTERNAL_ID#/",
+   "page": "element",
+   "id": 5,
+   "code": "x",
+   "site_dir": "/",
+   "iblock_type_id": "catalog",
+   "iblock_code": "clothes",
+   "iblock_id": 2,
+   "external_id": "1c-guid 7"
+  },
+  "expected": "/catalog/clothes/2/1c-guid%207/"
+ },
+ {
+  "id": "url-v-unknown-macro",
+  "kind": "url_template",
+  "input": {
+   "template": "#SITE_DIR#/c/#FOO#/#ELEMENT_CODE#/",
+   "page": "element",
+   "id": 5,
+   "code": "x",
+   "site_dir": "/"
+  },
+  "expected": "/c/#FOO#/x/",
+  "description": "неизвестный макрос остаётся как есть"
+ },
+ {
+  "id": "url-v-no-sitedir-field",
+  "kind": "url_template",
+  "input": {
+   "template": "#SITE_DIR#/c/#ELEMENT_CODE#/",
+   "page": "element",
+   "id": 5,
+   "code": "x",
+   "site_dir": ""
+  },
+  "expected": "/c/x/"
+ },
+ {
+  "id": "url-v-subsite",
+  "kind": "url_template",
+  "input": {
+   "template": "#SITE_DIR#/news/#ELEMENT_ID#/",
+   "page": "element",
+   "id": 42,
+   "code": "x",
+   "site_dir": "/en/"
+  },
+  "expected": "/en/news/42/"
+ }
+]

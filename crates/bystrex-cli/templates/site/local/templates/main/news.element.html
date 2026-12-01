@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block content %}
+<article>
+  {% if element.date %}<time class="text-sm text-zinc-500" datetime="{{ element.date }}">{{ element.date }}</time>{% endif %}
+  <h1 class="mt-1 text-3xl font-bold tracking-tight">{{ seo.h1 }}{{ edit_area(element) }}</h1>
+  <div class="prose-page mt-6">{{ element.detail_text | safe }}</div>
+
+  {% if element.props.SOURCE %}
+  <p class="mt-6 text-sm text-zinc-500">Source: {{ element.props.SOURCE }}</p>
+  {% endif %}
+  {% if element.props.TAGS %}
+  <ul class="mt-3 flex flex-wrap gap-2 text-sm">
+    {% for tag in element.props.TAGS %}<li class="rounded bg-zinc-100 px-2 py-0.5">{{ tag }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+</article>
+{% if iblock.url %}<p class="mt-8"><a class="underline" href="{{ iblock.url }}">← All news</a></p>{% endif %}
+{% endblock %}

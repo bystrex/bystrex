@@ -1,0 +1,3271 @@
+{
+ "about": [
+  "Ожидаемые результаты списка элементов инфоблока (фильтр, сортировка, навигация, группировка, выборка) с синтаксисом CIBlockElement::GetList.",
+  "Каждый случай считается на данных из dataset и «текущем времени» из now.",
+  "Сравнение строк: без учёта регистра и диакритики (ё = е, й ≠ и, пробел в конце значим).",
+  "filter — 2-й аргумент; order — 1-й: null = аргумент не передан (по умолчанию SORT asc), {} = передан пустой (ORDER BY нет); nav — 4-й: null = не передан; group_by — 3-й: отсутствует = не передан, [] = вернуть число записей, [поля] = группировка с CNT; select — 5-й: отсутствует = [\"ID\"].",
+  "Ключи фильтра вида \"0\", \"1\" — подусловия (в PHP это числовые ключи массива).",
+  "expect_ids — ID строк результата в точном порядке (повторы — строки-дубли); при expect_unordered: true сравнивать как мультимножество.",
+  "expect_count — число записей (API отдаёт его строкой). expect_rows — строки целиком; значение \"*\" — служебный ID значения свойства, зависит от порядка вставки, сравнивать только на непустоту.",
+  "expect_nav — page_count, page (номер отданной страницы; null — страница вне диапазона при checkOutOfRange), record_count, page_size.",
+  "expect_error — запрос завершается ошибкой выполнения, а не пустым результатом.",
+  "template_row: true — строка «для шаблона»: у каждого ключа пара ~КЛЮЧ с исходным значением, основной ключ HTML-экранирован.",
+  "Данные синтетические. В dataset ID свойств 10–16, вариантов списков 101–107, элементы 1–32 (инфоблок 1) и 41–43 (инфоблок 2)."
+ ],
+ "dataset": {
+  "iblocks": [
+   {
+    "id": 1,
+    "code": "catalog",
+    "type": "catalog",
+    "name": "Каталог",
+    "properties": [
+     {
+      "id": 10,
+      "code": "COLOR",
+      "name": "Цвет",
+      "type": "L",
+      "multiple": false,
+      "sort": 100,
+      "enum": [
+       {
+        "id": 101,
+        "value": "Красный",
+        "xml_id": "red",
+        "sort": 100
+       },
+       {
+        "id": 102,
+        "value": "Зелёный",
+        "xml_id": "green",
+        "sort": 200
+       },
+       {
+        "id": 103,
+        "value": "Синий",
+        "xml_id": "blue",
+        "sort": 50
+       },
+       {
+        "id": 104,
+        "value": "Белый",
+        "xml_id": "white",
+        "sort": 300
+       }
+      ]
+     },
+     {
+      "id": 11,
+      "code": "PRICE",
+      "name": "Цена",
+      "type": "N",
+      "multiple": false,
+      "sort": 200
+     },
+     {
+      "id": 12,
+      "code": "BRAND",
+      "name": "Бренд",
+      "type": "E",
+      "multiple": false,
+      "link_iblock": 2,
+      "sort": 300
+     },
+     {
+      "id": 13,
+      "code": "TAGS",
+      "name": "Метки",
+      "type": "S",
+      "multiple": true,
+      "sort": 400
+     },
+     {
+      "id": 14,
+      "code": "ARTICLE",
+      "name": "Артикул",
+      "type": "S",
+      "multiple": false,
+      "sort": 500
+     },
+     {
+      "id": 15,
+      "code": "SIZES",
+      "name": "Размеры",
+      "type": "L",
+      "multiple": true,
+      "sort": 600,
+      "enum": [
+       {
+        "id": 105,
+        "value": "S",
+        "xml_id": "s",
+        "sort": 10
+       },
+       {
+        "id": 106,
+        "value": "M",
+        "xml_id": "m",
+        "sort": 20
+       },
+       {
+        "id": 107,
+        "value": "L",
+        "xml_id": "l",
+        "sort": 30
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "code": "brands",
+    "type": "catalog",
+    "name": "Бренды",
+    "properties": [
+     {
+      "id": 16,
+      "code": "COUNTRY",
+      "name": "Страна",
+      "type": "S",
+      "multiple": false,
+      "sort": 100
+     }
+    ]
+   }
+  ],
+  "sections": [
+   {
+    "id": 1,
+    "iblock_id": 1,
+    "parent_id": null,
+    "code": "drinks",
+    "name": "Напитки",
+    "active": "Y",
+    "sort": 100,
+    "global_active": "Y"
+   },
+   {
+    "id": 2,
+    "iblock_id": 1,
+    "parent_id": 1,
+    "code": "tea",
+    "name": "Чай",
+    "active": "Y",
+    "sort": 100,
+    "global_active": "Y"
+   },
+   {
+    "id": 3,
+    "iblock_id": 1,
+    "parent_id": 2,
+    "code": "green-tea",
+    "name": "Зелёный чай",
+    "active": "Y",
+    "sort": 100,
+    "global_active": "Y"
+   },
+   {
+    "id": 4,
+    "iblock_id": 1,
+    "parent_id": 2,
+    "code": "black-tea",
+    "name": "Чёрный чай",
+    "active": "Y",
+    "sort": 200,
+    "global_active": "Y"
+   },
+   {
+    "id": 5,
+    "iblock_id": 1,
+    "parent_id": 1,
+    "code": "coffee",
+    "name": "Кофе",
+    "active": "Y",
+    "sort": 200,
+    "global_active": "Y"
+   },
+   {
+    "id": 6,
+    "iblock_id": 1,
+    "parent_id": null,
+    "code": "dishes",
+    "name": "Посуда",
+    "active": "Y",
+    "sort": 200,
+    "global_active": "Y"
+   },
+   {
+    "id": 7,
+    "iblock_id": 1,
+    "parent_id": null,
+    "code": "archive",
+    "name": "Архив",
+    "active": "N",
+    "sort": 300,
+    "global_active": "N"
+   },
+   {
+    "id": 8,
+    "iblock_id": 1,
+    "parent_id": 7,
+    "code": "old",
+    "name": "Старое",
+    "active": "Y",
+    "sort": 100,
+    "global_active": "N"
+   },
+   {
+    "id": 9,
+    "iblock_id": 1,
+    "parent_id": 3,
+    "code": "japan",
+    "name": "Японский",
+    "active": "Y",
+    "sort": 100,
+    "global_active": "Y"
+   }
+  ],
+  "elements": [
+   {
+    "id": 1,
+    "iblock_id": 1,
+    "section_id": 3,
+    "name": "Чай зелёный Сенча",
+    "code": "sencha",
+    "xml_id": "T-001",
+    "active": "Y",
+    "sort": 100,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "COLOR": 102,
+     "PRICE": 150.5,
+     "BRAND": 42,
+     "TAGS": [
+      "зелёный",
+      "рассыпной"
+     ],
+     "ARTICLE": "GT-001",
+     "SIZES": [
+      105,
+      106
+     ]
+    }
+   },
+   {
+    "id": 2,
+    "iblock_id": 1,
+    "section_id": 4,
+    "name": "Чай чёрный Ассам",
+    "code": "assam",
+    "xml_id": "T-002",
+    "active": "Y",
+    "sort": 200,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "COLOR": 101,
+     "PRICE": 320,
+     "BRAND": 41,
+     "TAGS": [
+      "чёрный",
+      "рассыпной"
+     ],
+     "ARTICLE": "BT-002",
+     "SIZES": [
+      106
+     ]
+    }
+   },
+   {
+    "id": 3,
+    "iblock_id": 1,
+    "section_id": 4,
+    "name": "чай черный цейлонский",
+    "code": "ceylon",
+    "xml_id": "T-003",
+    "active": "Y",
+    "sort": 210,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "COLOR": 101,
+     "PRICE": 99,
+     "BRAND": 41,
+     "TAGS": [
+      "чёрный"
+     ],
+     "ARTICLE": "bt-003"
+    }
+   },
+   {
+    "id": 4,
+    "iblock_id": 1,
+    "section_id": 2,
+    "name": "ЧАЙ МОЛОЧНЫЙ УЛУН",
+    "code": "milk-oolong",
+    "xml_id": "T-004",
+    "active": "Y",
+    "sort": 300,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "COLOR": 104,
+     "PRICE": 540,
+     "BRAND": 42
+    }
+   },
+   {
+    "id": 5,
+    "iblock_id": 1,
+    "section_id": 5,
+    "name": "Кофе в зёрнах Арабика",
+    "code": "arabica-beans",
+    "xml_id": "C-005",
+    "active": "Y",
+    "sort": 100,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "PRICE": 1200,
+     "BRAND": 43,
+     "TAGS": [
+      "зёрна"
+     ],
+     "ARTICLE": "CF-005"
+    }
+   },
+   {
+    "id": 6,
+    "iblock_id": 1,
+    "section_id": 5,
+    "name": "Кофе молотый",
+    "code": "ground",
+    "xml_id": "C-006",
+    "active": "Y",
+    "sort": 400,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "PRICE": 450,
+     "BRAND": 43,
+     "TAGS": [
+      "молотый",
+      "акция"
+     ],
+     "ARTICLE": "CF-006"
+    }
+   },
+   {
+    "id": 7,
+    "iblock_id": 1,
+    "section_id": 5,
+    "name": "Кофе растворимый 3в1",
+    "code": "instant",
+    "xml_id": "C-007",
+    "active": "N",
+    "sort": 450,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "PRICE": 80,
+     "BRAND": 43,
+     "TAGS": [
+      "акция"
+     ]
+    }
+   },
+   {
+    "id": 8,
+    "iblock_id": 1,
+    "section_id": 6,
+    "name": "Чайник стеклянный",
+    "code": "teapot",
+    "xml_id": "D-008",
+    "active": "Y",
+    "sort": 100,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "COLOR": 103,
+     "PRICE": 1500,
+     "TAGS": [
+      "посуда"
+     ],
+     "ARTICLE": "DS-008"
+    }
+   },
+   {
+    "id": 9,
+    "iblock_id": 1,
+    "section_id": 6,
+    "name": "Кружка 50% скидка",
+    "code": "mug-sale",
+    "xml_id": "D-009",
+    "active": "Y",
+    "sort": 110,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "COLOR": 104,
+     "PRICE": 250,
+     "TAGS": [
+      "акция",
+      "посуда"
+     ],
+     "ARTICLE": "DS_009"
+    }
+   },
+   {
+    "id": 10,
+    "iblock_id": 1,
+    "section_id": 6,
+    "name": "Кружка_большая",
+    "code": "mug-big-1",
+    "xml_id": "D-010",
+    "active": "Y",
+    "sort": 120,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "COLOR": 104,
+     "PRICE": 300
+    }
+   },
+   {
+    "id": 11,
+    "iblock_id": 1,
+    "section_id": 6,
+    "name": "Кружка большая",
+    "code": "mug-big-2",
+    "xml_id": "D-011",
+    "active": "Y",
+    "sort": 130,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "COLOR": 101,
+     "PRICE": 300
+    }
+   },
+   {
+    "id": 12,
+    "iblock_id": 1,
+    "section_id": null,
+    "name": "Ёлочная игрушка",
+    "code": "toy",
+    "xml_id": "X-012",
+    "active": "Y",
+    "sort": 600,
+    "active_from": null,
+    "active_to": "10.01.2026 00:00:00",
+    "props": {
+     "PRICE": 70
+    },
+    "in_sections": "N"
+   },
+   {
+    "id": 13,
+    "iblock_id": 1,
+    "section_id": null,
+    "name": "Елка искусственная",
+    "code": "tree",
+    "xml_id": "X-013",
+    "active": "Y",
+    "sort": 610,
+    "active_from": "01.12.2026 00:00:00",
+    "active_to": null,
+    "props": {
+     "PRICE": 2500
+    },
+    "in_sections": "N"
+   },
+   {
+    "id": 14,
+    "iblock_id": 1,
+    "section_id": 9,
+    "name": "Green tea Matcha",
+    "code": "matcha",
+    "xml_id": "T-014",
+    "active": "Y",
+    "sort": 150,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "COLOR": 102,
+     "PRICE": 900,
+     "BRAND": 42,
+     "TAGS": [
+      "зелёный",
+      "matcha"
+     ],
+     "ARTICLE": "GT-014"
+    }
+   },
+   {
+    "id": 15,
+    "iblock_id": 1,
+    "section_id": 9,
+    "name": "green tea sencha",
+    "code": "sencha-jp",
+    "xml_id": "T-015",
+    "active": "Y",
+    "sort": 160,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "COLOR": 102,
+     "PRICE": 700,
+     "BRAND": 42,
+     "ARTICLE": "gt-015"
+    }
+   },
+   {
+    "id": 16,
+    "iblock_id": 1,
+    "section_id": 1,
+    "name": "Apple juice",
+    "code": "apple-juice",
+    "xml_id": "J-016",
+    "active": "Y",
+    "sort": 700,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "PRICE": 120
+    }
+   },
+   {
+    "id": 17,
+    "iblock_id": 1,
+    "section_id": 2,
+    "name": "Подарочный набор чай и кофе",
+    "code": "gift-set",
+    "xml_id": "G-017",
+    "active": "Y",
+    "sort": 800,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "PRICE": 2000,
+     "BRAND": 41,
+     "TAGS": [
+      "акция",
+      "подарок"
+     ]
+    },
+    "sections": [
+     2,
+     5
+    ]
+   },
+   {
+    "id": 18,
+    "iblock_id": 1,
+    "section_id": 8,
+    "name": "Старый сервиз",
+    "code": "old-set",
+    "xml_id": "A-018",
+    "active": "Y",
+    "sort": 900,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "PRICE": 3000
+    }
+   },
+   {
+    "id": 19,
+    "iblock_id": 1,
+    "section_id": 7,
+    "name": "Сервиз архивный",
+    "code": "archive-set",
+    "xml_id": "A-019",
+    "active": "Y",
+    "sort": 910,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "PRICE": 3500
+    }
+   },
+   {
+    "id": 20,
+    "iblock_id": 1,
+    "section_id": 2,
+    "name": "Чай белый Пай Му Дань",
+    "code": "pai-mu-dan",
+    "xml_id": "T-020",
+    "active": "Y",
+    "sort": 310,
+    "active_from": "01.03.2026 10:00:00",
+    "active_to": "31.12.2026 23:59:59",
+    "props": {
+     "COLOR": 104,
+     "PRICE": 610
+    }
+   },
+   {
+    "id": 21,
+    "iblock_id": 1,
+    "section_id": 2,
+    "name": "Чай травяной",
+    "code": "herbal",
+    "xml_id": "T-021",
+    "active": "Y",
+    "sort": 320,
+    "active_from": "01.06.2026 12:00:00",
+    "active_to": null,
+    "props": {
+     "PRICE": 150.5
+    }
+   },
+   {
+    "id": 22,
+    "iblock_id": 1,
+    "section_id": 2,
+    "name": "Чай ромашковый",
+    "code": "chamomile",
+    "xml_id": "T-022",
+    "active": "Y",
+    "sort": 330,
+    "active_from": null,
+    "active_to": "01.06.2026 11:59:59",
+    "props": {
+     "PRICE": 130
+    }
+   },
+   {
+    "id": 23,
+    "iblock_id": 1,
+    "section_id": 5,
+    "name": "Кофе декаф",
+    "code": "decaf",
+    "xml_id": "C-023",
+    "active": "Y",
+    "sort": 410,
+    "active_from": "31.05.2026 00:00:00",
+    "active_to": null,
+    "props": {
+     "PRICE": 700,
+     "BRAND": 43
+    },
+    "active_from_note": "при добавлении передано «31.05.2026» без времени"
+   },
+   {
+    "id": 24,
+    "iblock_id": 1,
+    "section_id": 5,
+    "name": "Кофе 100% арабика",
+    "code": "arabica-100",
+    "xml_id": "C-024",
+    "active": "Y",
+    "sort": 420,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "PRICE": 990,
+     "BRAND": 43
+    }
+   },
+   {
+    "id": 25,
+    "iblock_id": 1,
+    "section_id": 5,
+    "name": "кофе_эспрессо",
+    "code": "espresso",
+    "xml_id": "C-025",
+    "active": "Y",
+    "sort": 430,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "PRICE": 560
+    }
+   },
+   {
+    "id": 26,
+    "iblock_id": 1,
+    "section_id": 6,
+    "name": "Zebra mug",
+    "code": "zebra",
+    "xml_id": "D-026",
+    "active": "Y",
+    "sort": 140,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "PRICE": 200,
+     "COLOR": 101
+    }
+   },
+   {
+    "id": 27,
+    "iblock_id": 1,
+    "section_id": 6,
+    "name": "123 Чайная пара",
+    "code": "tea-pair",
+    "xml_id": "D-027",
+    "active": "Y",
+    "sort": 150,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "PRICE": 400,
+     "COLOR": 103
+    }
+   },
+   {
+    "id": 28,
+    "iblock_id": 1,
+    "section_id": 2,
+    "name": "Иван-чай",
+    "code": "ivan-tea",
+    "xml_id": "T-028",
+    "active": "Y",
+    "sort": 340,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "PRICE": 210
+    }
+   },
+   {
+    "id": 29,
+    "iblock_id": 1,
+    "section_id": 1,
+    "name": "Йерба мате",
+    "code": "yerba",
+    "xml_id": "T-029",
+    "active": "Y",
+    "sort": 710,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "PRICE": 480
+    }
+   },
+   {
+    "id": 30,
+    "iblock_id": 1,
+    "section_id": null,
+    "name": "Сахар",
+    "code": "sugar",
+    "xml_id": "30",
+    "active": "Y",
+    "sort": 500,
+    "active_from": null,
+    "active_to": null,
+    "props": {},
+    "xml_id_note": "при добавлении передан пустой XML_ID; сохранён ID элемента",
+    "in_sections": "N"
+   },
+   {
+    "id": 31,
+    "iblock_id": 1,
+    "section_id": null,
+    "name": "сахар тростниковый",
+    "code": null,
+    "xml_id": "X-031",
+    "active": "Y",
+    "sort": 500,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "PRICE": 0,
+     "TAGS": [
+      "сахар"
+     ]
+    },
+    "in_sections": "N"
+   },
+   {
+    "id": 32,
+    "iblock_id": 1,
+    "section_id": 4,
+    "name": "Чай с бергамотом",
+    "code": "earl-grey",
+    "xml_id": "T-032",
+    "active": "N",
+    "sort": 220,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "COLOR": 101,
+     "PRICE": 280,
+     "BRAND": 41,
+     "TAGS": [
+      "чёрный"
+     ]
+    }
+   },
+   {
+    "id": 41,
+    "iblock_id": 2,
+    "section_id": null,
+    "name": "Ahmad Tea",
+    "code": "ahmad",
+    "xml_id": "B-041",
+    "active": "Y",
+    "sort": 100,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "COUNTRY": "Великобритания"
+    }
+   },
+   {
+    "id": 42,
+    "iblock_id": 2,
+    "section_id": null,
+    "name": "Greenfield",
+    "code": "greenfield",
+    "xml_id": "B-042",
+    "active": "Y",
+    "sort": 200,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "COUNTRY": "Россия"
+    }
+   },
+   {
+    "id": 43,
+    "iblock_id": 2,
+    "section_id": null,
+    "name": "Lavazza",
+    "code": "lavazza",
+    "xml_id": "B-043",
+    "active": "Y",
+    "sort": 300,
+    "active_from": null,
+    "active_to": null,
+    "props": {
+     "COUNTRY": "Италия"
+    }
+   }
+  ]
+ },
+ "now": "2026-06-01 12:00:00",
+ "cases": [
+  {
+   "id": "mask-prefix-ci",
+   "note": "Без префикса строка = маска LIKE: % в конце, без учёта регистра",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "NAME": "чай%"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1,
+    2,
+    3,
+    4,
+    8,
+    20,
+    21,
+    22,
+    32
+   ]
+  },
+  {
+   "id": "mask-underscore",
+   "note": "Без префикса _ — любой один символ",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "NAME": "Кружка_большая"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "mask-percent-inside",
+   "note": "Маска %50%% находит название с символом %",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "NAME": "%50%%"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    9
+   ]
+  },
+  {
+   "id": "mask-yo-e",
+   "note": "Сравнение строк не различает ё и е (ai-сопоставление)",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "NAME": "%черный%"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "mask-i-short-i",
+   "note": "Й и И различаются",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "NAME": "й%"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    29
+   ]
+  },
+  {
+   "id": "mask-list-or",
+   "note": "Список строк — ИЛИ масок",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "NAME": [
+     "Сахар",
+     "Иван%"
+    ]
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    28,
+    30
+   ]
+  },
+  {
+   "id": "eq-exact-ci",
+   "note": "= — точное равенство, но без учёта регистра",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "=NAME": "кружка_БОЛЬШАЯ"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    10
+   ]
+  },
+  {
+   "id": "eq-trailing-space",
+   "note": "= с пробелом в конце не совпадает (сравнение без дополнения пробелами)",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "=NAME": "Сахар "
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": []
+  },
+  {
+   "id": "not-mask",
+   "note": "! с маской: всё, кроме подходящих под маску",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "!NAME": "%чай%",
+    "ACTIVE": "Y"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    5,
+    6,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    18,
+    19,
+    23,
+    24,
+    25,
+    26,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "id": "not-id-list",
+   "note": "!ID со списком — ни один из",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "!ID": [
+     5,
+     6,
+     7
+    ],
+    "SECTION_ID": 5
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    17,
+    23,
+    24,
+    25
+   ]
+  },
+  {
+   "id": "gt-id",
+   "note": "> на ID",
+   "filter": {
+    "IBLOCK_ID": 1,
+    ">ID": 29
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    30,
+    31,
+    32
+   ]
+  },
+  {
+   "id": "num-string-coercion",
+   "note": "Число строкой с мусором приводится как число (\"5abc\" → 5)",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "ID": "5abc"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    5
+   ]
+  },
+  {
+   "id": "num-comma-string",
+   "note": "Строка \"1,2,3\" для числового поля не разбивается, берётся число 1",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "ID": "1,2,3"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1
+   ]
+  },
+  {
+   "id": "date-ge-short",
+   "note": ">=DATE_ACTIVE_FROM в формате ДД.ММ.ГГГГ (полночь); пустая дата не проходит",
+   "filter": {
+    "IBLOCK_ID": 1,
+    ">=DATE_ACTIVE_FROM": "01.03.2026"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    13,
+    20,
+    21,
+    23
+   ]
+  },
+  {
+   "id": "date-le-full-boundary",
+   "note": "<=DATE_ACTIVE_FROM включает равенство секунда в секунду",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "<=DATE_ACTIVE_FROM": "01.06.2026 12:00:00"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    20,
+    21,
+    23
+   ]
+  },
+  {
+   "id": "date-iso-ignored",
+   "note": "Дата не в формате сайта — условие молча отбрасывается",
+   "filter": {
+    "IBLOCK_ID": 1,
+    ">=DATE_ACTIVE_FROM": "2026-03-01"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ]
+  },
+  {
+   "id": "date-eq",
+   "note": "DATE_ACTIVE_FROM без префикса — равенство",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "DATE_ACTIVE_FROM": "31.05.2026"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    23
+   ]
+  },
+  {
+   "id": "date-empty-false",
+   "note": "DATE_ACTIVE_FROM: false — дата не задана",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "DATE_ACTIVE_FROM": false,
+    "<ID": 14
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "active-from-key",
+   "note": "Спецключ ACTIVE_FROM: начало >= значения ИЛИ не задано",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "ACTIVE_FROM": "01.04.2026",
+    "<ID": 25,
+    ">ID": 11
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    21,
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "id": "active-to-key",
+   "note": "Спецключ ACTIVE_TO: окончание <= значения ИЛИ не задано",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "ACTIVE_TO": "01.06.2026 00:00:00",
+    ">ID": 11,
+    "<ID": 24
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    21,
+    23
+   ]
+  },
+  {
+   "id": "substr-ci",
+   "note": "% — подстрока без учёта регистра",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "%NAME": "ЧАЙ"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1,
+    2,
+    3,
+    4,
+    8,
+    17,
+    20,
+    21,
+    22,
+    27,
+    28,
+    32
+   ]
+  },
+  {
+   "id": "substr-percent-literal",
+   "note": "% экранирует % и _ в значении",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "%NAME": "50%"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    9
+   ]
+  },
+  {
+   "id": "logic-or",
+   "note": "? — «|» = ИЛИ, каждое слово — подстрока без учёта регистра",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "?NAME": "чай | кофе"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    17,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    27,
+    28,
+    32
+   ]
+  },
+  {
+   "id": "logic-not-tilde",
+   "note": "? — отрицание пишется «~», не «!»",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "?NAME": "чай ~зелёный"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    2,
+    3,
+    4,
+    8,
+    17,
+    20,
+    21,
+    22,
+    27,
+    28,
+    32
+   ]
+  },
+  {
+   "id": "logic-bang-literal",
+   "note": "? — «!» не оператор: слово «!зелёный» ищется буквально",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "?NAME": "чай & !зелёный"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": []
+  },
+  {
+   "id": "logic-parens",
+   "note": "? — скобки",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "?NAME": "(чай | кофе) & молот"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    6
+   ]
+  },
+  {
+   "id": "logic-unbalanced",
+   "note": "? — синтаксическая ошибка (непарная скобка): условие отбрасывается",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "?NAME": "(чай",
+    "SECTION_ID": 6
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    8,
+    9,
+    10,
+    11,
+    26,
+    27
+   ]
+  },
+  {
+   "id": "between-id",
+   "note": ">< — между включительно",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "><ID": [
+     5,
+     8
+    ]
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "between-scalar",
+   "note": ">< со строкой \"5,8\" — не диапазон, а равенство числу 5",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "><ID": "5,8"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    5
+   ]
+  },
+  {
+   "id": "between-prop-price",
+   "note": ">< на числовом свойстве",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "><PROPERTY_PRICE": [
+     100,
+     300
+    ]
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1,
+    9,
+    10,
+    11,
+    16,
+    21,
+    22,
+    26,
+    28,
+    32
+   ]
+  },
+  {
+   "id": "at-not-supported",
+   "note": "Префикс @ в этом API не поддерживается: ключ неизвестен и игнорируется",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "@ID": [
+     1,
+     2,
+     3
+    ],
+    "<ID": 6
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "list-one-of",
+   "note": "Список значений = одно из",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "ID": [
+     3,
+     1,
+     2
+    ]
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "false-string-empty",
+   "note": "Строковое поле: false — пусто (NULL или '')",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "CODE": false
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    31
+   ]
+  },
+  {
+   "id": "empty-string-ignored",
+   "note": "Строковое поле: \"\" — условие пропускается целиком",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "CODE": "",
+    "<ID": 4
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "not-false",
+   "note": "!CODE: false — непусто",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "!CODE": false,
+    ">ID": 29
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    30,
+    32
+   ]
+  },
+  {
+   "id": "prop-false-num",
+   "note": "Свойство: false — значения нет",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "PROPERTY_PRICE": false
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    30
+   ]
+  },
+  {
+   "id": "prop-zero-not-empty",
+   "note": "0 у числового свойства — значение, не пусто",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "PROPERTY_PRICE": 0
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    31
+   ]
+  },
+  {
+   "id": "sub-or",
+   "note": "Подусловие LOGIC OR",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "0": {
+     "LOGIC": "OR",
+     "%NAME": "кружка",
+     "PROPERTY_COLOR": 103
+    }
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    8,
+    9,
+    10,
+    11,
+    27
+   ]
+  },
+  {
+   "id": "sub-nested-2",
+   "note": "Вложенность 2 уровня: AND(OR(AND(...), ...))",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "ACTIVE": "Y",
+    "0": {
+     "LOGIC": "OR",
+     "PROPERTY_BRAND": 43,
+     "1": {
+      "LOGIC": "AND",
+      "PROPERTY_BRAND": 41,
+      "0": {
+       "LOGIC": "OR",
+       "PROPERTY_COLOR": 101,
+       ">PROPERTY_PRICE": 1000
+      }
+     }
+    }
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    2,
+    3,
+    5,
+    6,
+    17,
+    23,
+    24
+   ]
+  },
+  {
+   "id": "sub-logic-lowercase",
+   "note": "LOGIC: \"or\" в нижнем регистре не распознаётся — работает как AND",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "0": {
+     "LOGIC": "or",
+     "SECTION_ID": 5,
+     "PROPERTY_BRAND": 43
+    }
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    5,
+    6,
+    7,
+    23,
+    24
+   ]
+  },
+  {
+   "id": "sub-two-or",
+   "note": "Два OR-подусловия соединяются через И",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "0": {
+     "LOGIC": "OR",
+     "SECTION_ID": 5,
+     "PROPERTY_BRAND": 42
+    },
+    "1": {
+     "LOGIC": "OR",
+     ">PROPERTY_PRICE": 1000,
+     "PROPERTY_PRICE": 80
+    }
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    5,
+    7,
+    17
+   ]
+  },
+  {
+   "id": "active-n",
+   "note": "ACTIVE: N — только неактивные",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "ACTIVE": "N"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    7,
+    32
+   ]
+  },
+  {
+   "id": "active-lower",
+   "note": "ACTIVE: y — совпадает с Y (без учёта регистра)",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "ACTIVE": "n"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    7,
+    32
+   ]
+  },
+  {
+   "id": "active-date-y",
+   "note": "ACTIVE_DATE: Y — сейчас внутри периода активности (границы включительно, пустые — без ограничения)",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "ACTIVE_DATE": "Y",
+    ">ID": 11,
+    "<ID": 24
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23
+   ]
+  },
+  {
+   "id": "active-date-not",
+   "note": "!ACTIVE_DATE — вне периода",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "!ACTIVE_DATE": "Y"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    12,
+    13,
+    22
+   ]
+  },
+  {
+   "id": "section-root",
+   "note": "SECTION_ID: 0 — элементы без разделов",
+   "filter": {
+    "SECTION_ID": 0
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    12,
+    13,
+    30,
+    31,
+    41,
+    42,
+    43
+   ]
+  },
+  {
+   "id": "section-one",
+   "note": "SECTION_ID — только непосредственно в разделе (включая доп. привязку)",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "SECTION_ID": 5
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    5,
+    6,
+    7,
+    17,
+    23,
+    24,
+    25
+   ]
+  },
+  {
+   "id": "section-subsections",
+   "note": "INCLUDE_SUBSECTIONS: Y — раздел и все потомки",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "SECTION_ID": 2,
+    "INCLUDE_SUBSECTIONS": "Y"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1,
+    2,
+    3,
+    4,
+    14,
+    15,
+    17,
+    20,
+    21,
+    22,
+    28,
+    32
+   ]
+  },
+  {
+   "id": "section-zero-subsections",
+   "note": "SECTION_ID 0 + INCLUDE_SUBSECTIONS — условие по разделу снимается полностью",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "SECTION_ID": 0,
+    "INCLUDE_SUBSECTIONS": "Y",
+    ">ID": 25
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ]
+  },
+  {
+   "id": "section-not",
+   "note": "!SECTION_ID — не в разделе (корневые элементы проходят)",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "!SECTION_ID": [
+     2,
+     4,
+     5,
+     6,
+     1
+    ]
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1,
+    12,
+    13,
+    14,
+    15,
+    18,
+    19,
+    30,
+    31
+   ]
+  },
+  {
+   "id": "section-not-multi",
+   "note": "!SECTION_ID: элемент в двух разделах проходит, если хотя бы один его раздел не из списка",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "!SECTION_ID": 2,
+    ">ID": 15,
+    "<ID": 19
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    16,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "section-code",
+   "note": "SECTION_CODE — точное равенство кода раздела без учёта регистра",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "SECTION_CODE": "BLACK-TEA"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    2,
+    3,
+    32
+   ]
+  },
+  {
+   "id": "section-active",
+   "note": "SECTION_ACTIVE: Y — только элементы в активных разделах; без раздела — не проходят",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "SECTION_ACTIVE": "Y",
+    ">ID": 15
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    16,
+    17,
+    18,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    32
+   ]
+  },
+  {
+   "id": "section-global-active",
+   "note": "SECTION_GLOBAL_ACTIVE: Y — раздел и все предки активны",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "SECTION_GLOBAL_ACTIVE": "Y",
+    ">ID": 15
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    16,
+    17,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    32
+   ]
+  },
+  {
+   "id": "prop-list-enum-id",
+   "note": "PROPERTY_<CODE> для списка — по ID варианта",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "PROPERTY_COLOR": 101
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    2,
+    3,
+    11,
+    26,
+    32
+   ]
+  },
+  {
+   "id": "prop-list-value-text",
+   "note": "PROPERTY_<CODE>_VALUE — по тексту варианта (маска, без учёта регистра, ё=е)",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "PROPERTY_COLOR_VALUE": "зеленый"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "prop-by-id",
+   "note": "PROPERTY_<ID> — по числовому ID свойства",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "PROPERTY_10": 103
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    8,
+    27
+   ]
+  },
+  {
+   "id": "prop-code-lowercase",
+   "note": "Код свойства в ключе без учёта регистра",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "property_color": 103
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    8,
+    27
+   ]
+  },
+  {
+   "id": "prop-string",
+   "note": "Строковое свойство — маска без учёта регистра",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "PROPERTY_ARTICLE": "gt-%"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "prop-number-eq",
+   "note": "Числовое свойство — равенство",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "PROPERTY_PRICE": 150.5
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1,
+    21
+   ]
+  },
+  {
+   "id": "prop-link",
+   "note": "Привязка к элементу — по ID",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "PROPERTY_BRAND": 42
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1,
+    4,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "prop-link-field",
+   "note": "PROPERTY_BRAND.NAME — поле связанного элемента",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "PROPERTY_BRAND.NAME": "lav%"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    5,
+    6,
+    7,
+    23,
+    24
+   ]
+  },
+  {
+   "id": "prop-multi-any",
+   "note": "Множественное: подходит, если подходит любое значение",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "PROPERTY_TAGS": "акция"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    6,
+    7,
+    9,
+    17
+   ]
+  },
+  {
+   "id": "prop-multi-not",
+   "note": "!PROPERTY множественного: элемент проходит, если хотя бы одно значение не равно (или значений нет)",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "!PROPERTY_TAGS": "акция"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ]
+  },
+  {
+   "id": "prop-multi-two-conds",
+   "note": "Два условия на одно множественное свойство относятся к одной строке значения",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "PROPERTY_TAGS": "акция",
+    "%PROPERTY_TAGS": "посуда"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": []
+  },
+  {
+   "id": "prop-multi-list-enum",
+   "note": "Множественный список по ID варианта",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "PROPERTY_SIZES": 106
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "prop-unknown",
+   "note": "Несуществующее свойство — условие игнорируется",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "PROPERTY_NOPE": 1,
+    "<ID": 4
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "prop-other-iblock",
+   "note": "Свойство другого инфоблока при IBLOCK_ID=1 — не найдено, игнорируется",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "PROPERTY_COUNTRY": "Россия",
+    "<ID": 4
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "prop-no-iblock",
+   "note": "Без IBLOCK_ID свойство ищется по коду во всех инфоблоках",
+   "filter": {
+    "PROPERTY_COUNTRY": "Росс%"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    42
+   ]
+  },
+  {
+   "id": "key-lowercase-field",
+   "note": "Ключ поля в нижнем регистре не распознаётся и игнорируется",
+   "filter": {
+    "iblock_id": 2,
+    "name": "Lav%",
+    "<ID": 4
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "empty-filter-all",
+   "note": "Пустой фильтр — элементы всех инфоблоков, без неявного ACTIVE/ACTIVE_DATE",
+   "filter": {},
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    41,
+    42,
+    43
+   ]
+  },
+  {
+   "id": "order-default",
+   "note": "Без сортировки (аргумент не передан) — SORT по возрастанию",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "SECTION_ID": 6
+   },
+   "order": null,
+   "nav": null,
+   "expect_ids": [
+    8,
+    9,
+    10,
+    11,
+    26,
+    27
+   ]
+  },
+  {
+   "id": "order-empty",
+   "note": "Пустой словарь сортировки — ORDER BY нет, порядок не гарантирован (сравнивать как множество)",
+   "filter": {
+    "IBLOCK_ID": 2
+   },
+   "order": {},
+   "nav": null,
+   "expect_ids": [
+    41,
+    42,
+    43
+   ],
+   "expect_unordered": true
+  },
+  {
+   "id": "order-name-asc",
+   "note": "NAME asc: цифры, латиница (без учёта регистра), кириллица; ё как е; й после и",
+   "filter": {
+    "IBLOCK_ID": 1
+   },
+   "order": {
+    "NAME": "asc"
+   },
+   "nav": null,
+   "expect_ids": [
+    27,
+    16,
+    14,
+    15,
+    26,
+    13,
+    12,
+    28,
+    29,
+    24,
+    5,
+    23,
+    6,
+    7,
+    25,
+    9,
+    11,
+    10,
+    17,
+    30,
+    31,
+    19,
+    18,
+    20,
+    1,
+    4,
+    22,
+    32,
+    21,
+    2,
+    3,
+    8
+   ]
+  },
+  {
+   "id": "order-unknown-dir",
+   "note": "Неизвестное направление → desc",
+   "filter": {
+    "IBLOCK_ID": 2
+   },
+   "order": {
+    "ID": "up"
+   },
+   "nav": null,
+   "expect_ids": [
+    43,
+    42,
+    41
+   ]
+  },
+  {
+   "id": "order-unknown-field",
+   "note": "Неизвестное поле сортировки → сортировка по ID с этим направлением",
+   "filter": {
+    "IBLOCK_ID": 2
+   },
+   "order": {
+    "FOO": "asc"
+   },
+   "nav": null,
+   "expect_ids": [
+    41,
+    42,
+    43
+   ]
+  },
+  {
+   "id": "order-id-list",
+   "note": "Сортировка ID списком — порядок как в списке",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "ID": [
+     5,
+     3,
+     9
+    ]
+   },
+   "order": {
+    "ID": [
+     9,
+     3,
+     5
+    ]
+   },
+   "nav": null,
+   "expect_ids": [
+    9,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "order-active-from-asc",
+   "note": "ACTIVE_FROM asc — пустые первыми",
+   "filter": {
+    "IBLOCK_ID": 1,
+    ">ID": 11,
+    "<ID": 24
+   },
+   "order": {
+    "ACTIVE_FROM": "asc",
+    "ID": "asc"
+   },
+   "nav": null,
+   "expect_ids": [
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    22,
+    20,
+    23,
+    21,
+    13
+   ]
+  },
+  {
+   "id": "order-active-from-asc-nulls",
+   "note": "asc,nulls — пустые последними",
+   "filter": {
+    "IBLOCK_ID": 1,
+    ">ID": 11,
+    "<ID": 24
+   },
+   "order": {
+    "ACTIVE_FROM": "asc,nulls",
+    "ID": "asc"
+   },
+   "nav": null,
+   "expect_ids": [
+    20,
+    23,
+    21,
+    13,
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    22
+   ]
+  },
+  {
+   "id": "order-active-from-nulls-desc",
+   "note": "nulls,desc — пустые первыми",
+   "filter": {
+    "IBLOCK_ID": 1,
+    ">ID": 11,
+    "<ID": 24
+   },
+   "order": {
+    "ACTIVE_FROM": "nulls,desc",
+    "ID": "asc"
+   },
+   "nav": null,
+   "expect_ids": [
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    22,
+    13,
+    21,
+    23,
+    20
+   ]
+  },
+  {
+   "id": "order-prop-num-asc",
+   "note": "PROPERTY_PRICE asc — без значения первыми",
+   "filter": {
+    "IBLOCK_ID": 1,
+    ">ID": 25
+   },
+   "order": {
+    "PROPERTY_PRICE": "asc"
+   },
+   "nav": null,
+   "expect_ids": [
+    30,
+    31,
+    26,
+    28,
+    32,
+    27,
+    29
+   ]
+  },
+  {
+   "id": "order-prop-num-asc-nulls",
+   "note": "PROPERTY_PRICE asc,nulls",
+   "filter": {
+    "IBLOCK_ID": 1,
+    ">ID": 25
+   },
+   "order": {
+    "PROPERTY_PRICE": "asc,nulls"
+   },
+   "nav": null,
+   "expect_ids": [
+    31,
+    26,
+    28,
+    32,
+    27,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "order-prop-string",
+   "note": "Строковое свойство asc (без учёта регистра)",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "!PROPERTY_ARTICLE": false
+   },
+   "order": {
+    "PROPERTY_ARTICLE": "asc"
+   },
+   "nav": null,
+   "expect_ids": [
+    2,
+    3,
+    5,
+    6,
+    9,
+    8,
+    1,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "order-prop-list-value",
+   "note": "PROPERTY_<список> — по тексту варианта",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "SECTION_ID": 6
+   },
+   "order": {
+    "PROPERTY_COLOR": "asc",
+    "ID": "asc"
+   },
+   "nav": null,
+   "expect_ids": [
+    9,
+    10,
+    11,
+    26,
+    8,
+    27
+   ]
+  },
+  {
+   "id": "order-propertysort",
+   "note": "PROPERTYSORT_<список> — по полю сортировки варианта",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "SECTION_ID": 6
+   },
+   "order": {
+    "PROPERTYSORT_COLOR": "asc",
+    "ID": "asc"
+   },
+   "nav": null,
+   "expect_ids": [
+    8,
+    27,
+    11,
+    26,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "order-multi-keys",
+   "note": "Несколько ключей по приоритету",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "SECTION_ID": 6
+   },
+   "order": {
+    "PROPERTY_PRICE": "desc",
+    "SORT": "asc"
+   },
+   "nav": null,
+   "expect_ids": [
+    8,
+    27,
+    10,
+    11,
+    9,
+    26
+   ]
+  },
+  {
+   "id": "order-prop-multiple",
+   "note": "Сортировка по множественному свойству: элемент повторяется — по строке на каждое значение",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "!PROPERTY_TAGS": false,
+    "<ID": 10
+   },
+   "order": {
+    "PROPERTY_TAGS": "asc",
+    "ID": "asc"
+   },
+   "nav": null,
+   "expect_ids": [
+    6,
+    7,
+    9,
+    1,
+    5,
+    6,
+    8,
+    9,
+    1,
+    2,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "order-link-field",
+   "note": "PROPERTY_BRAND.NAME — по полю связанного элемента",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "!PROPERTY_BRAND": false,
+    "<ID": 8
+   },
+   "order": {
+    "PROPERTY_BRAND.NAME": "asc",
+    "ID": "asc"
+   },
+   "nav": null,
+   "expect_ids": [
+    2,
+    3,
+    1,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "nav-top",
+   "note": "nTopCount — первые N",
+   "filter": {
+    "IBLOCK_ID": 1
+   },
+   "order": {
+    "ID": "asc"
+   },
+   "nav": {
+    "nTopCount": 3
+   },
+   "expect_ids": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "nav-page2",
+   "note": "nPageSize + iNumPage",
+   "filter": {
+    "IBLOCK_ID": 1
+   },
+   "order": {
+    "ID": "asc"
+   },
+   "nav": {
+    "nPageSize": 5,
+    "iNumPage": 2
+   },
+   "expect_ids": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "expect_nav": {
+    "page_count": 7,
+    "page": 2,
+    "record_count": 32,
+    "page_size": 5
+   }
+  },
+  {
+   "id": "nav-page-out-of-range",
+   "note": "Номер страницы больше числа страниц — без checkOutOfRange возвращается ПЕРВАЯ страница, не последняя",
+   "filter": {
+    "IBLOCK_ID": 1
+   },
+   "order": {
+    "ID": "asc"
+   },
+   "nav": {
+    "nPageSize": 10,
+    "iNumPage": 9
+   },
+   "expect_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "expect_nav": {
+    "page_count": 4,
+    "page": 1,
+    "record_count": 32,
+    "page_size": 10
+   }
+  },
+  {
+   "id": "nav-page-out-of-range-check",
+   "note": "checkOutOfRange: true — пусто",
+   "filter": {
+    "IBLOCK_ID": 1
+   },
+   "order": {
+    "ID": "asc"
+   },
+   "nav": {
+    "nPageSize": 10,
+    "iNumPage": 9,
+    "checkOutOfRange": true
+   },
+   "expect_ids": [],
+   "expect_nav": {
+    "page_count": 4,
+    "page": null,
+    "record_count": 32,
+    "page_size": 10
+   }
+  },
+  {
+   "id": "nav-top-offset",
+   "note": "nTopCount + nOffset — пропустить N, взять M",
+   "filter": {
+    "IBLOCK_ID": 1
+   },
+   "order": {
+    "ID": "asc"
+   },
+   "nav": {
+    "nTopCount": 2,
+    "nOffset": 3
+   },
+   "expect_ids": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "count-group-empty",
+   "note": "Группировка [] — вместо выборки возвращается число записей",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "ACTIVE": "Y"
+   },
+   "order": {
+    "ID": "asc"
+   },
+   "nav": null,
+   "group_by": [],
+   "expect_count": 30
+  },
+  {
+   "id": "group-cnt",
+   "note": "Группировка по полю: строки {поле, CNT}",
+   "filter": {
+    "IBLOCK_ID": 1
+   },
+   "order": {
+    "ACTIVE": "asc"
+   },
+   "nav": null,
+   "group_by": [
+    "ACTIVE"
+   ],
+   "expect_rows": [
+    {
+     "ACTIVE": "N",
+     "CNT": "2"
+    },
+    {
+     "ACTIVE": "Y",
+     "CNT": "30"
+    }
+   ]
+  },
+  {
+   "id": "group-prop",
+   "note": "Группировка по свойству; элементы без значения — отдельная группа с null",
+   "filter": {
+    "IBLOCK_ID": 1
+   },
+   "order": {},
+   "nav": null,
+   "group_by": [
+    "PROPERTY_BRAND"
+   ],
+   "expect_rows": [
+    {
+     "PROPERTY_BRAND_VALUE": null,
+     "CNT": "19"
+    },
+    {
+     "PROPERTY_BRAND_VALUE": "41",
+     "CNT": "4"
+    },
+    {
+     "PROPERTY_BRAND_VALUE": "42",
+     "CNT": "4"
+    },
+    {
+     "PROPERTY_BRAND_VALUE": "43",
+     "CNT": "5"
+    }
+   ],
+   "expect_unordered": true
+  },
+  {
+   "id": "count-multi-prop",
+   "note": "Число записей при фильтре по множественному свойству — каждый элемент считается один раз",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "PROPERTY_TAGS": "%"
+   },
+   "order": null,
+   "nav": null,
+   "group_by": [],
+   "expect_count": 12
+  },
+  {
+   "id": "select-prop",
+   "note": "Строка с PROPERTY_*: _VALUE, _ENUM_ID (для списка), _VALUE_ID, _VALUE_NUM (для числа), поле связанного элемента; SORT попадает в строку, потому что по нему идёт сортировка по умолчанию",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "ID": 1
+   },
+   "order": null,
+   "nav": null,
+   "select": [
+    "ID",
+    "IBLOCK_ID",
+    "NAME",
+    "PROPERTY_COLOR",
+    "PROPERTY_PRICE",
+    "PROPERTY_BRAND",
+    "PROPERTY_BRAND.NAME"
+   ],
+   "expect_ids": [
+    1
+   ],
+   "expect_rows": [
+    {
+     "ID": "1",
+     "IBLOCK_ID": "1",
+     "NAME": "Чай зелёный Сенча",
+     "PROPERTY_COLOR_VALUE": "Зелёный",
+     "PROPERTY_COLOR_ENUM_ID": "102",
+     "PROPERTY_COLOR_VALUE_ID": "*",
+     "PROPERTY_PRICE_VALUE_NUM": "150.5000",
+     "PROPERTY_PRICE_VALUE": "150.5",
+     "PROPERTY_PRICE_VALUE_ID": "*",
+     "PROPERTY_BRAND_VALUE": "42",
+     "PROPERTY_BRAND_VALUE_ID": "*",
+     "PROPERTY_BRAND_NAME": "Greenfield",
+     "SORT": "100"
+    }
+   ]
+  },
+  {
+   "id": "select-multi-dup",
+   "note": "Множественное свойство в select — строка на каждое значение",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "ID": [
+     1,
+     4
+    ]
+   },
+   "order": {
+    "ID": "asc"
+   },
+   "nav": null,
+   "select": [
+    "ID",
+    "IBLOCK_ID",
+    "PROPERTY_TAGS"
+   ],
+   "expect_ids": [
+    1,
+    1,
+    4
+   ],
+   "expect_rows": [
+    {
+     "ID": "1",
+     "IBLOCK_ID": "1",
+     "PROPERTY_TAGS_VALUE": "зелёный",
+     "PROPERTY_TAGS_VALUE_ID": "*"
+    },
+    {
+     "ID": "1",
+     "IBLOCK_ID": "1",
+     "PROPERTY_TAGS_VALUE": "рассыпной",
+     "PROPERTY_TAGS_VALUE_ID": "*"
+    },
+    {
+     "ID": "4",
+     "IBLOCK_ID": "1",
+     "PROPERTY_TAGS_VALUE": null,
+     "PROPERTY_TAGS_VALUE_ID": null
+    }
+   ]
+  },
+  {
+   "id": "select-default",
+   "note": "select пустой — полный набор полей; даты в формате сайта ДД.ММ.ГГГГ ЧЧ:ММ:СС, пустые — null; поля дат создания/изменения из сравнения исключены",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "ID": 1
+   },
+   "order": null,
+   "nav": null,
+   "select": [],
+   "expect_keys": [
+    "SORT",
+    "ID",
+    "TIMESTAMP_X",
+    "TIMESTAMP_X_UNIX",
+    "MODIFIED_BY",
+    "DATE_CREATE",
+    "DATE_CREATE_UNIX",
+    "CREATED_BY",
+    "IBLOCK_ID",
+    "IBLOCK_SECTION_ID",
+    "ACTIVE",
+    "ACTIVE_FROM_X",
+    "ACTIVE_FROM",
+    "ACTIVE_TO",
+    "DATE_ACTIVE_FROM",
+    "DATE_ACTIVE_TO",
+    "NAME",
+    "PREVIEW_PICTURE",
+    "PREVIEW_TEXT",
+    "PREVIEW_TEXT_TYPE",
+    "DETAIL_PICTURE",
+    "DETAIL_TEXT",
+    "DETAIL_TEXT_TYPE",
+    "SEARCHABLE_CONTENT",
+    "WF_STATUS_ID",
+    "WF_PARENT_ELEMENT_ID",
+    "WF_LAST_HISTORY_ID",
+    "WF_NEW",
+    "LOCK_STATUS",
+    "WF_LOCKED_BY",
+    "WF_DATE_LOCK",
+    "WF_COMMENTS",
+    "IN_SECTIONS",
+    "SHOW_COUNTER",
+    "SHOW_COUNTER_START",
+    "SHOW_COUNTER_START_X",
+    "CODE",
+    "TAGS",
+    "XML_ID",
+    "EXTERNAL_ID",
+    "TMP_ID",
+    "USER_NAME",
+    "LOCKED_USER_NAME",
+    "CREATED_USER_NAME",
+    "LANG_DIR",
+    "LID",
+    "IBLOCK_TYPE_ID",
+    "IBLOCK_CODE",
+    "IBLOCK_NAME",
+    "IBLOCK_EXTERNAL_ID",
+    "DETAIL_PAGE_URL",
+    "LIST_PAGE_URL",
+    "CANONICAL_PAGE_URL",
+    "CREATED_DATE",
+    "BP_PUBLISHED"
+   ],
+   "expect_row_subset": {
+    "SORT": "100",
+    "ID": "1",
+    "MODIFIED_BY": "0",
+    "CREATED_BY": "0",
+    "IBLOCK_ID": "1",
+    "IBLOCK_SECTION_ID": "3",
+    "ACTIVE": "Y",
+    "ACTIVE_FROM_X": null,
+    "ACTIVE_FROM": null,
+    "ACTIVE_TO": null,
+    "DATE_ACTIVE_FROM": null,
+    "DATE_ACTIVE_TO": null,
+    "NAME": "Чай зелёный Сенча",
+    "PREVIEW_PICTURE": null,
+    "PREVIEW_TEXT": null,
+    "PREVIEW_TEXT_TYPE": "text",
+    "DETAIL_PICTURE": null,
+    "DETAIL_TEXT": null,
+    "DETAIL_TEXT_TYPE": "text",
+    "SEARCHABLE_CONTENT": "Чай зелёный Сенча",
+    "WF_STATUS_ID": "1",
+    "WF_PARENT_ELEMENT_ID": null,
+    "WF_LAST_HISTORY_ID": null,
+    "WF_NEW": null,
+    "LOCK_STATUS": "green",
+    "WF_LOCKED_BY": null,
+    "WF_DATE_LOCK": null,
+    "WF_COMMENTS": null,
+    "IN_SECTIONS": "Y",
+    "SHOW_COUNTER": null,
+    "SHOW_COUNTER_START": null,
+    "SHOW_COUNTER_START_X": null,
+    "CODE": "sencha",
+    "TAGS": null,
+    "XML_ID": "T-001",
+    "EXTERNAL_ID": "T-001",
+    "TMP_ID": null,
+    "USER_NAME": null,
+    "LOCKED_USER_NAME": null,
+    "CREATED_USER_NAME": null,
+    "LANG_DIR": "/",
+    "LID": "s1",
+    "IBLOCK_TYPE_ID": "catalog",
+    "IBLOCK_CODE": "catalog",
+    "IBLOCK_NAME": "Каталог",
+    "IBLOCK_EXTERNAL_ID": null,
+    "DETAIL_PAGE_URL": null,
+    "LIST_PAGE_URL": null,
+    "CANONICAL_PAGE_URL": null,
+    "BP_PUBLISHED": "Y"
+   },
+   "expect_ids": [
+    1
+   ]
+  },
+  {
+   "id": "select-template-row",
+   "note": "Строка для шаблона: ~-пары",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "ID": 9
+   },
+   "order": null,
+   "nav": null,
+   "select": [
+    "ID",
+    "NAME",
+    "PROPERTY_COLOR"
+   ],
+   "template_row": true,
+   "expect_ids": [
+    9
+   ],
+   "expect_rows": [
+    {
+     "ID": "9",
+     "~ID": "9",
+     "NAME": "Кружка 50% скидка",
+     "~NAME": "Кружка 50% скидка",
+     "PROPERTY_COLOR_VALUE": "Белый",
+     "~PROPERTY_COLOR_VALUE": "Белый",
+     "PROPERTY_COLOR_ENUM_ID": "104",
+     "~PROPERTY_COLOR_ENUM_ID": "104",
+     "PROPERTY_COLOR_VALUE_ID": "*",
+     "~PROPERTY_COLOR_VALUE_ID": "*",
+     "SORT": "110",
+     "~SORT": "110"
+    }
+   ]
+  },
+  {
+   "id": "id-empty-list",
+   "note": "Пустой список значений — условие пропускается",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "ID": [],
+    "<ID": 4
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_ids": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "value-nested-array-error",
+   "note": "Вложенный массив как значение строкового поля — ошибка выполнения, а не пустой результат и не пропуск условия",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "NAME": [
+     [
+      "Сахар"
+     ]
+    ]
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": null,
+   "expect_error": "invalid_filter_value"
+  },
+  {
+   "id": "order-no-tiebreak",
+   "note": "В API к сортировке НЕ добавляется ID: при равном SORT порядок не определён (сравнивать как множество)",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "SORT": 500
+   },
+   "order": null,
+   "nav": null,
+   "expect_ids": [
+    30,
+    31
+   ],
+   "expect_unordered": true
+  },
+  {
+   "id": "order-field-lowercase",
+   "note": "Ключ сортировки в нижнем регистре распознаётся (в отличие от ключей фильтра)",
+   "filter": {
+    "IBLOCK_ID": 2
+   },
+   "order": {
+    "name": "desc"
+   },
+   "nav": null,
+   "expect_ids": [
+    43,
+    42,
+    41
+   ]
+  },
+  {
+   "id": "nav-count-active",
+   "note": "Навигация считает записи с учётом фильтра",
+   "filter": {
+    "IBLOCK_ID": 1,
+    "ACTIVE": "Y"
+   },
+   "order": {
+    "ID": "ASC"
+   },
+   "nav": {
+    "nPageSize": 5,
+    "iNumPage": 3
+   },
+   "expect_ids": [
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "expect_nav": {
+    "page_count": 6,
+    "page": 3,
+    "record_count": 30,
+    "page_size": 5
+   }
+  }
+ ]
+}

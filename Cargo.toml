@@ -1,0 +1,83 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2021"
+rust-version = "1.94"
+license = "MIT"
+repository = "https://github.com/bystrex/bystrex"
+
+[workspace.dependencies]
+bystrex-1c = { path = "crates/bystrex-1c", version = "0.0.1" }
+bystrex-admin = { path = "crates/bystrex-admin", version = "0.0.1" }
+bystrex-core = { path = "crates/bystrex-core", version = "0.0.1" }
+bystrex-db = { path = "crates/bystrex-db", version = "0.0.1" }
+bystrex-js = { path = "crates/bystrex-js", version = "0.0.1" }
+bystrex-search = { path = "crates/bystrex-search", version = "0.0.1" }
+bystrex-mcp = { path = "crates/bystrex-mcp", version = "0.0.1" }
+bystrex-migrate = { path = "crates/bystrex-migrate", version = "0.0.1" }
+bystrex-web = { path = "crates/bystrex-web", version = "0.0.1" }
+
+ammonia = "4"
+anyhow = "1"
+argon2 = "0.5"
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "query"] }
+encre-css = "0.21"
+getrandom = "0.2"
+clap = { version = "4", features = ["derive", "env"] }
+http-body-util = "0.1"
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio", "server-graceful", "service"] }
+lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "pool", "hostname", "tokio1-rustls-tls"] }
+minijinja = { version = "3", features = ["json", "serde", "preserve_order", "loop_controls"] }
+percent-encoding = "2"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+rquickjs = { version = "0.14", default-features = false, features = ["std"] }
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+sha2 = "0.11"
+semver = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "sqlite", "derive"] }
+tantivy = "0.25"
+tempfile = "3"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "signal", "fs", "sync"] }
+toml = "1"
+crc32fast = "1"
+base64 = "0.22"
+encoding_rs = "0.8"
+encoding_rs_io = "0.1"
+quick-xml = "0.42"
+# Only reading zip from 1C; no encryption and no rare compression methods.
+zip = { version = "=9.4.2", default-features = false, features = ["deflate-flate2"] }
+# Decompression backend for zip: pure Rust.
+flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.7", features = ["fs", "catch-panic", "compression-gzip", "timeout"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+
+# Full debug info made each test binary ~400 MB, and target
+# filled the disk. Line numbers in backtraces are enough.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+# The QuickJS interpreter (C) without optimization spends tens of kilobytes of stack per JS call:
+# in tests the sandbox would hit the limit where a release build passes with room to spare.
+[profile.dev.package.rquickjs-sys]
+opt-level = 3

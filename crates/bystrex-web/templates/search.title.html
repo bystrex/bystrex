@@ -1,0 +1,9 @@
+{#- Built-in search hint: a site template can replace it with its own search.title.html. -#}
+{% if suggest.items %}
+<ul class="bx-suggest" role="listbox">
+  {% for item in suggest.items %}
+  <li role="option"><a href="{{ item.url }}">{{ item.title_html | safe }}</a></li>
+  {% endfor %}
+  <li class="bx-suggest-all"><a href="{{ suggest.all_url }}">All results</a></li>
+</ul>
+{% endif %}

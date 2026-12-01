@@ -1,0 +1,13 @@
+{#- Built-in `bx:search.title` template: a search form with a hint. Data:
+    `arResult`/`arParams` as in the hint component. A site template replaces
+    this one with its own: components/bx/search.title/.default/template.html, the hint
+    reply is ajax.html next to it. -#}
+{%- set input_id = arParams['~INPUT_ID'] or 'title-search-input' -%}
+{%- set container_id = arParams['~CONTAINER_ID'] or 'title-search' -%}
+<div class="bx-title-search" id="{{ container_id }}">
+  <form action="{{ arResult.FORM_ACTION|safe }}" method="get" role="search">
+    {% if arParams['~SHOW_INPUT'] != "N" %}<input id="{{ input_id }}" type="search" name="q" maxlength="200" placeholder="Search" aria-label="Site search">{% endif %}
+    <button type="submit">Find</button>
+  </form>
+</div>
+<script>new JCTitleSearch({AJAX_PAGE: {{ request.path|tojson }}, CONTAINER_ID: {{ container_id|tojson }}, INPUT_ID: {{ input_id|tojson }}, MIN_QUERY_LEN: 2});</script>

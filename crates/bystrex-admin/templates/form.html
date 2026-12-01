@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+{% import "fields.html" as fields %}
+{% block content %}
+{% if form.links %}<div class="bx-toolbar">{% for l in form.links %}<a class="bx-btn" href="{{ l.url }}">{{ l.title }}</a>{% endfor %}</div>{% endif %}
+{% if form.notice %}<div class="bx-notice">{{ form.notice }}</div>{% endif %}
+{% if form.errors %}<div class="bx-errors">{% for e in form.errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+<form method="post" class="bx-form" data-tabs{% if form.multipart %} enctype="multipart/form-data"{% endif %}>
+  <input type="hidden" name="sessid" value="{{ sessid }}">
+  <input type="hidden" name="active_tab" value="{{ form.active_tab }}">
+  {% for h in form.hidden %}<input type="hidden" name="{{ h.value }}" value="{{ h.title }}">{% endfor %}
+  <div class="bx-tabs" role="tablist">
+    {% for t in form.tabs %}<button type="button" role="tab" data-tab="{{ t.id }}"{% if t.id == form.active_tab or (loop.first and form.active_tab not in form.tabs|map(attribute="id")) %} class="active"{% endif %}>{{ t.title }}</button>{% endfor %}
+  </div>
+  {% for t in form.tabs %}
+  <section class="bx-card bx-tab" data-pane="{{ t.id }}">
+    <table class="bx-fields">
+    {% for f in t.fields %}
+      {% if f.kind == "heading" %}
+      <tr><th colspan="2" class="bx-heading">{{ f.label }}</th></tr>
+      {% elif f.kind == "grid" %}
+      <tr><td colspan="2">
+        <div class="bx-table-wrap"><table class="bx-table bx-edit-grid">
+          <thead><tr>{% for c in f.grid.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+          <tbody>{% for row in f.grid.rows %}<tr>{% for c in row %}<td>{{ fields.control(c) }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+        </table></div>
+        {% if f.hint %}<small class="bx-hint">{{ f.hint }}</small>{% endif %}
+      </td></tr>
+      {% else %}
+      <tr>
+        <td class="bx-label">{% if f.required %}<b>{{ f.label }}</b><span class="bx-req">*</span>{% else %}{{ f.label }}{% endif %}</td>
+        <td>{{ fields.control(f) }}{% if f.hint %}<small class="bx-hint">{{ f.hint }}</small>{% endif %}</td>
+      </tr>
+      {% endif %}
+    {% endfor %}
+    </table>
+  </section>
+  {% endfor %}
+  <div class="bx-form-buttons">
+    <button type="submit" name="save" value="Y" class="bx-btn bx-primary">Save</button>
+    <button type="submit" name="apply" value="Y" class="bx-btn">Apply</button>
+    {% if form.save_and_add %}<button type="submit" name="save_and_add" value="Y" class="bx-btn">Save and add</button>{% endif %}
+    <a class="bx-btn bx-ghost" href="{{ form.back_url }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

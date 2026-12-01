@@ -1,0 +1,6 @@
+# Tailwind theme for this template. The core builds tailwind.css from the classes
+# in templates, pages and components; the file is included in layout.html.
+# An own color is available in all utilities: text-brand, bg-brand, border-brand/50.
+
+[theme.colors]
+brand = "#c60c30"

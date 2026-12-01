@@ -1,0 +1,18 @@
+# A sample module for tests: laid out like a 1C-Bitrix module.
+[module]
+id = "acme.hello"
+name = "Hello, world"
+description = "A sample module: an event handler, an admin page and settings."
+version = "1.0.0"
+version_date = "2026-11-25"
+partner_name = "Acme"
+partner_uri = "https://example.com"
+license = "MIT"
+bystrex = ">=0.0.1"
+
+[permissions]
+iblocks = { read = ["news"] }
+
+[rights]
+levels = [["D", "Access denied"], ["R", "View"], ["W", "Full access"]]
+default = "D"

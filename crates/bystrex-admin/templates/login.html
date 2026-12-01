@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<link rel="stylesheet" href="/bitrix/admin/bystrex.css">
+</head>
+<body class="bx-center">
+<form method="post" class="bx-card bx-login" autocomplete="on">
+  <div class="bx-brand bx-brand-login"><span class="bx-logo" aria-hidden="true">⚡</span>Bystrex</div>
+  <h1>Sign in to the control panel</h1>
+  {% if error %}<div class="bx-errors"><p>{{ error }}</p></div>{% endif %}
+  <input type="hidden" name="AUTH_FORM" value="Y">
+  <label class="bx-stack">Login<input type="text" name="USER_LOGIN" value="{{ login }}" required autofocus></label>
+  <label class="bx-stack">Password<input type="password" name="USER_PASSWORD" required></label>
+  <label class="bx-check"><input type="checkbox" name="USER_REMEMBER" value="Y"> Remember me on this computer</label>
+  <button type="submit" class="bx-btn bx-primary">Sign in</button>
+</form>
+</body>
+</html>

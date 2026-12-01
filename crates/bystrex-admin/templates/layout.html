@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} — {{ site_name }}</title>
+<link rel="stylesheet" href="/bitrix/admin/bystrex.css">
+</head>
+<body class="bx-app">
+<aside class="bx-side" id="bx-side">
+  <a class="bx-brand" href="/bitrix/admin/"><span class="bx-logo" aria-hidden="true">⚡</span>{{ site_name }}</a>
+  <nav class="bx-menu">
+  {% for section in menu %}
+    <section class="bx-menu-section">
+      {% if section.url %}
+      <a class="bx-menu-head" href="{{ section.url }}">{{ section.title }}</a>
+      {% else %}
+      <div class="bx-menu-head">{{ section.title }}</div>
+      {% endif %}
+      {% if section.items %}<ul>{% for item in section.items recursive %}
+        <li>
+          {% if item.url %}<a href="{{ item.url }}">{{ item.title }}</a>
+          {% else %}<span class="bx-menu-group">{{ item.title }}</span>{% endif %}
+          {% if item.items %}<ul>{{ loop(item.items) }}</ul>{% endif %}
+        </li>
+      {% endfor %}</ul>{% endif %}
+    </section>
+  {% endfor %}
+  </nav>
+</aside>
+<div class="bx-main">
+  <header class="bx-top">
+    <button type="button" class="bx-burger" data-toggle="bx-side" aria-label="Menu">☰</button>
+    <a href="/" class="bx-site-link">Open the site</a>
+    <span class="bx-spacer"></span>
+    <a href="/bitrix/admin/user_edit.php?ID={{ user.id }}" class="bx-user">{{ user.login }}</a>
+    <a href="/bitrix/admin/?logout=yes&amp;sessid={{ sessid }}" class="bx-logout">Sign out</a>
+  </header>
+  <main class="bx-content">
+    <h1>{{ title }}</h1>
+    {% block content %}{% endblock %}
+  </main>
+</div>
+<script src="/bitrix/admin/bystrex.js"></script>
+</body>
+</html>

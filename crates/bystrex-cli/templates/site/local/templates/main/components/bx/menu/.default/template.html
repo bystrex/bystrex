@@ -1,0 +1,7 @@
+<nav>
+  <ul class="flex gap-5 text-sm font-medium">
+    {% for item in items %}
+    <li><a href="{{ item.url }}" class="{% if item.active %}text-brand{% else %}text-zinc-700 hover:text-brand{% endif %}">{{ item.title }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>

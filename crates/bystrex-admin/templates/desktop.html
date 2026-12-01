@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="bx-grid">
+  <section class="bx-card">
+    <h2>Information blocks</h2>
+    {% if iblocks %}
+    <table class="bx-table bx-compact">
+      {% for ib in iblocks %}<tr><td><a href="{{ ib.url }}">{{ ib.name }}</a></td><td class="num">{{ ib.count }}</td></tr>{% endfor %}
+    </table>
+    {% else %}<p class="bx-muted">No infoblocks available.</p>{% endif %}
+  </section>
+  {% if queue %}
+  <section class="bx-card">
+    <h2>Task queue</h2>
+    <p>Waiting: <b>{{ queue.waiting }}</b>. Failed: <b>{{ queue.failed }}</b>.</p>
+  </section>
+  {% endif %}
+  {% if plugins %}
+  <section class="bx-card bx-warn">
+    <h2>Plugin errors</h2>
+    <ul>{% for p in plugins %}<li><code>{{ p.file }}{% if p.line %}:{{ p.line }}{% endif %}</code> — {{ p.message }}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+  {% if log %}
+  <section class="bx-card bx-wide">
+    <h2>Recent changes</h2>
+    <table class="bx-table bx-compact">
+      {% for e in log %}<tr><td>{{ e.at }}</td><td>{{ e.login or "—" }}</td><td>{{ e.action }}</td><td>{{ e.object_kind }} {{ e.object_id }}</td><td>{{ e.description }}</td></tr>{% endfor %}
+    </table>
+    <p><a href="{{ log_url }}">Full event log</a></p>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+# The “News” infoblock. The file name matches code.
+# Templates: local/templates/main/news.html (list and section), news.element.html (element).
+
+[iblock]
+code = "news"
+name = "News"
+kind = "content"
+url_list = "#SITE_DIR#/news/"
+url_section = "#SITE_DIR#/news/#SECTION_CODE_PATH#/"
+url_element = "#SITE_DIR#/news/#SECTION_CODE_PATH#/#ELEMENT_CODE#/"
+seo_section_title = "{=this.Name} — news"
+seo_element_title = "{=this.Name} — {=parent.Name}"
+page_size = 10
+
+[[property]]
+code = "SOURCE"
+name = "Source"
+type = "string"
+
+[[property]]
+code = "TAGS"
+name = "Tags"
+type = "string"
+multiple = true
+filterable = true      # smart filter: /news/f/tags-rust,sql/

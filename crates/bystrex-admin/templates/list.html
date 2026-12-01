@@ -1,0 +1,110 @@
+{% extends "layout.html" %}
+{% import "fields.html" as fields %}
+{% block content %}
+{% if list.buttons %}<div class="bx-toolbar">{% for b in list.buttons %}<a class="bx-btn bx-primary" href="{{ b.url }}">{{ b.title }}</a>{% endfor %}</div>{% endif %}
+{% if list.filter %}
+<form method="get" class="bx-card bx-filter">
+  {% for h in list.filter_hidden %}<input type="hidden" name="{{ h.value }}" value="{{ h.title }}">{% endfor %}
+  <div class="bx-filter-fields">
+  {% for f in list.filter %}
+    <label class="bx-stack"><span>{{ f.label }}</span>{{ fields.control(f) }}{% if f.hint %}<small>{{ f.hint }}</small>{% endif %}</label>
+  {% endfor %}
+  </div>
+  <div class="bx-filter-buttons">
+    <button type="submit" class="bx-btn bx-primary">Find</button>
+    <a class="bx-btn" href="{{ list.reset_url }}">Cancel</a>
+  </div>
+</form>
+{% endif %}
+{% if list.settings %}{% set s = list.settings %}
+<details class="bx-card bx-list-settings">
+  <summary>Customize</summary>
+  <form method="post">
+    <input type="hidden" name="sessid" value="{{ sessid }}">
+    <div class="bx-table-wrap">
+    <table class="bx-table">
+      <thead><tr><th>Show</th><th>Column</th><th>Order</th></tr></thead>
+      <tbody>
+      {% for c in s.columns %}<tr>
+        <td><input type="checkbox" name="columns" value="{{ c.field }}" id="col-{{ c.field }}"{% if c.shown %} checked{% endif %}></td>
+        <td><label for="col-{{ c.field }}">{{ c.title }}</label></td>
+        <td><input type="number" name="pos_{{ c.field }}" value="{{ c.pos }}" min="0" max="1000" step="10" aria-label="Order: {{ c.title }}"></td>
+      </tr>{% endfor %}
+      </tbody>
+    </table>
+    </div>
+    <div class="bx-filter-fields">
+      <label class="bx-stack"><span>Sort by field</span>
+        <select name="by">{% for o in s.sort %}<option value="{{ o.value }}"{% if o.value == s.by %} selected{% endif %}>{{ o.title }}</option>{% endfor %}</select></label>
+      <fieldset class="bx-stack"><legend>Direction</legend>
+        <label><input type="radio" name="order" value="asc"{% if not s.desc %} checked{% endif %}> ascending</label>
+        <label><input type="radio" name="order" value="desc"{% if s.desc %} checked{% endif %}> descending</label></fieldset>
+      <label class="bx-stack"><span>Records per page</span>
+        <select name="size">{% for o in s.sizes %}<option value="{{ o.value }}"{% if o.value == s.size %} selected{% endif %}>{{ o.title }}</option>{% endfor %}</select></label>
+    </div>
+    <div class="bx-filter-buttons">
+      <button type="submit" name="list_settings" value="save" class="bx-btn bx-primary">Save</button>
+      <a class="bx-btn" href="">Cancel</a>
+      <button type="submit" name="list_settings" value="reset" class="bx-btn">Reset</button>
+    </div>
+  </form>
+</details>
+{% endif %}
+{% if list.notice %}<div class="bx-notice">{{ list.notice }}</div>{% endif %}
+{% if list.errors %}<div class="bx-errors">{% for e in list.errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+<form method="post" class="bx-list-form">
+  <input type="hidden" name="sessid" value="{{ sessid }}">
+  <div class="bx-table-wrap">
+  <table class="bx-table bx-list">
+    <thead><tr>
+      {% if list.actions %}<th class="bx-col-check"><input type="checkbox" data-check-all title="Select all"></th>{% endif %}
+      <th class="bx-col-menu"></th>
+      {% for c in list.columns %}<th>{% if c.sort_url %}<a href="{{ c.sort_url }}">{{ c.title }}{% if c.sorted == "asc" %} ↑{% elif c.sorted == "desc" %} ↓{% endif %}</a>{% else %}{{ c.title }}{% endif %}</th>{% endfor %}
+    </tr></thead>
+    <tbody>
+    {% for r in list.rows %}
+      <tr{% if r.edit_url %} data-edit="{{ r.edit_url }}"{% endif %}>
+        {% if list.actions %}<td class="bx-col-check"><input type="checkbox" name="ID" value="{{ r.id }}"></td>{% endif %}
+        <td class="bx-col-menu">
+          <details class="bx-row-menu"><summary title="Actions">⋮</summary>
+            <div class="bx-row-actions">
+            {% for a in r.actions %}
+              {% if a.url %}<a href="{{ a.url }}">{{ a.title }}</a>
+              {% else %}<button type="submit" name="row_action" value="{{ a.action }}"{% if a.confirm %} data-confirm="{{ a.confirm }}"{% endif %}>{{ a.title }}</button>{% endif %}
+            {% endfor %}
+            </div>
+          </details>
+        </td>
+        {% for cell in r.cells %}<td class="{{ cell.kind }}">{% if cell.kind == "image" %}{% if cell.url %}<img class="bx-thumb" src="{{ cell.url }}" alt="{{ cell.text }}" loading="lazy">{% endif %}{% elif cell.url %}<a href="{{ cell.url }}">{{ cell.text }}</a>{% else %}{{ cell.text }}{% endif %}</td>{% endfor %}
+      </tr>
+    {% else %}
+      <tr><td colspan="{{ list.columns|length + 2 }}" class="bx-empty">Nothing found.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if list.actions %}
+  <div class="bx-group-actions">
+    <label class="bx-check"><input type="checkbox" name="action_target" value="Y"> For all</label>
+    <select name="action">
+      <option value="">— actions —</option>
+      {% for a in list.actions %}<option value="{{ a.value }}">{{ a.title }}</option>{% endfor %}
+    </select>
+    {% if list.sections %}
+    <select name="section_to" title="Section to move or link to">
+      {% for s in list.sections %}<option value="{{ s.value }}">{{ s.title }}</option>{% endfor %}
+    </select>
+    {% endif %}
+    <button type="submit" name="apply_action" value="Y" class="bx-btn" data-confirm-group="Apply the action to the selected records?">Apply</button>
+  </div>
+  {% endif %}
+</form>
+{% if list.pager and list.pager.pages > 1 %}
+<nav class="bx-pager">
+  {% if list.pager.prev %}<a href="{{ list.pager.prev }}">←</a>{% endif %}
+  {% for l in list.pager.links %}{% if l.current %}<b>{{ l.num }}</b>{% else %}<a href="{{ l.url }}">{{ l.num }}</a>{% endif %}{% endfor %}
+  {% if list.pager.next %}<a href="{{ list.pager.next }}">→</a>{% endif %}
+  <span class="bx-muted">Total: {{ list.pager.total }}</span>
+</nav>
+{% elif list.pager %}<p class="bx-muted">Total: {{ list.pager.total }}</p>{% endif %}
+{% endblock %}

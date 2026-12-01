@@ -1,0 +1,20 @@
+name: Feature request
+description: A new feature or an improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem it solves
+      description: What you do now and what gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How it could work
+      description: A command, a bystrex.toml setting, an admin field, a function for templates or plugins.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: How you work around it now

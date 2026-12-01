@@ -1,0 +1,67 @@
+{
+  "manifest": {
+    "format": 1,
+    "source": "synthetic",
+    "counts": { "reference": 1, "reference_item": 2, "iblock": 1, "property": 8, "section": 1, "element": 2, "media": 3 }
+  },
+  "records": [
+    { "kind": "reference", "code": "colors", "name": "Цвета" },
+    { "kind": "reference_item", "reference": "colors", "id": 1, "xml_id": "red", "name": "Красный", "sort": 100 },
+    { "kind": "reference_item", "reference": "colors", "id": 2, "xml_id": "blue", "name": "Синий", "sort": 200 },
+    {
+      "kind": "iblock",
+      "id": 1, "code": "news", "name": "Новости",
+      "type_id": "news", "xml_id": "news-ru",
+      "url_list": "#SITE_DIR#/news/",
+      "url_section": "#SITE_DIR#/news/#SECTION_CODE_PATH#/",
+      "url_element": "#SITE_DIR#/news/#ELEMENT_CODE#/"
+    },
+    { "kind": "property", "iblock": "news", "legacy_id": 1, "code": "SOURCE", "name": "Источник", "type": "string" },
+    { "kind": "property", "iblock": "news", "legacy_id": 2, "code": "PRICE_FROM", "name": "Цена от", "type": "number" },
+    {
+      "kind": "property", "iblock": "news", "legacy_id": 3, "code": "KIND", "name": "Вид", "type": "enum",
+      "values": ["Новость", "Статья"],
+      "value_xml_ids": { "Новость": "news", "Статья": "article" },
+      "value_ids": { "Новость": 11, "Статья": 12 }
+    },
+    { "kind": "property", "iblock": "news", "legacy_id": 4, "code": "ATTACHMENT", "name": "Файл", "type": "file" },
+    { "kind": "property", "iblock": "news", "legacy_id": 5, "code": "RELATED", "name": "Связанные", "type": "element", "multiple": true },
+    { "kind": "property", "iblock": "news", "legacy_id": 6, "code": "RUBRIC", "name": "Рубрика", "type": "section" },
+    { "kind": "property", "iblock": "news", "legacy_id": 7, "code": "COLOR", "name": "Цвет", "type": "reference", "reference": "colors" },
+    { "kind": "property", "iblock": "news", "legacy_id": 8, "code": "LABELS", "name": "Метки", "type": "string", "multiple": true },
+    { "kind": "media", "id": 21, "path": "iblock/3a1/promo.jpg", "size": 120345, "width": 800, "height": 600 },
+    { "kind": "media", "id": 22, "path": "iblock/9f0/promo-big.jpg", "size": 312000, "width": 1600, "height": 900 },
+    { "kind": "media", "id": 31, "path": "iblock/7c2/price-list.pdf", "size": 48213 },
+    {
+      "kind": "section", "iblock": "news", "id": 3, "xml_id": "s3", "code": "akcii",
+      "name": "Акции", "sort": 500
+    },
+    {
+      "kind": "element", "iblock": "news", "id": 101, "xml_id": "n101", "section_xml_id": "s3",
+      "code": "akciya-skidki-2026", "name": "Акция & скидки <2026>", "sort": 500,
+      "active_from": "2026-03-08T14:05:00",
+      "updated_at": "2026-03-08T14:05:00", "tags": "акции",
+      "preview_text": "<p>Скидки <b>до 30%</b> на всё.</p>", "preview_text_type": "html",
+      "detail_text": "<p>Подробности акции.</p>", "detail_text_type": "html",
+      "preview_picture": 21, "detail_picture": 22,
+      "props": {
+        "SOURCE": "www.example.com",
+        "PRICE_FROM": 10.5,
+        "KIND": "Новость",
+        "ATTACHMENT": 31,
+        "RELATED": [100],
+        "RUBRIC": 3,
+        "COLOR": "red",
+        "LABELS": ["A & B", "C"]
+      },
+      "seo": { "title": "Акция & скидки" }
+    },
+    {
+      "kind": "element", "iblock": "news", "id": 100, "xml_id": "n100",
+      "code": "otkrytie-sklada", "name": "Открытие склада", "sort": 500,
+      "updated_at": "2026-03-08T14:05:00",
+      "preview_text": "Первая строка\nВторая строка", "preview_text_type": "text",
+      "detail_text": "", "detail_text_type": "text"
+    }
+  ]
+}

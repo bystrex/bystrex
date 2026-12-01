@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1 class="text-3xl font-bold tracking-tight">{{ seo.h1 }}</h1>
+<form class="mt-4 flex gap-2" action="{{ search.url }}" method="get">
+  <input class="w-full max-w-md rounded border border-zinc-300 px-3 py-2" type="search" name="q" value="{{ search.query }}">
+  <button class="rounded bg-brand px-4 py-2 text-white" type="submit">Find</button>
+</form>
+
+{% if search.typed %}
+<p class="mt-4 text-sm">Showing results for “{{ search.query }}”.
+  <a class="underline" href="{{ search.typed_url }}">Search for “{{ search.typed }}”</a></p>
+{% endif %}
+
+{% if search.error %}
+<p class="mt-4 text-red-700">{{ search.error }}</p>
+{% elif search.query %}
+<p class="mt-4 flex gap-4 text-sm text-zinc-500">
+  <span>Found: {{ search.total }}</span>
+  {% if search.how == "d" %}<a class="underline" href="{{ search.by_relevance_url }}">by relevance</a> · <span>by date</span>
+  {% else %}<span>by relevance</span> · <a class="underline" href="{{ search.by_date_url }}">by date</a>{% endif %}
+</p>
+<div class="mt-4 divide-y divide-zinc-200">
+  {% for hit in search.hits %}
+  <article class="py-4">
+    <h2 class="text-lg font-semibold"><a class="hover:text-brand" href="{{ hit.url }}">{{ hit.title }}</a></h2>
+    {% if hit.snippet %}<p class="mt-1 text-zinc-600">{{ hit.snippet | safe }}</p>{% endif %}
+  </article>
+  {% else %}
+  <p class="py-4 text-zinc-500">Nothing found. Try other words.</p>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if pagination.pages > 1 %}
+<nav class="mt-8 flex items-center gap-4 text-sm">
+  {% if pagination.prev_url %}<a class="underline" href="{{ pagination.prev_url }}">← Back</a>{% endif %}
+  <span class="text-zinc-500">Page {{ pagination.page }} of {{ pagination.pages }}</span>
+  {% if pagination.next_url %}<a class="underline" href="{{ pagination.next_url }}">Next →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

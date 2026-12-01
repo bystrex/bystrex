@@ -1,0 +1,8 @@
+[[menu]]
+parent_menu = "global_menu_services"
+sort = 900
+text = "Hello, world"
+items = [
+  { text = "News", url = "acme_hello_news.php", sort = 100 },
+  { text = "Settings", url = "settings.php?mid=acme.hello", sort = 200, right = "W" },
+]

@@ -1,0 +1,59 @@
+# Bystrex as a sandboxed systemd service, without a container.
+#
+#   sudo useradd --system --home /srv/site --shell /usr/sbin/nologin bystrex
+#   sudo install -m 0755 bystrex /usr/local/bin/bystrex
+#   sudo chown -R bystrex:bystrex /srv/site
+#   sudo cp deploy/bystrex.service /etc/systemd/system/
+#   sudo systemctl enable --now bystrex
+#
+# The process sees the file system read-only, except the site folder,
+# gets no new privileges and cannot open anything but TCP and
+# local sockets.
+
+[Unit]
+Description=Bystrex CMS
+After=network.target
+
+[Service]
+Type=simple
+User=bystrex
+Group=bystrex
+WorkingDirectory=/srv/site
+ExecStart=/usr/local/bin/bystrex serve --dir /srv/site --bind 127.0.0.1:8080
+Restart=on-failure
+RestartSec=2
+# Secrets (the SMTP password, service keys) are in a root-only file.
+EnvironmentFile=-/etc/bystrex/env
+
+# Files: everything is read-only except the site folder.
+ProtectSystem=strict
+ReadWritePaths=/srv/site
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+UMask=0077
+
+# Privileges and kernel.
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

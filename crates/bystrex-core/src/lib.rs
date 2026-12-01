@@ -1,0 +1,54 @@
+//! Bystrex core: domain types, config, infoblock schema, SEF masks,
+//! SEO templates, the event bus and the import format. No database or network I/O.
+
+pub mod areas;
+pub mod block_call;
+pub mod block_params;
+pub mod codegen;
+pub mod compat;
+pub mod config;
+pub mod core_blocks;
+pub mod diag;
+pub mod error;
+pub mod events;
+pub mod exchange_1c;
+pub mod files;
+pub mod filter;
+pub mod forms;
+pub mod iblock_types;
+pub mod layout;
+pub mod mail;
+pub mod media;
+pub mod menu;
+pub mod migrate;
+pub mod migrate_assign;
+pub mod migrate_audit;
+pub mod migrate_catalog;
+pub mod migrate_code;
+pub mod migrate_file;
+pub mod migrate_form;
+pub mod migrate_group;
+pub mod migrate_mail;
+pub mod migrate_menu;
+pub mod migrate_reference;
+pub mod migrate_site;
+pub mod money;
+pub mod package;
+pub mod page_dirs;
+pub mod pages;
+pub mod project;
+pub mod scaffold;
+pub mod schema;
+pub mod schema_diff;
+pub mod schema_file;
+pub mod security;
+pub mod seo;
+pub mod sites;
+pub mod socserv;
+pub mod tags;
+pub mod translit;
+pub mod urlmask;
+
+pub use diag::{Diagnostic, Severity};
+pub use error::CoreError;
+pub use project::Project;

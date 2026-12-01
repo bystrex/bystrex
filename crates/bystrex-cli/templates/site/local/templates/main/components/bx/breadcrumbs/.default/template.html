@@ -1,0 +1,8 @@
+{% if items | length > 1 %}
+<nav class="mb-6 text-sm text-zinc-500" aria-label="Breadcrumbs">
+  {% for item in items %}
+  {% if item.url %}<a class="hover:text-brand" href="{{ item.url }}">{{ item.title }}</a>{% else %}<span>{{ item.title }}</span>{% endif %}
+  {% if not loop.last %}<span class="px-1">/</span>{% endif %}
+  {% endfor %}
+</nav>
+{% endif %}

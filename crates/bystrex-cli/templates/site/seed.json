@@ -1,0 +1,25 @@
+{
+  "manifest": { "format": 1, "source": "bystrex init" },
+  "records": [
+    {
+      "kind": "section", "iblock": "news", "xml_id": "seed-s-1", "code": "project",
+      "name": "Project news", "description": "What is new on the site."
+    },
+    {
+      "kind": "element", "iblock": "news", "xml_id": "seed-e-1", "section_xml_id": "seed-s-1",
+      "code": "site-launched", "name": "The site is live",
+      "active_from": "2026-01-15T10:00:00",
+      "preview_text": "The sample site was created by bystrex init.",
+      "detail_text": "<p>This element is stored in the <code>data/bystrex.db</code> database. Its template is <code>local/templates/main/news.element.html</code>.</p>",
+      "props": { "SOURCE": "Bystrex", "TAGS": ["example"] }
+    },
+    {
+      "kind": "element", "iblock": "news", "xml_id": "seed-e-2", "section_xml_id": "seed-s-1",
+      "code": "add-a-property", "name": "How to add a property",
+      "active_from": "2026-01-16T10:00:00",
+      "preview_text": "Infoblock properties are described in schema/news.toml.",
+      "detail_text": "<p>Add a <code>[[property]]</code> block to <code>schema/news.toml</code> and output the value in the template: <code>element.props.CODE</code>.</p>",
+      "props": { "TAGS": ["schema", "example"] }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+data/bystrex.db*
+data/index/
+data/upload/
+data/backup/
+data/secrets/
+data/sms/
+.env*
+# A copy of the old site's code from the import: it may hold passwords and keys.
+legacy/

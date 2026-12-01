@@ -1,0 +1,254 @@
+{
+ "about": "Ожидаемый результат умного фильтра для fixtures/filter.json: выборка и счётчики фасетов. Посчитан вручную по правилам: внутри свойства «или», между свойствами «и», счётчик свойства с выбором — без учёта выбора по нему самому; неактивные элементы не учитываются; границы диапазона — по всему списку или разделу. Прежние адреса записаны так, как их строила прежняя система: строковое значение — его текст в нижнем регистре, значение списка — его XML_ID; неизвестные свойства и значения пропускаются без ошибки.",
+ "not_found": [
+  "/vacancies/f/nope-1/",
+  "/vacancies/f/city-Moskva/",
+  "/vacancies/nope/filter/city-is-москва/apply/",
+  "/vacancies/it/filter/city-is-москва/"
+ ],
+ "cases": [
+  {
+   "id": "A",
+   "description": "весь список без фильтра",
+   "url": "/vacancies/",
+   "canonical": "/vacancies/",
+   "items": [
+    "head-of-sales",
+    "call-center",
+    "account-manager",
+    "sales-manager",
+    "data-analyst",
+    "devops",
+    "tester",
+    "frontend-developer",
+    "rust-developer"
+   ],
+   "counts": {
+    "CITY": {
+     "moskva": 5,
+     "sankt-peterburg": 2,
+     "kazan": 2
+    },
+    "EMPLOYMENT": {
+     "polnaya": 5,
+     "chastichnaya": 2,
+     "udalyennaya": 2
+    },
+    "SKILLS": {
+     "rust": 1,
+     "sql": 4,
+     "javascript": 1,
+     "css": 1,
+     "linux": 1,
+     "python": 1,
+     "crm": 3,
+     "angliyskiy": 1
+    }
+   },
+   "range": {
+    "SALARY": [
+     45000,
+     250000
+    ]
+   }
+  },
+  {
+   "id": "B",
+   "description": "прежний адрес фильтра от прежнего адреса раздела",
+   "url": "/работа/it/filter/city-is-москва/apply/",
+   "canonical": "/vacancies/it/f/city-moskva/",
+   "items": [
+    "data-analyst",
+    "tester",
+    "rust-developer"
+   ],
+   "counts": {
+    "CITY": {
+     "moskva": 3,
+     "sankt-peterburg": 1,
+     "kazan": 1
+    },
+    "EMPLOYMENT": {
+     "polnaya": 1,
+     "chastichnaya": 1,
+     "udalyennaya": 1
+    },
+    "SKILLS": {
+     "rust": 1,
+     "sql": 3,
+     "javascript": 0,
+     "css": 0,
+     "linux": 0,
+     "python": 1
+    }
+   },
+   "range": {
+    "SALARY": [
+     90000,
+     250000
+    ]
+   }
+  },
+  {
+   "id": "C",
+   "description": "несколько значений и два свойства",
+   "url": "/vacancies/f/city-kazan,moskva/employment-polnaya/",
+   "same_as": [
+    "/vacancies/filter/city-is-москва-or-казань/employment-is-full/apply/",
+    "/vacancies/filter/12-is-казань-or-москва/employment-is-full/apply/"
+   ],
+   "canonical": "/vacancies/f/city-kazan,moskva/employment-polnaya/",
+   "items": [
+    "head-of-sales",
+    "sales-manager",
+    "rust-developer"
+   ],
+   "counts": {
+    "CITY": {
+     "moskva": 3,
+     "sankt-peterburg": 2,
+     "kazan": 0
+    },
+    "EMPLOYMENT": {
+     "polnaya": 3,
+     "chastichnaya": 2,
+     "udalyennaya": 2
+    },
+    "SKILLS": {
+     "rust": 1,
+     "sql": 1,
+     "javascript": 0,
+     "css": 0,
+     "linux": 0,
+     "python": 0,
+     "crm": 2,
+     "angliyskiy": 0
+    }
+   },
+   "range": {
+    "SALARY": [
+     45000,
+     250000
+    ]
+   }
+  },
+  {
+   "id": "D",
+   "description": "диапазон",
+   "url": "/vacancies/filter/salary-from-90000-to-200000/apply/",
+   "same_as": [
+    "/vacancies/f/salary-90000..200000/"
+   ],
+   "canonical": "/vacancies/f/salary-90000..200000/",
+   "items": [
+    "head-of-sales",
+    "account-manager",
+    "data-analyst",
+    "tester",
+    "frontend-developer"
+   ],
+   "counts": {
+    "CITY": {
+     "moskva": 3,
+     "sankt-peterburg": 2,
+     "kazan": 0
+    },
+    "EMPLOYMENT": {
+     "polnaya": 3,
+     "chastichnaya": 1,
+     "udalyennaya": 1
+    },
+    "SKILLS": {
+     "rust": 0,
+     "sql": 2,
+     "javascript": 1,
+     "css": 1,
+     "linux": 0,
+     "python": 1,
+     "crm": 2,
+     "angliyskiy": 1
+    }
+   },
+   "range": {
+    "SALARY": [
+     45000,
+     250000
+    ]
+   }
+  },
+  {
+   "id": "E",
+   "description": "множественное свойство",
+   "url": "/vacancies/f/skills-python,rust/",
+   "canonical": "/vacancies/f/skills-python,rust/",
+   "items": [
+    "data-analyst",
+    "rust-developer"
+   ],
+   "counts": {
+    "CITY": {
+     "moskva": 2,
+     "sankt-peterburg": 0,
+     "kazan": 0
+    },
+    "EMPLOYMENT": {
+     "polnaya": 1,
+     "chastichnaya": 0,
+     "udalyennaya": 1
+    },
+    "SKILLS": {
+     "rust": 1,
+     "sql": 4,
+     "javascript": 1,
+     "css": 1,
+     "linux": 1,
+     "python": 1,
+     "crm": 3,
+     "angliyskiy": 1
+    }
+   },
+   "range": {
+    "SALARY": [
+     45000,
+     250000
+    ]
+   }
+  },
+  {
+   "id": "F",
+   "description": "сброс фильтра и адреса, которые прежняя система пропускала: цена, код в верхнем регистре, транслит, подпись вместо XML_ID",
+   "url": "/vacancies/filter/clear/apply/",
+   "canonical": "/vacancies/",
+   "items": [
+    "head-of-sales",
+    "call-center",
+    "account-manager",
+    "sales-manager",
+    "data-analyst",
+    "devops",
+    "tester",
+    "frontend-developer",
+    "rust-developer"
+   ],
+   "counts": {
+    "CITY": {
+     "moskva": 5,
+     "sankt-peterburg": 2,
+     "kazan": 2
+    }
+   },
+   "range": {
+    "SALARY": [
+     45000,
+     250000
+    ]
+   },
+   "same_as": [
+    "/vacancies/filter/price-base-from-1-to-2/apply/",
+    "/vacancies/filter/CITY-is-москва/apply/",
+    "/vacancies/filter/city-is-moskva/apply/",
+    "/vacancies/filter/employment-is-полная/apply/"
+   ]
+  }
+ ]
+}

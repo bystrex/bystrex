@@ -1,0 +1,41 @@
+{% macro control(f) -%}
+{%- if f.kind == "textarea" -%}
+<textarea name="{{ f.name }}" rows="5"{% if f.required %} required{% endif %}>{{ f.value }}</textarea>
+{%- elif f.kind == "checkbox" -%}
+<input type="hidden" name="{{ f.name }}" value="N"><input type="checkbox" name="{{ f.name }}" value="Y"{% if f.value == "Y" %} checked{% endif %}>
+{%- elif f.kind == "select" -%}
+<select name="{{ f.name }}">
+  {%- if f.empty is not none %}<option value="">{{ f.empty }}</option>{% endif %}
+  {%- for o in f.options %}<option value="{{ o.value }}"{% if o.value == f.value %} selected{% endif %}>{{ o.title }}</option>{% endfor -%}
+</select>
+{%- elif f.kind == "multiselect" -%}
+<select name="{{ f.name }}" multiple size="{{ [f.options|length, 8]|min }}">
+  {%- for o in f.options %}<option value="{{ o.value }}"{% if o.value in f.values %} selected{% endif %}>{{ o.title }}</option>{% endfor -%}
+</select>
+{%- elif f.kind == "media" -%}
+<input type="text" name="{{ f.name }}" value="{{ f.value }}" list="bx-media-{{ f.name }}"{% if f.required %} required{% endif %}>
+<datalist id="bx-media-{{ f.name }}">{% for o in f.options %}<option value="{{ o.value }}">{{ o.title }}</option>{% endfor %}</datalist>
+{%- elif f.kind == "multitext" or f.kind == "multitextarea" or f.kind == "multimedia" -%}
+<div class="bx-multi">
+  {%- if f.kind == "multimedia" %}<datalist id="bx-media-{{ f.name }}">{% for o in f.options %}<option value="{{ o.value }}">{{ o.title }}</option>{% endfor %}</datalist>{% endif -%}
+  {%- for v in f.values %}{% if f.kind == "multitext" %}<input type="text" name="{{ f.name }}" value="{{ v }}">{% elif f.kind == "multimedia" %}<input type="text" name="{{ f.name }}" value="{{ v }}" list="bx-media-{{ f.name }}">{% else %}<textarea name="{{ f.name }}" rows="3">{{ v }}</textarea>{% endif %}{% endfor -%}
+  <button type="button" class="bx-btn bx-small" data-add-value>Add value</button>
+</div>
+{%- elif f.kind == "group" -%}
+<span class="bx-group-row">
+  <input type="checkbox" name="{{ f.name }}" value="{{ f.value }}"{% if f.values and f.values[0] == "Y" %} checked{% endif %}>
+  <span>from</span><input type="text" class="bx-date" name="GROUP_FROM[{{ f.value }}]" value="{{ f.values[1] if f.values else "" }}" placeholder="DD.MM.YYYY">
+  <span>to</span><input type="text" class="bx-date" name="GROUP_TO[{{ f.value }}]" value="{{ f.values[2] if f.values else "" }}" placeholder="DD.MM.YYYY">
+</span>
+{%- elif f.kind == "readonly" -%}
+<span class="bx-readonly">{{ f.value }}</span>
+{%- elif f.kind == "image" -%}
+<img class="bx-preview" src="{{ f.value }}" alt="">
+{%- elif f.kind == "file" -%}
+<input type="file" name="{{ f.name }}" multiple{% if f.required %} required{% endif %}>
+{%- elif f.kind == "password" -%}
+<input type="password" name="{{ f.name }}" autocomplete="new-password">
+{%- else -%}
+<input type="{{ "number" if f.kind == "number" else "text" }}" name="{{ f.name }}" value="{{ f.value }}"{% if f.required %} required{% endif %}>
+{%- endif -%}
+{%- endmacro %}

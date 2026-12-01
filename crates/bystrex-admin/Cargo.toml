@@ -1,0 +1,40 @@
+[package]
+name = "bystrex-admin"
+description = "Bystrex CMS: admin area"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bystrex-1c.workspace = true
+bystrex-core.workspace = true
+bystrex-db.workspace = true
+bystrex-web.workspace = true
+argon2.workspace = true
+axum.workspace = true
+base64.workspace = true
+encoding_rs.workspace = true
+getrandom.workspace = true
+minijinja.workspace = true
+percent-encoding.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+sqlx.workspace = true
+http-body-util.workspace = true
+tempfile.workspace = true
+tower.workspace = true
+zip.workspace = true
+bystrex-search.workspace = true

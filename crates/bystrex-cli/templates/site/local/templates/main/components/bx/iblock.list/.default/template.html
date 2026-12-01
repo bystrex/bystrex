@@ -1,0 +1,12 @@
+<ul class="mt-4 divide-y divide-zinc-200">
+  {% for item in elements %}
+  <li class="py-3">
+    <a class="font-medium hover:text-brand" href="{{ item.url }}">{{ item.name }}</a>{{ edit_area(item) }}
+    {% if item.date %}<span class="ml-2 text-sm text-zinc-500">{{ item.date }}</span>{% endif %}
+  </li>
+  {% else %}
+  <li class="py-3 text-zinc-500">Nothing here yet.</li>
+  {% endfor %}
+</ul>
+{{ edit_area(iblock) }}
+{% if iblock.url %}<p class="mt-2 text-sm"><a class="underline" href="{{ iblock.url }}">All: {{ iblock.name }}</a></p>{% endif %}

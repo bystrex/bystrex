@@ -1,0 +1,22 @@
+[[option]]
+code = "greeting"
+name = "Greeting"
+default = "Hello"
+required = true
+
+[[option]]
+code = "stop_word"
+name = "Forbidden word in the name"
+default = "spam"
+hint = "an element with it will not be saved"
+
+[[option]]
+code = "limit"
+name = "Rows per page"
+type = "number"
+default = "2"
+
+[[option]]
+code = "api_key"
+name = "API key"
+secret = true

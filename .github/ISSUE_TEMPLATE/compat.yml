@@ -1,0 +1,34 @@
+name: 1C-Bitrix compatibility
+description: A Bitrix component, API function, event or behavior that is missing or works differently.
+labels: [compat]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the behavior from the Bitrix documentation or from what is visible from outside (addresses, responses, admin fields). Do not attach the source code of Bitrix or paid modules: Bystrex has its own implementation.
+  - type: input
+    id: what
+    attributes:
+      label: What exactly
+      placeholder: "bitrix:news.list, CIBlockElement::GetList, OnBeforeIBlockElementUpdate, 1C exchange…"
+    validations:
+      required: true
+  - type: textarea
+    id: bitrix
+    attributes:
+      label: How it works in Bitrix
+      description: A documentation link, parameters, a sample call and its result.
+    validations:
+      required: true
+  - type: textarea
+    id: bystrex
+    attributes:
+      label: How it works in Bystrex now
+  - type: dropdown
+    id: blocker
+    attributes:
+      label: Does it block a site move?
+      options:
+        - Yes, the site cannot be moved without it
+        - Needed, but there is a workaround
+        - Would be convenient

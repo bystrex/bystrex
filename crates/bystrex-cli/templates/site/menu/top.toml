@@ -1,0 +1,15 @@
+[[item]]
+title = "Home"
+url = "/"
+
+[[item]]
+title = "News"
+url = "/news/"
+
+[[item]]
+title = "About"
+url = "/about/"
+
+[[item]]
+title = "Feedback"
+url = "/feedback/"

@@ -1,0 +1,25 @@
+[package]
+name = "bystrex-1c"
+description = "Bystrex CMS: 1C exchange automaton and streaming CommerceML parser"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bystrex-core.workspace = true
+encoding_rs.workspace = true
+encoding_rs_io.workspace = true
+quick-xml.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+zip.workspace = true
+flate2.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

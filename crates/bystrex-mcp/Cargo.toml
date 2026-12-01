@@ -1,0 +1,23 @@
+[package]
+name = "bystrex-mcp"
+description = "Bystrex CMS: MCP server for AI agents"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bystrex-core.workspace = true
+bystrex-db.workspace = true
+bystrex-web.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["io-util", "io-std"] }
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

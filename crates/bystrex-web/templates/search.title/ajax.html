@@ -1,0 +1,12 @@
+{#- Reply of the `bx:search.title` hint: categories and found titles.
+    `NAME` is the title with matches in <b>, already escaped. -#}
+{% if arResult.CATEGORIES_ITEMS_EXISTS %}
+<ul class="bx-title-search-list" role="listbox">
+  {% for code, category in arResult.CATEGORIES|items %}
+  {% if category.TITLE %}<li class="bx-title-search-category">{{ category.TITLE|safe }}</li>{% endif %}
+  {% for item in category.ITEMS %}
+  <li role="option"{% if code == "all" or item.TYPE == "all" %} class="bx-title-search-all"{% endif %}><a href="{{ item.URL|safe }}">{{ item.NAME|safe }}</a></li>
+  {% endfor %}
+  {% endfor %}
+</ul>
+{% endif %}

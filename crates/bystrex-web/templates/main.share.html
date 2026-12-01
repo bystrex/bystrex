@@ -1,0 +1,16 @@
+<div class="bx-share">
+{%- if error %}
+  <p class="errortext">{{ error }}</p>
+{%- else %}
+  <details id="share-dialog{{ index }}" class="bx-share-dialog bx-share-{{ align }}"{% if not hide %} open{% endif %}>
+    <summary title="Show or hide the panel">Share</summary>
+    {%- if handlers %}
+    <ul class="bx-share-list">
+      {%- for h in handlers %}
+      <li><a class="{{ h.code }}" href="{{ h.href }}" target="_blank" rel="noopener noreferrer nofollow" title="{{ h.name }}">{{ h.name }}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </details>
+{%- endif %}
+</div>

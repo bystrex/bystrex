@@ -1,0 +1,51 @@
+{#- Built-in web form template. Your own: components/bx/form/.default/template.html in the site template. -#}
+<div class="bx-form" id="form-{{ form.code }}">
+  {% if done %}
+  <p class="bx-form-done" role="status">{{ form.success }}</p>
+  {% else %}
+  {% if errors %}
+  <ul class="bx-form-errors" role="alert">
+    {% for error in errors %}<li>{{ error }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  <form method="post" action="{{ request.path }}#form-{{ form.code }}">
+    <input type="hidden" name="{{ form.id_field }}" value="{{ form.code }}">
+    <div class="bx-form-trap" aria-hidden="true" style="position:absolute;left:-10000px">
+      <label>Do not fill in this field <input type="text" name="{{ form.honeypot }}" tabindex="-1" autocomplete="off"></label>
+    </div>
+    {% for f in fields %}
+    {% set id = "f-" ~ form.code ~ "-" ~ f.code %}
+    {% if f.type == "hidden" %}
+    <input type="hidden" name="{{ f.code }}" value="{{ f.value }}">
+    {% elif f.type == "checkbox" and not f.options %}
+    <p class="bx-form-row">
+      <label><input type="checkbox" name="{{ f.code }}" value="Y"{% if f.value %} checked{% endif %}{% if f.required %} required{% endif %}> {{ f.title }}</label>
+    </p>
+    {% elif f.type in ["radio", "checkbox"] %}
+    <fieldset class="bx-form-row">
+      <legend>{{ f.title }}{% if f.required %} *{% endif %}</legend>
+      {% for option in f.options %}
+      <label><input type="{{ f.type }}" name="{{ f.code }}" value="{{ option }}"{% if option in f.values %} checked{% endif %}{% if f.required and f.type == "radio" %} required{% endif %}> {{ option }}</label>
+      {% endfor %}
+    </fieldset>
+    {% else %}
+    <p class="bx-form-row">
+      <label for="{{ id }}">{{ f.title }}{% if f.required %} *{% endif %}</label>
+      {% if f.type == "textarea" %}
+      <textarea id="{{ id }}" name="{{ f.code }}" rows="5"{% if f.required %} required{% endif %}>{{ f.value }}</textarea>
+      {% elif f.type == "select" %}
+      <select id="{{ id }}" name="{{ f.code }}"{% if f.required %} required{% endif %}>
+        <option value="">—</option>
+        {% for option in f.options %}<option{% if option == f.value %} selected{% endif %}>{{ option }}</option>{% endfor %}
+      </select>
+      {% else %}
+      <input id="{{ id }}" name="{{ f.code }}" value="{{ f.value }}"
+        type="{% if f.type == "email" %}email{% elif f.type == "phone" %}tel{% elif f.type == "date" %}date{% else %}text{% endif %}"{% if f.type == "number" %} inputmode="decimal"{% endif %}{% if f.required %} required{% endif %}>
+      {% endif %}
+    </p>
+    {% endif %}
+    {% endfor %}
+    <p><button type="submit">{{ form.button }}</button></p>
+  </form>
+  {% endif %}
+</div>

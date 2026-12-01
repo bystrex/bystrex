@@ -1,0 +1,66 @@
+# Site settings. Check with: bystrex check
+
+[site]
+name = "My site"
+base_url = "http://localhost:8080"
+site_dir = ""          # the #SITE_DIR# value in address masks; empty means the root
+lang = "en"
+# timezone = "+03:00"   # offset from UTC: active dates are stored in this time
+# template = "main"     # folder local/templates/<name>/
+# Several sites: [site] → [[site]] for each, with id ("s1", "en"), default = true
+# for the main one, site_dir = "/en" or domains = ["en.example.com"]. The admin
+# adds them the same way: Settings → Product settings → Sites.
+
+[server]
+bind = "127.0.0.1:8080"
+# metrics = true       # /metrics for Prometheus; close the address from outside at the proxy
+
+[search]
+url = "/search/"       # site search page (template search.html in the site template folder)
+# page_size = 50        # results per page
+# detect_layout = true  # “ghbdtn” → “привет” (wrong keyboard layout)
+# suggest_size = 5      # titles in the hint under the search field
+
+[modules]
+catalog = false        # the “Catalog” module: currencies, prices, warehouses, stock
+exchange_1c = false    # 1C exchange: /bitrix/admin/1c_exchange.php; requires catalog
+
+[mail]
+transport = "file"     # file — messages to data/mail/*.eml; smtp — send; none — do not send
+# from = "shop@example.com"   # #DEFAULT_EMAIL_FROM#; noreply@<site host> by default
+# copy_to = "archive@example.com"  # blind copy of every message
+# keep_days = 14       # how many days to keep the send log
+
+# [mail.smtp]
+# host = "smtp.example.com"
+# port = 587
+# tls = "starttls"     # starttls | tls | none
+# user = "shop@example.com"
+# password_env = "BYSTREX_SMTP_PASSWORD"  # the password is in an environment variable, not in the file
+
+[sms]
+transport = "file"     # file — SMS to data/sms/*.txt; none — do not send
+# from = "SHOP"        # #DEFAULT_SMS_FROM#
+
+# Proactive protection. The address stop list is in the admin: Settings → Proactive protection.
+[security]
+# Proxies in front of the server (nginx etc.): X-Forwarded-For is read only from them.
+# trusted_proxies = ["127.0.0.1"]
+# Web form submissions and admin sign-in attempts per address per minute; 0 means no limit.
+form_limit = 10
+login_limit = 20
+# X-Content-Type-Options, Referrer-Policy and X-Frame-Options headers.
+headers = true
+
+[exchange_1c]
+# Products and groups missing from a full export: "deactivate" or "none".
+# There is no deletion: a mistaken partial export would wipe the catalog.
+# missing_elements = "deactivate"
+# missing_sections = "deactivate"
+# File part per request, bytes: from 65536 to 16777216.
+# file_limit = 1048576
+# Accept zip archives.
+# zip = true
+# Record exchange sessions to data/1c_sessions/ (for fixtures/1c/sessions/).
+# The password and session keys are not written; export files are.
+# record = false

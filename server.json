@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bystrex/bystrex",
+  "title": "Bystrex",
+  "description": "Rust CMS compatible with 1C-Bitrix: site schema, checks, page rendering and 1C exchange log",
+  "websiteUrl": "https://bystrex.dev",
+  "repository": {
+    "url": "https://github.com/bystrex/bystrex",
+    "source": "github"
+  },
+  "version": "0.0.1",
+  "packages": []
+}

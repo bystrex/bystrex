@@ -1,0 +1,269 @@
+{
+ "manifest": {
+  "format": 1,
+  "source": "synthetic",
+  "source_encoding": "utf-8",
+  "counts": {
+   "iblock": 1,
+   "property": 4,
+   "section": 2,
+   "element": 10
+  }
+ },
+ "records": [
+  {
+   "kind": "iblock",
+   "code": "vacancies",
+   "name": "Вакансии",
+   "url_list": "#SITE_DIR#/vacancies/",
+   "url_section": "#SITE_DIR#/vacancies/#SECTION_CODE#/",
+   "url_element": "#SITE_DIR#/vacancies/#SECTION_CODE#/#ELEMENT_CODE#/"
+  },
+  {
+   "kind": "property",
+   "iblock": "vacancies",
+   "code": "CITY",
+   "name": "Город",
+   "type": "string",
+   "filterable": true,
+   "legacy_id": 12
+  },
+  {
+   "kind": "property",
+   "iblock": "vacancies",
+   "code": "EMPLOYMENT",
+   "name": "Занятость",
+   "type": "enum",
+   "values": [
+    "Полная",
+    "Частичная",
+    "Удалённая"
+   ],
+   "filterable": true,
+   "value_xml_ids": {
+    "Полная": "full",
+    "Частичная": "part-time",
+    "Удалённая": "remote"
+   }
+  },
+  {
+   "kind": "property",
+   "iblock": "vacancies",
+   "code": "SALARY",
+   "name": "Зарплата",
+   "type": "number",
+   "filterable": true
+  },
+  {
+   "kind": "property",
+   "iblock": "vacancies",
+   "code": "SKILLS",
+   "name": "Навыки",
+   "type": "string",
+   "multiple": true,
+   "filterable": true
+  },
+  {
+   "kind": "section",
+   "iblock": "vacancies",
+   "xml_id": "vs-it",
+   "code": "it",
+   "name": "IT",
+   "sort": 100,
+   "legacy_path": "/работа/it/"
+  },
+  {
+   "kind": "section",
+   "iblock": "vacancies",
+   "xml_id": "vs-sales",
+   "code": "sales",
+   "name": "Продажи",
+   "sort": 200,
+   "legacy_path": "/работа/продажи/"
+  },
+  {
+   "kind": "element",
+   "iblock": "vacancies",
+   "xml_id": "v-1",
+   "section_xml_id": "vs-it",
+   "code": "rust-developer",
+   "name": "Rust-разработчик",
+   "active_from": "2026-02-01T10:00:00",
+   "preview_text": "Вакансия «Rust-разработчик», город Москва.",
+   "props": {
+    "CITY": "Москва",
+    "EMPLOYMENT": "Полная",
+    "SALARY": 250000,
+    "SKILLS": [
+     "Rust",
+     "SQL"
+    ]
+   }
+  },
+  {
+   "kind": "element",
+   "iblock": "vacancies",
+   "xml_id": "v-2",
+   "section_xml_id": "vs-it",
+   "code": "frontend-developer",
+   "name": "Фронтенд-разработчик",
+   "active_from": "2026-02-02T10:00:00",
+   "preview_text": "Вакансия «Фронтенд-разработчик», город Санкт-Петербург.",
+   "props": {
+    "CITY": "Санкт-Петербург",
+    "EMPLOYMENT": "Полная",
+    "SALARY": 180000,
+    "SKILLS": [
+     "JavaScript",
+     "CSS"
+    ]
+   }
+  },
+  {
+   "kind": "element",
+   "iblock": "vacancies",
+   "xml_id": "v-3",
+   "section_xml_id": "vs-it",
+   "code": "tester",
+   "name": "Тестировщик",
+   "active_from": "2026-02-03T10:00:00",
+   "preview_text": "Вакансия «Тестировщик», город Москва.",
+   "props": {
+    "CITY": "Москва",
+    "EMPLOYMENT": "Частичная",
+    "SALARY": 90000,
+    "SKILLS": [
+     "SQL"
+    ]
+   }
+  },
+  {
+   "kind": "element",
+   "iblock": "vacancies",
+   "xml_id": "v-4",
+   "section_xml_id": "vs-it",
+   "code": "devops",
+   "name": "DevOps-инженер",
+   "active_from": "2026-02-04T10:00:00",
+   "preview_text": "Вакансия «DevOps-инженер», город Казань.",
+   "props": {
+    "CITY": "Казань",
+    "EMPLOYMENT": "Удалённая",
+    "SALARY": 220000,
+    "SKILLS": [
+     "Linux",
+     "SQL"
+    ]
+   }
+  },
+  {
+   "kind": "element",
+   "iblock": "vacancies",
+   "xml_id": "v-5",
+   "section_xml_id": "vs-it",
+   "code": "data-analyst",
+   "name": "Аналитик данных",
+   "active_from": "2026-02-05T10:00:00",
+   "preview_text": "Вакансия «Аналитик данных», город Москва.",
+   "props": {
+    "CITY": "Москва",
+    "EMPLOYMENT": "Удалённая",
+    "SALARY": 160000,
+    "SKILLS": [
+     "SQL",
+     "Python"
+    ]
+   }
+  },
+  {
+   "kind": "element",
+   "iblock": "vacancies",
+   "xml_id": "v-6",
+   "section_xml_id": "vs-sales",
+   "code": "sales-manager",
+   "name": "Менеджер по продажам",
+   "active_from": "2026-02-06T10:00:00",
+   "preview_text": "Вакансия «Менеджер по продажам», город Москва.",
+   "props": {
+    "CITY": "Москва",
+    "EMPLOYMENT": "Полная",
+    "SALARY": 80000,
+    "SKILLS": [
+     "CRM"
+    ]
+   }
+  },
+  {
+   "kind": "element",
+   "iblock": "vacancies",
+   "xml_id": "v-7",
+   "section_xml_id": "vs-sales",
+   "code": "account-manager",
+   "name": "Аккаунт-менеджер",
+   "active_from": "2026-02-07T10:00:00",
+   "preview_text": "Вакансия «Аккаунт-менеджер», город Санкт-Петербург.",
+   "props": {
+    "CITY": "Санкт-Петербург",
+    "EMPLOYMENT": "Полная",
+    "SALARY": 95000,
+    "SKILLS": [
+     "CRM",
+     "Английский"
+    ]
+   }
+  },
+  {
+   "kind": "element",
+   "iblock": "vacancies",
+   "xml_id": "v-8",
+   "section_xml_id": "vs-sales",
+   "code": "call-center",
+   "name": "Оператор колл-центра",
+   "active_from": "2026-02-08T10:00:00",
+   "preview_text": "Вакансия «Оператор колл-центра», город Казань.",
+   "props": {
+    "CITY": "Казань",
+    "EMPLOYMENT": "Частичная",
+    "SALARY": 45000,
+    "SKILLS": []
+   }
+  },
+  {
+   "kind": "element",
+   "iblock": "vacancies",
+   "xml_id": "v-9",
+   "section_xml_id": "vs-sales",
+   "code": "head-of-sales",
+   "name": "Руководитель отдела продаж",
+   "active_from": "2026-02-09T10:00:00",
+   "preview_text": "Вакансия «Руководитель отдела продаж», город Москва.",
+   "props": {
+    "CITY": "Москва",
+    "EMPLOYMENT": "Полная",
+    "SALARY": 200000,
+    "SKILLS": [
+     "CRM"
+    ]
+   }
+  },
+  {
+   "kind": "element",
+   "iblock": "vacancies",
+   "xml_id": "v-10",
+   "section_xml_id": "vs-it",
+   "code": "archive",
+   "name": "Архивная вакансия",
+   "active_from": "2026-02-10T10:00:00",
+   "preview_text": "Вакансия «Архивная вакансия», город Москва.",
+   "props": {
+    "CITY": "Москва",
+    "EMPLOYMENT": "Полная",
+    "SALARY": 300000,
+    "SKILLS": [
+     "Rust"
+    ]
+   },
+   "active": false
+  }
+ ]
+}

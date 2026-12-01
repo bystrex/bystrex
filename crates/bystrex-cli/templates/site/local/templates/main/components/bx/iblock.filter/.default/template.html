@@ -1,0 +1,36 @@
+{# Smart filter. Without JavaScript the links and the “Show” button work;
+   with HTMX the list updates at once, and the address in the browser bar is canonical. #}
+<form action="{{ filter.action }}" method="get" class="space-y-5 text-sm"
+      hx-get="{{ filter.action }}" hx-trigger="change" hx-target="#results">
+  {% for facet in filter.facets %}
+  <fieldset>
+    <legend class="mb-2 font-semibold">{{ facet.name }}</legend>
+    {% if facet.type == "range" %}
+    <div class="flex gap-2">
+      <input class="w-full rounded border border-zinc-300 px-2 py-1" type="number" name="{{ facet.param }}.from"
+             placeholder="from {{ facet.filtered_min if facet.filtered_min is not none else facet.min }}" value="{{ facet.from if facet.from is not none else '' }}">
+      <input class="w-full rounded border border-zinc-300 px-2 py-1" type="number" name="{{ facet.param }}.to"
+             placeholder="to {{ facet.filtered_max if facet.filtered_max is not none else facet.max }}" value="{{ facet.to if facet.to is not none else '' }}">
+    </div>
+    {% else %}
+    <ul class="space-y-1">
+      {% for value in facet.values %}
+      <li>
+        <label class="flex items-center gap-2 {% if value.disabled and not value.selected %}text-zinc-400{% endif %}">
+          <input type="checkbox" name="{{ facet.param }}" value="{{ value.key }}"
+                 {% if value.selected %}checked{% endif %}
+                 {% if value.disabled and not value.selected %}disabled{% endif %}>
+          <a href="{{ value.url }}">{{ value.label }}</a>
+          <span class="text-zinc-500">{{ value.count }}</span>
+        </label>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </fieldset>
+  {% endfor %}
+  <div class="flex gap-3">
+    <button class="rounded bg-brand px-3 py-1 text-white" type="submit">Show</button>
+    {% if filter.active %}<a class="underline" href="{{ filter.clear_url }}">Reset</a>{% endif %}
+  </div>
+</form>

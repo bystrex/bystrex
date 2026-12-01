@@ -1,0 +1,28 @@
+{#- Built-in `bx:news.list` template. Data: `arResult`/`arParams` as in the
+    standard component: `KEY` is already escaped (output with `|safe`),
+    `~KEY` is the original value (Jinja escapes it). A site template replaces this
+    one with its own: components/bx/news.list/.default/template.html. -#}
+{% macro value(prop) -%}
+{%- if prop.DISPLAY_VALUE is sequence and prop.DISPLAY_VALUE is not string -%}
+{%- for v in prop.DISPLAY_VALUE %}{{ v|safe }}{% if not loop.last %} / {% endif %}{% endfor -%}
+{%- else %}{{ prop.DISPLAY_VALUE|safe }}{% endif -%}
+{%- endmacro %}
+<div class="bx-news-list">
+  {% if arParams.DISPLAY_TOP_PAGER == "Y" %}{{ arResult.NAV_STRING|safe }}{% endif %}
+  {% for item in arResult.ITEMS %}
+  <article class="bx-news-item" id="bx-news-{{ item['~ID'] }}">
+    {% if arParams.DISPLAY_PICTURE != "N" and item.PREVIEW_PICTURE %}
+    <a href="{{ item['~DETAIL_PAGE_URL'] }}"><img src="{{ item.PREVIEW_PICTURE.SRC }}" width="{{ item.PREVIEW_PICTURE.WIDTH }}" height="{{ item.PREVIEW_PICTURE.HEIGHT }}" alt="{{ item.PREVIEW_PICTURE.ALT|safe }}" title="{{ item.PREVIEW_PICTURE.TITLE|safe }}"></a>
+    {% endif %}
+    {% if arParams.DISPLAY_DATE != "N" and item.DISPLAY_ACTIVE_FROM %}<time>{{ item.DISPLAY_ACTIVE_FROM }}</time>{% endif %}
+    {% if arParams.DISPLAY_NAME != "N" %}<h3><a href="{{ item['~DETAIL_PAGE_URL'] }}">{{ item['~NAME'] }}</a></h3>{% endif %}
+    {% if arParams.DISPLAY_PREVIEW_TEXT != "N" and item.PREVIEW_TEXT %}<div>{{ item.PREVIEW_TEXT|safe }}</div>{% endif %}
+    {% if item.DISPLAY_PROPERTIES is mapping %}
+    {% for code, prop in item.DISPLAY_PROPERTIES|items %}<p><b>{{ prop['~NAME'] }}:</b> {{ value(prop) }}</p>{% endfor %}
+    {% endif %}
+  </article>
+  {% else %}
+  <p>Nothing here yet.</p>
+  {% endfor %}
+  {% if arParams.DISPLAY_BOTTOM_PAGER != "N" %}{{ arResult.NAV_STRING|safe }}{% endif %}
+</div>

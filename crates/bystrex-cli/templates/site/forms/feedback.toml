@@ -1,0 +1,26 @@
+# Web form. Edit the file by hand or in the admin: Services → Web forms.
+# Output on a page: {{ block("bx:form", name="feedback") }}
+# Every result is saved in the database and raises the mail event
+# FORM_FILLING_FEEDBACK; the message is sent by its templates (address: email_to).
+
+name = "Feedback"
+button = "Send"
+success = "Thank you! We will reply within a business day."
+email_to = "#DEFAULT_EMAIL_FROM#"
+
+[[field]]
+code = "NAME"
+title = "Name"
+required = true
+
+[[field]]
+code = "EMAIL"
+title = "E-mail"
+type = "email"
+required = true
+
+[[field]]
+code = "MESSAGE"
+title = "Message"
+type = "textarea"
+required = true

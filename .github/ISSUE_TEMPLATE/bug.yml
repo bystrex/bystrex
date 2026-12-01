@@ -1,0 +1,47 @@
+name: Bug
+description: Something does not work as documented, or the server responds with an error.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. Do not attach real people's personal data: logs, exports and databases only with made-up data. Vulnerabilities do not go here; report them privately as described in SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The output of `bystrex --version` or a commit.
+      placeholder: bystrex 0.0.1
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: System
+      placeholder: Ubuntu 24.04 x86_64 / macOS 15 / Docker
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Commands, requests, template fragments or bystrex.toml.
+      placeholder: |
+        1. bystrex init site
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Output of bystrex check --json
+      render: json
+  - type: textarea
+    id: bitrix
+    attributes:
+      label: How it works in 1C-Bitrix
+      description: If the bug is in compatibility, how Bitrix behaves (a documentation link, a screenshot, a server response).

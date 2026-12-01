@@ -1,0 +1,31 @@
+{
+  "manifest": {
+    "format": 1,
+    "source": "synthetic",
+    "counts": { "iblock": 2, "section": 1, "element": 2, "price_type": 2, "store": 2, "offer": 2, "price": 5, "stock": 4 }
+  },
+  "records": [
+    { "kind": "iblock", "code": "catalog", "name": "Catalog" },
+    { "kind": "iblock", "code": "catalog_offers", "name": "Offers" },
+    { "kind": "section", "iblock": "catalog", "xml_id": "g-tools", "code": "tools", "name": "Tools" },
+    { "kind": "element", "iblock": "catalog", "xml_id": "t-drill", "section_xml_id": "g-tools", "code": "drill", "name": "Drill" },
+    { "kind": "element", "iblock": "catalog", "xml_id": "t-saw", "section_xml_id": "g-tools", "code": "saw", "name": "Jigsaw" },
+    { "kind": "price_type", "xml_id": "pt-retail", "name": "Retail", "code": "RETAIL" },
+    { "kind": "price_type", "xml_id": "pt-opt", "name": "Wholesale", "sort": 200 },
+    { "kind": "store", "xml_id": "s-main", "name": "Main warehouse" },
+    { "kind": "store", "xml_id": "s-2", "name": "Station store", "sort": 200 },
+    { "kind": "offer", "iblock": "catalog_offers", "product_iblock": "catalog", "product_xml_id": "t-saw",
+      "xml_id": "t-saw#blue", "code": "saw-blue", "name": "Blue jigsaw", "props": { "COLOR": "blue" } },
+    { "kind": "offer", "iblock": "catalog_offers", "product_iblock": "catalog", "product_xml_id": "t-saw",
+      "xml_id": "t-saw#red", "code": "saw-red", "name": "Red jigsaw", "sort": 600 },
+    { "kind": "price", "iblock": "catalog", "xml_id": "t-drill", "price_type": "pt-retail", "amount": "4990.00", "currency": "RUB" },
+    { "kind": "price", "iblock": "catalog", "xml_id": "t-drill", "price_type": "pt-opt", "amount": "4500.5", "currency": "RUB", "quantity_to": 9 },
+    { "kind": "price", "iblock": "catalog", "xml_id": "t-drill", "price_type": "pt-opt", "amount": "4300", "currency": "RUB", "quantity_from": 10 },
+    { "kind": "price", "iblock": "catalog_offers", "xml_id": "t-saw#blue", "price_type": "pt-retail", "amount": "2 490,00", "currency": "RUB" },
+    { "kind": "price", "iblock": "catalog_offers", "xml_id": "t-saw#red", "price_type": "pt-retail", "amount": "29.99", "currency": "USD" },
+    { "kind": "stock", "iblock": "catalog", "xml_id": "t-drill", "quantity": "12" },
+    { "kind": "stock", "iblock": "catalog", "xml_id": "t-drill", "store": "s-main", "quantity": "10" },
+    { "kind": "stock", "iblock": "catalog", "xml_id": "t-drill", "store": "s-2", "quantity": "2" },
+    { "kind": "stock", "iblock": "catalog_offers", "xml_id": "t-saw#blue", "quantity": "0.5" }
+  ]
+}

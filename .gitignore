@@ -1,0 +1,19 @@
+# Rust
+/target/
+/dist/
+**/*.rs.bk
+
+# Store data
+**/data/bystrex.db*
+**/data/index/
+**/data/upload/
+
+# Secrets and environment
+.env
+.env.*
+*.pem
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/

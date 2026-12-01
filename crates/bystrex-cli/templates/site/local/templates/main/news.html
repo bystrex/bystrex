@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1 class="text-3xl font-bold tracking-tight">{{ seo.h1 }}{{ edit_area(iblock) }}</h1>
+{% if section and section.description %}
+<p class="mt-3 text-zinc-600">{{ section.description }}</p>
+{% endif %}
+
+{% if sections %}
+<ul class="mt-6 flex flex-wrap gap-2">
+  {% for item in sections %}
+  <li><a class="rounded-full border border-zinc-300 px-3 py-1 text-sm hover:border-brand hover:text-brand" href="{{ item.url }}">{{ item.name }}</a></li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+<div class="mt-8 grid gap-8 md:grid-cols-[14rem_1fr]">
+<aside>{{ block("bx:iblock.filter") }}</aside>
+{# HTMX swaps the results block when the filter changes: the server returns only it. #}
+<div id="results">
+{% block results %}
+{% if filter and filter.landing and filter.landing.text %}
+<div class="prose mb-6">{{ filter.landing.text | safe }}</div>
+{% endif %}
+<div class="divide-y divide-zinc-200">
+  {% for item in elements %}
+  <article class="py-5">
+    {% if item.date %}<time class="text-sm text-zinc-500" datetime="{{ item.date }}">{{ item.date }}</time>{% endif %}
+    <h2 class="mt-1 text-xl font-semibold"><a class="hover:text-brand" href="{{ item.url }}">{{ item.name }}</a>{{ edit_area(item) }}</h2>
+    {% if item.preview_text %}<p class="mt-2 text-zinc-600">{{ item.preview_text }}</p>{% endif %}
+  </article>
+  {% else %}
+  <p class="py-5 text-zinc-500">Nothing here yet.</p>
+  {% endfor %}
+</div>
+
+{% if pagination.pages > 1 %}
+<nav class="mt-8 flex items-center gap-4 text-sm">
+  {% if pagination.prev_url %}<a class="underline" href="{{ pagination.prev_url }}">← Back</a>{% endif %}
+  <span class="text-zinc-500">Page {{ pagination.page }} of {{ pagination.pages }}</span>
+  {% if pagination.next_url %}<a class="underline" href="{{ pagination.next_url }}">Next →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}
+</div>
+</div>
+{% endblock %}

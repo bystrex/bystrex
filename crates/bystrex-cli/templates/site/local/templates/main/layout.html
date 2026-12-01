@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ seo.title }}</title>
+  {% if seo.description %}<meta name="description" content="{{ seo.description }}">{% endif %}
+  {% if seo.canonical %}<link rel="canonical" href="{{ seo.canonical }}">{% endif %}
+  {% if seo.robots %}<meta name="robots" content="{{ seo.robots }}">{% endif %}
+  {% if seo.keywords %}<meta name="keywords" content="{{ seo.keywords }}">{% endif %}
+  {# The tab icon is the Bystrex mark; replace favicon.svg in the template folder with your own. #}
+  <link rel="icon" href="{{ SITE_TEMPLATE_PATH }}/favicon.svg" type="image/svg+xml">
+  {# The core builds tailwind.css from the classes of templates and pages; the theme is tailwind.toml.
+     Scripts live in the template folder, not on a third-party CDN: a swap on the CDN does not reach
+     the site, and visitors' addresses are not sent to third parties. #}
+  <link rel="stylesheet" href="{{ SITE_TEMPLATE_PATH }}/tailwind.css">
+  {# HTMX updates the list without reloading the page when the filter changes. #}
+  <script src="{{ SITE_TEMPLATE_PATH }}/js/htmx.min.js"></script>
+  <link rel="stylesheet" href="{{ SITE_TEMPLATE_PATH }}/template_styles.css">
+</head>
+<body class="min-h-screen bg-white text-zinc-900 antialiased">
+  <header class="border-b border-zinc-200">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
+      <a href="/" class="text-xl font-bold text-brand">{{ site.name }}</a>
+      <div class="flex items-center gap-6">
+        {{ block("bx:menu", name="top") }}
+        {{ block("bx:search") }}
+      </div>
+    </div>
+  </header>
+  <main class="mx-auto max-w-5xl px-4 py-6">
+    {{ block("bx:breadcrumbs") }}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="mt-12 border-t border-zinc-200">
+    <div class="mx-auto max-w-5xl px-4 py-6 text-sm text-zinc-500">
+      {{ site.name }} runs on <a class="underline" href="https://github.com/bystrex/bystrex">Bystrex</a>
+    </div>
+  </footer>
+</body>
+</html>
