@@ -15,7 +15,7 @@ use sqlx::SqliteConnection;
 use super::Put;
 use crate::groups::{ADMINS, EVERYONE};
 
-/// Core migration: the group ID in the previous system; system groups match.
+/// Core migration: the group ID in 1C-Bitrix; system groups match.
 pub(crate) const SCHEMA: &str = "
 ALTER TABLE access_groups ADD COLUMN legacy_id INTEGER;
 CREATE UNIQUE INDEX access_groups_legacy ON access_groups(legacy_id) WHERE legacy_id IS NOT NULL;
@@ -159,7 +159,7 @@ pub(super) async fn put_iblock_rights(
                 .fetch_optional(&mut *conn)
                 .await?;
         match group {
-            None => notes.push(iblock_note(&r.iblock, &what, "the group is not moved")),
+            None => notes.push(iblock_note(&r.iblock, &what, "the group is not migrated")),
             Some(EVERYONE) if letter.as_str() > EVERYONE_MAX => {
                 notes.push(iblock_note(&r.iblock, &what, EVERYONE_WHY));
             }

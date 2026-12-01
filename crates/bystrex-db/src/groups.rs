@@ -1,4 +1,4 @@
-//! User groups and letter permissions, as in the previous system:
+//! User groups and letter permissions, as in 1C-Bitrix:
 //! the later the letter in the alphabet, the wider the permission; with several groups the
 //! highest one wins. "Administrators" always have full access.
 

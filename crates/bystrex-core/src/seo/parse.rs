@@ -1,6 +1,6 @@
-//! Parses an SEO template as leniently as the previous system:
+//! Parses an SEO template as leniently as 1C-Bitrix:
 //! an error in the template does not break the page but gives an empty formula.
-//! Everything the previous system silently skipped goes into `problems` for `bystrex check`.
+//! Everything 1C-Bitrix silently skipped goes into `problems` for `bystrex check`.
 
 /// What an entity field outputs.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -151,7 +151,7 @@ impl<'a> Parser<'a> {
         let (items, end) = self.items(start);
         if space_first {
             self.problems
-                .push("a space right after “{=”: the formula gives an empty string".to_owned());
+                .push("a space right after \"{=\": the formula gives an empty string".to_owned());
             return (Formula::Empty, end);
         }
         let mut items = items.into_iter();
@@ -161,7 +161,7 @@ impl<'a> Parser<'a> {
                 let name = name.to_ascii_lowercase();
                 if !FUNCTIONS.contains(&name.as_str()) {
                     self.problems.push(format!(
-                        "unknown function “{name}”: the formula gives an empty string"
+                        "unknown function \"{name}\": the formula gives an empty string"
                     ));
                 }
                 let args = items.filter_map(Item::into_arg).collect();
@@ -179,8 +179,9 @@ impl<'a> Parser<'a> {
         loop {
             let rest = &s[i..];
             let Some(c) = rest.chars().next() else {
-                self.problems
-                    .push("no closing “}”: the formula runs to the end of the template".to_owned());
+                self.problems.push(
+                    "no closing \"}\": the formula runs to the end of the template".to_owned(),
+                );
                 return (items, i);
             };
             if rest.starts_with("{=") {
@@ -207,7 +208,7 @@ impl<'a> Parser<'a> {
                     let field = field_ref(word);
                     if field == FieldRef::Unknown {
                         self.problems
-                            .push(format!("unknown field “{word}”: empty string"));
+                            .push(format!("unknown field \"{word}\": empty string"));
                     }
                     Item::Field(field)
                 } else if word.bytes().all(|b| b.is_ascii_digit()) {

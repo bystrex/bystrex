@@ -141,7 +141,7 @@ pub async fn build(db: &Db, site: &Site, viewer: &Viewer) -> Result<Vec<Section>
         content.push(Item::group("Infoblocks", 2000, vec![types_item]));
     }
 
-    // "Reference books": the counterpart of Highload blocks.
+    // "Reference tables": the equivalent of Highload blocks.
     let (module, links) = crate::pages::reference_urls(site);
     if links.len() > 1 && groups::module_letter(db, &viewer.groups, module).await? >= 'R' {
         let links = links
@@ -151,7 +151,7 @@ pub async fn build(db: &Db, site: &Site, viewer: &Viewer) -> Result<Vec<Section>
                 Item::link(title, 100 + 10 * u32::try_from(n).unwrap_or(0), url)
             })
             .collect();
-        content.push(Item::group("Reference books", 2100, links));
+        content.push(Item::group("Reference tables", 2100, links));
     }
 
     // Settings.

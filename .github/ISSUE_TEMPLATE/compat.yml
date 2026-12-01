@@ -27,8 +27,8 @@ body:
   - type: dropdown
     id: blocker
     attributes:
-      label: Does it block a site move?
+      label: Does it block a migration?
       options:
-        - Yes, the site cannot be moved without it
+        - Yes, the site cannot be migrated without it
         - Needed, but there is a workaround
         - Would be convenient

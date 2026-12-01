@@ -1,6 +1,6 @@
 //! The "Infoblock", "SEO" and "Fields" tabs of the infoblock settings:
-//! the `[iblock]` header of the schema file ↔ form fields. Field names follow the previous
-//! system (`LIST_PAGE_URL`, `DETAIL_PAGE_URL`, ...).
+//! the `[iblock]` header of the schema file ↔ form fields. Field names follow 1C-Bitrix
+//! (`LIST_PAGE_URL`, `DETAIL_PAGE_URL`, ...).
 
 use bystrex_core::iblock_types::IblockType;
 use bystrex_core::schema::{FilterUrls, IblockHeader, IblockKind};
@@ -27,7 +27,7 @@ pub(super) const OPTIONAL_FIELDS: &[(&str, &str)] = &[
 /// Fields that are always required.
 const ALWAYS: &[&str] = &["Active", "Name", "External code"];
 
-/// A new infoblock of a type: addresses come from the type code, as the previous system suggests.
+/// A new infoblock of a type: addresses come from the type code, as 1C-Bitrix suggests.
 pub(super) fn new_header(type_id: &str) -> IblockHeader {
     IblockHeader {
         code: String::new(),
@@ -148,7 +148,7 @@ pub(super) fn main_tab(
         Field::new("text", "CODE", "Symbolic code")
             .value(&h.code)
             .required(true)
-            .hint("Latin letters, digits and _; this is the schema/<code>.toml file name")
+            .hint("ASCII letters, digits and _; this is the schema/<code>.toml file name")
     });
     out.extend([
         Field::new("select", "IBLOCK_TYPE_ID", "Information block type")

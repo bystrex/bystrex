@@ -32,7 +32,7 @@ pub(super) async fn apply(
 async fn reference_item(conn: &mut SqliteConnection, reference: &str, xml_id: &str) -> Put {
     if !bystrex_core::schema::is_code(reference) {
         return Ok(Err(format!(
-            "invalid reference book code \"{}\"",
+            "invalid reference table code \"{}\"",
             reference.escape_debug()
         )));
     }

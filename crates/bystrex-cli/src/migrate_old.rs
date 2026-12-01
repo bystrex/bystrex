@@ -124,7 +124,7 @@ pub async fn compare(
             if !same(&was, &is) {
                 check
                     .problems
-                    .push(format!("{name}: on the old site “{was}”, here “{is}”"));
+                    .push(format!("{name}: on the old site \"{was}\", here \"{is}\""));
             }
         }
     }

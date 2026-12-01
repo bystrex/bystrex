@@ -52,7 +52,10 @@ fn header_and_footer_become_one_layout() {
     let lang = read(tmp.path(), "lang/ru.toml");
     let lang: toml::Table = toml::from_str(&lang).unwrap();
     assert_eq!(lang["LOGO_ALT"].as_str(), Some("To the home page"));
-    assert_eq!(lang["FOOTER_NOTE"].as_str(), Some("Made to test the move"));
+    assert_eq!(
+        lang["FOOTER_NOTE"].as_str(),
+        Some("Made to test the migration")
+    );
     assert_eq!(
         read(tmp.path(), "css/print.css"),
         read(&fixture(), "css/print.css")

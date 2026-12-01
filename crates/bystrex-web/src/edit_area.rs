@@ -94,7 +94,7 @@ pub(crate) fn area(state: &State, item: &Value) -> Value {
             format!(
                 "<span class=\"bx-edit-item\"><a href=\"{url}\">Edit</a>\
                  <form method=\"post\" action=\"{url}\" class=\"bx-edit-delete\" \
-                 data-bx-confirm=\"Delete “{}”?\">\
+                 data-bx-confirm=\"Delete \"{}\"?\">\
                  <input type=\"hidden\" name=\"action\" value=\"delete\">\
                  <button type=\"submit\">Delete</button></form></span>",
                 attr(&name)
@@ -139,7 +139,7 @@ pub(crate) fn wrap(
     );
     Value::from_safe_string(format!(
         "<div class=\"bx-edit-area\" data-bx-block=\"{}\">\
-         <a class=\"bx-edit-area-button\" href=\"{}\">Block parameters “{}”</a>{html}</div>",
+         <a class=\"bx-edit-area-button\" href=\"{}\">Block parameters \"{}\"</a>{html}</div>",
         attr(info.name),
         attr(&href),
         attr(info.title),

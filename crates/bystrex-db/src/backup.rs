@@ -22,7 +22,7 @@ pub fn dir(root: &Path) -> PathBuf {
     root.join(DIR)
 }
 
-/// Backup name: Latin letters, digits, `-`, `_`, `.`, the `.db` extension, no paths.
+/// Backup name: ASCII letters, digits, `-`, `_`, `.`, the `.db` extension, no paths.
 pub fn is_name(name: &str) -> bool {
     name.ends_with(".db")
         && !name.starts_with('.')

@@ -2,7 +2,7 @@
 //!
 //! All calculations are in Rust in fixed point; JS gets a decimal
 //! string. A missing rate or currency gives `"0"` on conversion and an empty string on
-//! output, as in the previous system. The methods are available only if the
+//! output, as in 1C-Bitrix. The methods are available only if the
 //! "Catalog" module is enabled.
 
 use bystrex_core::money::Fixed;

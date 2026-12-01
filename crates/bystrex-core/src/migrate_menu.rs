@@ -78,7 +78,7 @@ fn clean(dir: &str, item: MenuItem, notes: &mut Vec<String>, at: &str) -> Option
     let url = absolute(dir, &item.url);
     if unsafe_link(&url) {
         notes.push(format!(
-            "- [ ] {at}: item {} with a script link not moved",
+            "- [ ] {at}: item {} with a script link not migrated",
             code(&title)
         ));
         return None;
@@ -95,14 +95,14 @@ fn clean(dir: &str, item: MenuItem, notes: &mut Vec<String>, at: &str) -> Option
         || item.condition.as_ref().is_some_and(|c| c.len() > MAX_VALUE);
     if too_long {
         notes.push(format!(
-            "- [ ] {at}: item {} is too long, not moved",
+            "- [ ] {at}: item {} is too long, not migrated",
             code(&title)
         ));
         return None;
     }
     if let Some(condition) = &item.condition {
         notes.push(format!(
-            "- [ ] {at}: item {} was shown when {} — hidden until the condition is moved",
+            "- [ ] {at}: item {} was shown when {} — hidden until the condition is ported",
             code(&title),
             code(condition)
         ));

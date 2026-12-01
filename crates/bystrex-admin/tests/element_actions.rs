@@ -41,7 +41,7 @@ async fn copy_creates_a_new_element() {
     assert!(!form.body.contains("value=\"e-2\""), "{}", form.body);
 
     let body = format!(
-        "ACTIVE=Y&NAME={}&CODE=itogi-goda-kopiya&XML_ID=&IBLOCK_SECTION%5B%5D=10&save=Y",
+        "ACTIVE=Y&NAME={}&CODE=year-in-review-copy&XML_ID=&IBLOCK_SECTION%5B%5D=10&save=Y",
         enc("Year in review (copy)")
     );
     let saved = client.submit(&copy_url, &body).await;
@@ -52,7 +52,7 @@ async fn copy_creates_a_new_element() {
     );
     let source = elements::by_id(&site.db, 85).await.unwrap().unwrap();
     assert_eq!(source.name, "Year in review");
-    assert_eq!(source.code, "itogi-goda");
+    assert_eq!(source.code, "year-in-review");
     assert_eq!(source.xml_id.as_deref(), Some("e-2"));
 
     // An element of another infoblock is not copied through this infoblock.
@@ -131,7 +131,7 @@ async fn code_is_made_from_name() {
     let edit = format!("{EDIT}&ID=110");
     client.get(&edit).await;
     let body = format!(
-        "NAME={}&CODE=chernovik&save=Y",
+        "NAME={}&CODE=draft&save=Y",
         enc("<script>alert(1)</script> Draft #5")
     );
     let reply = client.submit(&edit, &body).await;
@@ -142,12 +142,12 @@ async fn code_is_made_from_name() {
         .await;
     assert_eq!(reply.status, StatusCode::SEE_OTHER, "{}", reply.body);
     let code = elements::by_id(&site.db, 110).await.unwrap().unwrap().code;
-    assert!(code.contains("draft"), "{code}");
+    assert!(code.contains("draft-5"), "{code}");
     assert!(
         code.chars()
             .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-'),
         "{code}"
     );
     let other = elements::by_id(&site.db, 204).await.unwrap().unwrap();
-    assert_eq!(other.code, "audit-sayta");
+    assert_eq!(other.code, "site-audit");
 }

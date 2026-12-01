@@ -181,7 +181,7 @@ async fn element_form_reports_errors_and_saves() {
     let dup = client
         .submit(
             &format!("{EDIT}&ID=85"),
-            "NAME=X&CODE=itogi-goda&XML_ID=x&save=Y",
+            "NAME=X&CODE=year-in-review&XML_ID=x&save=Y",
         )
         .await;
     assert_eq!(

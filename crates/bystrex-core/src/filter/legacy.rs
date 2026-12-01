@@ -1,6 +1,6 @@
 //! The previous filter address format: `…/filter/city-is-москва-or-казань/salary-from-1-to-5/apply/`.
 //!
-//! Parsing repeats the previous system's behavior:
+//! Parsing repeats 1C-Bitrix's behavior:
 //! - the property code is lowercase or the numeric `legacy_id`; other case is not recognized;
 //! - the value is the value itself in lowercase with `/` replaced by `-`; for a list, its external code;
 //! - unknown properties, values and unreadable segments are silently skipped;
@@ -86,7 +86,7 @@ impl LegacyFilter {
                     let Some(list) = rest.strip_prefix("is-") else {
                         continue;
                     };
-                    // The previous system did not parse a value containing "-is-": the segment is dropped.
+                    // 1C-Bitrix did not parse a value containing "-is-": the segment is dropped.
                     if list.contains("-is-") {
                         continue;
                     }

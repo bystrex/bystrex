@@ -1,5 +1,5 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
-//! Reference books (the counterpart of Highload blocks): `reference` and `reference_item`
+//! Reference tables (the equivalent of Highload blocks): `reference` and `reference_item`
 //! records are migrated, the smart filter labels values with record names, and
 //! the legacy filter address is built by the external code, as in Bitrix.
 //! Attack: a record name with markup is output escaped.

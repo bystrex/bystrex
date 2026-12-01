@@ -147,7 +147,7 @@ pub(crate) async fn edit(page: &Page<'_>) -> Result<Response, AdminError> {
         .await?
         .filter(|c| c.active && !c.blocked);
     let Some(owner) = owner else {
-        let error = format!("User “{login}” does not exist or is not active.");
+        let error = format!("User \"{login}\" does not exist or is not active.");
         return page.form(&form(&name, &login, vec![error])).await;
     };
     let (id, key) = api_keys::issue(page.db, owner.id, &name).await?;

@@ -188,7 +188,7 @@ impl Converter {
         };
         if kind == PropertyType::Enum && p.values.is_empty() {
             self.warnings.push(format!(
-                "reference property “{}” without options skipped",
+                "reference property \"{}\" without options skipped",
                 p.name
             ));
             return;
@@ -256,7 +256,7 @@ impl Converter {
         }
         currency::iso(raw).unwrap_or_else(|| {
             self.warnings.push(format!(
-                "currency “{raw}” is not in Latin letters: price imported in RUB"
+                "currency \"{raw}\" is not in ASCII letters: price imported in RUB"
             ));
             "RUB".to_owned()
         })

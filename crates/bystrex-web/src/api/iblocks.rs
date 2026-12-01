@@ -227,7 +227,7 @@ async fn log(state: &AppState, who: &Caller, action: &str, id: i64, access: &Acc
     }
 }
 
-/// Element write errors: the previous system joins them with `<br>`.
+/// Element write errors: 1C-Bitrix joins them with `<br>`.
 fn rejected(message: &str) -> ApiError {
     let errors = message
         .split("<br>")

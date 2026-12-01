@@ -59,7 +59,7 @@ pub struct PropertySchema {
     pub filterable: bool,
     #[serde(default, skip_serializing_if = "is_false")]
     pub sortable: bool,
-    /// Reference book code for `type = "reference"`.
+    /// Reference table code for `type = "reference"`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reference: Option<String>,
     /// Allowed values for `type = "enum"`.
@@ -89,14 +89,14 @@ fn is_false(v: &bool) -> bool {
 #[serde(deny_unknown_fields)]
 pub struct IblockHeader {
     pub code: String,
-    /// Infoblock ID in the previous system; stored in the database as is (`#IBLOCK_ID#`).
+    /// Infoblock ID in 1C-Bitrix; stored in the database as is (`#IBLOCK_ID#`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
     pub name: String,
     /// Infoblock description: the `iblock.previewtext` and `iblock.detailtext` fields of SEO templates.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// The previous system's infoblock type: the `#IBLOCK_TYPE_ID#` macro in masks.
+    /// 1C-Bitrix's infoblock type: the `#IBLOCK_TYPE_ID#` macro in masks.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub type_id: Option<String>,
     /// Infoblock external code: the `#IBLOCK_EXTERNAL_ID#` macro.
@@ -232,7 +232,7 @@ impl IblockSchema {
         parse_mask(self.header.url_element.as_deref(), MaskKind::Element)
     }
 
-    /// Masks and SEO templates the previous system silently handled
+    /// Masks and SEO templates 1C-Bitrix silently handled
     /// (an empty string, a macro stays text). The site works, `bystrex check` warns.
     pub fn warnings(&self) -> Vec<String> {
         let mut out = Vec::new();
@@ -274,7 +274,7 @@ impl IblockSchema {
         out
     }
 
-    /// Semantic schema errors. `references` are the codes of known reference books.
+    /// Semantic schema errors. `references` are the codes of known reference tables.
     pub fn problems(&self, references: &[String]) -> Vec<String> {
         let mut out = Vec::new();
         if self.header.id.is_some_and(|id| id <= 0) {
@@ -282,7 +282,7 @@ impl IblockSchema {
         }
         if !is_code(&self.header.code) {
             out.push(format!(
-                "infoblock code \"{}\": Latin letters, digits and _ are allowed",
+                "infoblock code \"{}\": ASCII letters, digits and _ are allowed",
                 self.header.code
             ));
         }
@@ -290,7 +290,7 @@ impl IblockSchema {
         for (i, p) in self.properties.iter().enumerate() {
             if !is_code(&p.code) {
                 out.push(format!(
-                    "property \"{}\": Latin letters, digits and _ are allowed",
+                    "property \"{}\": ASCII letters, digits and _ are allowed",
                     p.code
                 ));
             }
@@ -316,7 +316,7 @@ impl IblockSchema {
                     p.code
                 )),
                 (PropertyType::Reference, Some(r)) if !references.contains(r) => out.push(format!(
-                    "property \"{}\": reference book \"{r}\" is not in schema/",
+                    "property \"{}\": reference table \"{r}\" is not in schema/",
                     p.code
                 )),
                 (kind, Some(_)) if kind != PropertyType::Reference => out.push(format!(
@@ -376,14 +376,14 @@ fn parse_mask(mask: Option<&str>, kind: MaskKind) -> Option<UrlMask> {
     mask.map(|m| UrlMask::parse(m, kind))
 }
 
-/// Symbolic code: Latin letters, digits, underscore; not starting with a digit.
+/// Symbolic code: ASCII letters, digits, underscore; not starting with a digit.
 pub fn is_code(code: &str) -> bool {
     let mut chars = code.chars();
     matches!(chars.next(), Some(c) if c.is_ascii_alphabetic() || c == '_')
         && chars.all(|c| c.is_ascii_alphanumeric() || c == '_')
 }
 
-/// Reference book (the counterpart of a Highload block): the `[reference]` table.
+/// Reference table (the equivalent of a Highload block): the `[reference]` table.
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct ReferenceSchema {

@@ -91,7 +91,7 @@ declare const CModule: {
   IncludeModule(id: string): boolean;
 };
 
-/** Currencies, as `CCurrency`: available when the “Catalog” module is on. */
+/** Currencies, as `CCurrency`: available when the "Catalog" module is on. */
 declare const CCurrency: {
   /** The base currency code: `RUB`. */
   GetBaseCurrency(): string;

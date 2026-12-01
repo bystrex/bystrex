@@ -135,7 +135,7 @@ fn checklist_lines_are_single_markdown_lines() {
         "{out}"
     );
     assert!(
-        out.contains("- [ ] `x` with condition `evil()  # Heading` — the condition is not moved automatically"),
+        out.contains("- [ ] `x` with condition `evil()  # Heading` — the condition is not migrated automatically"),
         "{out}"
     );
     assert!(!out.contains("\n# Heading"), "{out}");

@@ -83,7 +83,7 @@ async fn site_code_converts_and_formats_prices() {
             "724",
             "11.0497",
             "7.24",
-            // No currency or the amount is not a number: 0, as in the previous system.
+            // No currency or the amount is not a number: 0, as in 1C-Bitrix.
             "0",
             "0",
             "1 234,50 ₽",

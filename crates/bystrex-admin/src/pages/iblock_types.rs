@@ -48,7 +48,7 @@ pub(crate) async fn list(page: &Page<'_>) -> Result<Response, AdminError> {
                 .any(|s| iblock_types::type_of(s) == id)
             {
                 errors.push(format!(
-                    "Type “{id}” has infoblocks: delete or move them first."
+                    "Type \"{id}\" has infoblocks: delete or move them first."
                 ));
             } else {
                 let mut types = project.iblock_types.clone();
@@ -142,7 +142,7 @@ fn view(t: &IblockType, existing: bool, errors: Vec<String>, saved: bool) -> For
         Field::new("text", "ID", "ID")
             .value(&t.id)
             .required(true)
-            .hint("Latin letters, digits and _; set once")
+            .hint("ASCII letters, digits and _; set once")
     };
     let main = vec![
         id_field,
@@ -160,14 +160,14 @@ fn view(t: &IblockType, existing: bool, errors: Vec<String>, saved: bool) -> For
             .required(true),
         Field::new("text", "SECTIONS_NAME", "Sections")
             .value(t.sections_name.clone().unwrap_or_default())
-            .hint("“Sections” by default"),
+            .hint("\"Sections\" by default"),
         Field::new("text", "ELEMENTS_NAME", "Elements")
             .value(t.elements_name.clone().unwrap_or_default())
-            .hint("“Elements” by default"),
+            .hint("\"Elements\" by default"),
     ];
     FormView {
         title: if existing {
-            format!("Information block type “{}”", t.name)
+            format!("Information block type \"{}\"", t.name)
         } else {
             "New information block type".into()
         },
@@ -217,10 +217,10 @@ pub(crate) async fn edit(page: &Page<'_>) -> Result<Response, AdminError> {
     let mut errors = Vec::new();
     if !is_code(&t.id) {
         errors.push(
-            "Type ID: Latin letters, digits and _ are allowed, not starting with a digit.".into(),
+            "Type ID: ASCII letters, digits and _ are allowed, not starting with a digit.".into(),
         );
     } else if current.is_none() && project.all_iblock_types().iter().any(|o| o.id == t.id) {
-        errors.push(format!("A type with ID “{}” already exists.", t.id));
+        errors.push(format!("A type with ID \"{}\" already exists.", t.id));
     }
     if t.name.is_empty() {
         errors.push("The name is not filled in.".into());

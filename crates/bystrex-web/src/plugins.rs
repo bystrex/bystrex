@@ -185,7 +185,7 @@ impl SiteHost {
     /// Currencies: only with the "Catalog" module enabled.
     fn currency(&self, method: &str, args: &Value) -> Result<Value, String> {
         if !self.project(method)?.config.modules.catalog {
-            return Err(format!("bystrex.{method}: the “Catalog” module is off"));
+            return Err(format!("bystrex.{method}: the \"Catalog\" module is off"));
         }
         self.handle
             .block_on(crate::currency_api::call(&self.db, method, args))

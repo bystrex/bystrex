@@ -1,5 +1,5 @@
 //! Section form: tabs "Section", "SEO", "Advanced".
-//! Field names follow the previous system (`IBLOCK_SECTION_ID`, `SECTION_META_TITLE`, ...).
+//! Field names follow 1C-Bitrix (`IBLOCK_SECTION_ID`, `SECTION_META_TITLE`, ...).
 
 use axum::response::Response;
 use bystrex_core::translit::CodeSettings;
@@ -136,7 +136,7 @@ async fn view(
     }
     Ok(FormView {
         title: match id {
-            Some(_) => format!("{}: section “{}”: editing", ib.name, v.name),
+            Some(_) => format!("{}: section \"{}\": editing", ib.name, v.name),
             None => format!("{}: adding a section", ib.name),
         },
         tabs: vec![

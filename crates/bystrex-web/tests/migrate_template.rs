@@ -30,7 +30,7 @@ async fn site() -> TestSite {
 
 fn page(site: &TestSite, args: &str) {
     site.write(
-        "pages/lenta.html",
+        "pages/feed.html",
         &format!(
             "---\ntitle: Feed\n---\n\
              {{{{ block(\"bx:news.list\", IBLOCK_ID=\"news\", NEWS_COUNT=5, PROPERTY_CODE=[\"SOURCE\"]{args}) }}}}"
@@ -43,14 +43,14 @@ async fn converted_template_renders_in_strict_mode() {
     let site = site().await;
     page(&site, ", template=\"flat\", PAGER_TITLE=\"News\"");
     let state = site.state(Mode::Dev).await;
-    let reply = get(&state, "/lenta/").await;
+    let reply = get(&state, "/feed/").await;
     assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
     let body = &reply.body;
     assert!(body.contains("class=\"demo-news\""), "{body}");
     assert!(body.contains("Year in review"), "{body}");
     // A property from `DISPLAY_PROPERTIES` and a phrase from `lang/ru.toml` with substitution.
     assert!(body.contains("class=\"demo-prop\""), "{body}");
-    assert!(body.contains("More in “News”"), "{body}");
+    assert!(body.contains("More in \"News\""), "{body}");
     // `CIBlockFormatProperties::DateFormat`, `urlencode`, `CUtil::JSEscape`.
     assert!(
         body.contains("<time class=\"demo-long-date\">25 декабря 2025</time>"),
@@ -79,7 +79,7 @@ async fn converted_template_renders_in_strict_mode() {
         &site,
         ", template=\"flat\", DISPLAY_TOP_PAGER=\"Y\", DISPLAY_BOTTOM_PAGER=\"N\", SHOW_EXTRA=\"Y\"",
     );
-    let reply = get(&state, "/lenta/").await;
+    let reply = get(&state, "/feed/").await;
     assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
     assert!(reply.body.contains("demo-top"), "{}", reply.body);
     assert!(!reply.body.contains("demo-bottom"), "{}", reply.body);
@@ -94,16 +94,16 @@ async fn converted_template_renders_in_strict_mode() {
     assert!(stray.is_empty(), "{stray:#?}");
     // `if (empty($arResult["ITEMS"])) return;`: without elements the template is empty.
     site.write(
-        "pages/lenta.html",
+        "pages/feed.html",
         "---\ntitle: Feed\n---\n<p>before</p>{{ block(\"bx:news.list\", IBLOCK_ID=\"news\", template=\"flat\", PARENT_SECTION=999999) }}<p>after</p>",
     );
-    let reply = get(&state, "/lenta/").await;
+    let reply = get(&state, "/feed/").await;
     assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
     assert!(reply.body.contains("<p>after</p>"), "{}", reply.body);
     assert!(!reply.body.contains("demo-news"), "{}", reply.body);
     // The default template is not replaced: without `template=` the built-in one is output.
     page(&site, "");
-    let reply = get(&state, "/lenta/").await;
+    let reply = get(&state, "/feed/").await;
     assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
     assert!(!reply.body.contains("demo-news"), "{}", reply.body);
 }
@@ -118,7 +118,7 @@ async fn hostile_params_and_template_names() {
         ", template=\"flat\", PAGER_TITLE=\"<script>alert(1)</script>\"",
     );
     let state = site.state(Mode::Serve).await;
-    let reply = get(&state, "/lenta/").await;
+    let reply = get(&state, "/feed/").await;
     assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
     assert!(!reply.body.contains("<script>alert(1)"), "{}", reply.body);
     assert!(
@@ -133,7 +133,7 @@ async fn hostile_params_and_template_names() {
         ", template=\"flat\", PAGER_TITLE=\"x' + alert(2) + '</script><b a=\\\"1\\\">\"",
     );
     let state = site.state(Mode::Serve).await;
-    let reply = get(&state, "/lenta/").await;
+    let reply = get(&state, "/feed/").await;
     assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
     let body = &reply.body;
     assert!(
@@ -157,7 +157,7 @@ async fn hostile_params_and_template_names() {
         page(&site, &format!(", template=\"{bad}\""));
         // Production mode caches pages, so each attempt gets its own.
         let state = site.state(Mode::Serve).await;
-        let reply = get(&state, "/lenta/").await;
+        let reply = get(&state, "/feed/").await;
         assert!(!reply.body.contains("SECRET"), "{bad}: {}", reply.body);
         assert!(!reply.body.contains("demo-news"), "{bad}: {}", reply.body);
     }
@@ -180,7 +180,7 @@ async fn leftovers_are_reported_by_check() {
 
     page(&site, ", template=\"flat\"");
     let state = site.state(Mode::Dev).await;
-    let reply = get(&state, "/lenta/").await;
+    let reply = get(&state, "/feed/").await;
     assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
     assert!(reply.body.contains("demo-loop"), "{}", reply.body);
     assert!(!reply.body.contains("MIGRATE"), "{}", reply.body);

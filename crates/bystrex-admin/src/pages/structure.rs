@@ -64,7 +64,7 @@ pub(crate) fn menu_edit_url(name: Option<&str>) -> String {
     }
 }
 
-/// A path inside `pages/`: segments of Latin letters, digits, `_`, `-`, `.`, not hidden.
+/// A path inside `pages/`: segments of ASCII letters, digits, `_`, `-`, `.`, not hidden.
 pub(crate) fn safe_rel(path: &str) -> bool {
     !path.is_empty()
         && path.split('/').all(|s| {
@@ -139,7 +139,7 @@ async fn delete(page: &Page<'_>, action: &str) -> Result<Vec<String>, AdminError
         let used = menu_users(page, name);
         if !used.is_empty() {
             return Ok(vec![format!(
-                "Menu “{name}” is output in files: {}. Remove the menu block from them first.",
+                "Menu \"{name}\" is output in files: {}. Remove the menu block from them first.",
                 used.join(", ")
             )]);
         }
@@ -150,7 +150,7 @@ async fn delete(page: &Page<'_>, action: &str) -> Result<Vec<String>, AdminError
             .join(menu::DIR)
             .join(format!("{name}.toml"));
         if !menu::is_name(name) || !path.is_file() {
-            return Ok(vec![format!("Menu “{name}” not found.")]);
+            return Ok(vec![format!("Menu \"{name}\" not found.")]);
         }
         if let Err(errors) = sf::save(page, &[(&path, None)]).await? {
             return Ok(errors);
@@ -248,7 +248,7 @@ pub(crate) async fn show(page: &Page<'_>) -> Result<Response, AdminError> {
             rows.push(Row {
                 id: format!("menu:{name}"),
                 cells: vec![
-                    Cell::link(format!("Menu “{name}”"), edit.clone()),
+                    Cell::link(format!("Menu \"{name}\""), edit.clone()),
                     Cell::text("Menu"),
                     Cell::text(""),
                     Cell::text(format!("{}/{name}.toml", menu::DIR)),
@@ -267,7 +267,7 @@ pub(crate) async fn show(page: &Page<'_>) -> Result<Response, AdminError> {
             rows.push(Row {
                 id: format!("menu:{name}:{folder}"),
                 cells: vec![
-                    Cell::link(format!("Menu “{name}” of the folder"), edit.clone()),
+                    Cell::link(format!("Menu \"{name}\" of the folder"), edit.clone()),
                     Cell::text("Menu"),
                     Cell::text(""),
                     Cell::text(format!("{}/{name}.toml", menu::DIR)),

@@ -80,7 +80,7 @@ pub fn page(src: &str) -> Result<bystrex_core::migrate::ConvertedPage, String> {
 pub fn append_migration(dir: &Path, section: &str) -> anyhow::Result<()> {
     let path = dir.join("MIGRATION.md");
     let mut text =
-        std::fs::read_to_string(&path).unwrap_or_else(|_| "# Moving from Bitrix\n\n".to_owned());
+        std::fs::read_to_string(&path).unwrap_or_else(|_| "# Migrating from Bitrix\n\n".to_owned());
     text.push_str(section);
     text.push('\n');
     std::fs::write(&path, text).with_context(|| format!("writing {}", path.display()))

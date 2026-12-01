@@ -171,12 +171,12 @@ async fn changes_and_deletes_follow_the_old_site() {
         (
             8,
             json!({"kind": "element", "iblock": "services", "xml_id": "srv-2",
-                   "code": "pereezd", "name": "Move in a week", "props": {"DURATION": 7}}),
+                   "code": "site-migration", "name": "Move in a week", "props": {"DURATION": 7}}),
         ),
         (
             9,
             json!({"kind": "element", "iblock": "services", "id": 300, "xml_id": "srv-3",
-                   "code": "podderzhka", "name": "Support", "legacy_path": "/услуги/поддержка/"}),
+                   "code": "support", "name": "Support", "legacy_path": "/услуги/поддержка/"}),
         ),
         (
             10,
@@ -257,7 +257,7 @@ async fn rerun_takes_only_changes() {
     let dir = tmp.path().join("site");
     let early = migrate_sync::run(&dir, TOKEN, false).await.unwrap_err();
     assert!(
-        format!("{early:#}").contains("no completed move"),
+        format!("{early:#}").contains("no completed migration"),
         "{early:#}"
     );
     moved(&url, &ex, &dir).await;

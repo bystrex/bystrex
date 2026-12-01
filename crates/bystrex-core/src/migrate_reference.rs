@@ -1,5 +1,5 @@
-//! Reference book migration (the counterpart of Highload blocks): the `reference` record is
-//! the reference book with its field description, `reference_item` is one of its records. The reference book
+//! Reference table migration (the equivalent of Highload blocks): the `reference` record is
+//! the reference table with its field description, `reference_item` is one of its records. The reference table
 //! becomes `schema/<code>.auto.toml` with a `[reference]` table, records become database
 //! rows. An infoblock property with `type = "reference"` stores the record's external code
 //! (`UF_XML_ID`), and the template shows its name.
@@ -34,7 +34,7 @@ fn default_sort() -> i64 {
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ReferenceRecord {
-    /// Reference book code: the table name of the previous Highload block (`eshop_color_reference`).
+    /// Reference table code: the table name of the previous Highload block (`eshop_color_reference`).
     pub code: String,
     pub name: String,
     /// Record fields other than the name, external code and sort.
@@ -45,9 +45,9 @@ pub struct ReferenceRecord {
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ReferenceItemRecord {
-    /// Reference book code.
+    /// Reference table code.
     pub reference: String,
-    /// Record ID in the previous system.
+    /// Record ID in 1C-Bitrix.
     #[serde(default)]
     pub id: Option<i64>,
     /// External code (`UF_XML_ID`): the element property stores it.
@@ -71,7 +71,7 @@ impl ReferenceRecord {
     pub fn problems(&self) -> Vec<String> {
         let mut out = Vec::new();
         if !is_code(&self.code) || self.code.len() > 100 {
-            out.push("reference book code: Latin letters, digits and _".to_owned());
+            out.push("reference table code: ASCII letters, digits and _".to_owned());
         }
         if !plain(&self.name, MAX_TEXT) {
             out.push("empty or invalid name".to_owned());
@@ -88,7 +88,7 @@ impl ReferenceRecord {
             }
             if f.kind == PropertyType::Reference || f.reference.is_some() || f.filterable {
                 out.push(format!(
-                    "field \"{}\": reference book links and filters are not supported for reference book fields",
+                    "field \"{}\": reference table links and filters are not supported for reference table fields",
                     code.escape_debug()
                 ));
             }
@@ -96,7 +96,7 @@ impl ReferenceRecord {
         out
     }
 
-    /// Reference book schema for `schema/<code>.auto.toml`.
+    /// Reference table schema for `schema/<code>.auto.toml`.
     pub fn schema(&self) -> ReferenceSchema {
         ReferenceSchema {
             code: self.code.clone(),
@@ -110,7 +110,7 @@ impl ReferenceItemRecord {
     /// Why the record is not migrated.
     pub fn invalid(&self) -> Option<String> {
         if !is_code(&self.reference) {
-            return Some("invalid reference book code".into());
+            return Some("invalid reference table code".into());
         }
         if !plain(&self.xml_id, MAX_TEXT) {
             return Some("empty or invalid external code".into());

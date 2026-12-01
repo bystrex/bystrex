@@ -1,4 +1,4 @@
-//! Admin addresses are the same as in the previous system: content managers' bookmarks work.
+//! Admin addresses are the same as in 1C-Bitrix: content managers' bookmarks work.
 
 use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 

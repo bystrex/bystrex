@@ -35,7 +35,7 @@ fn view(page: &Page<'_>, s: &FilterSettings, errors: Vec<String>) -> FormView {
             ),
         Field::readonly(
             "No check",
-            "users with the “Bypass the proactive filter” right on the “Proactive protection” module \
+            "users with the \"Bypass the proactive filter\" right on the \"Proactive protection\" module \
              (and administrators) — when the request carries their session token",
         ),
     ];
@@ -52,8 +52,8 @@ fn view(page: &Page<'_>, s: &FilterSettings, errors: Vec<String>) -> FormView {
             .options(actions)
             .value(&s.action)
             .hint(
-                "“Make safe” breaks a dangerous construct with a space: \
-                 “union sel ect”, “<scr ipt>”. “Clear” replaces the value with an empty string.",
+                "\"Make safe\" breaks a dangerous construct with a space: \
+                 \"union sel ect\", \"<scr ipt>\". \"Clear\" replaces the value with an empty string.",
             ),
         Field::new(
             "checkbox",

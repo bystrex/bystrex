@@ -1,5 +1,5 @@
-//! Importing reference book records (the `reference_item` record, see
-//! `bystrex_core::migrate_reference`). A record is recognized by its reference book and
+//! Importing reference table records (the `reference_item` record, see
+//! `bystrex_core::migrate_reference`). A record is recognized by its reference table and
 //! external code: a repeated import updates it.
 
 use bystrex_core::migrate_reference::ReferenceItemRecord;

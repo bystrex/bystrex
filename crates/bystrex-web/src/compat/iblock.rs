@@ -1,5 +1,5 @@
 //! The infoblock in `arResult`: the top level of `news.list` and `IBLOCK` of
-//! `news.detail`. Settings Bystrex does not have take the previous system's defaults.
+//! `news.detail`. Settings Bystrex does not have take 1C-Bitrix's defaults.
 
 use bystrex_core::config::SiteConfig;
 use bystrex_core::schema::IblockSchema;
@@ -38,7 +38,7 @@ fn site<'p>(project: &'p Project, schema: &IblockSchema) -> &'p SiteConfig {
         .unwrap_or_else(|| config.site())
 }
 
-/// The site folder in the previous system's form: the root is `/`, otherwise `/dir/`.
+/// The site folder in 1C-Bitrix's form: the root is `/`, otherwise `/dir/`.
 fn lang_dir(site_dir: &str) -> String {
     let dir = site_dir.trim_matches('/');
     if dir.is_empty() {

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you refer to Bystrex in a publication, please cite it as below."
+title: "Bystrex: a content management system in Rust, compatible with 1C-Bitrix"
+type: software
+authors:
+  - name: "The Bystrex contributors"
+repository-code: "https://github.com/bystrex/bystrex"
+url: "https://bystrex.dev"
+license: MIT
+keywords:
+  - cms
+  - content management system
+  - rust
+  - 1C-Bitrix
+  - 1C
+  - CommerceML
+  - SQLite
+  - MCP
+abstract: >-
+  Bystrex is an open-source content management system written in Rust and
+  compatible with 1C-Bitrix: the same page URLs, the same data model
+  (infoblocks, sections, elements, properties) and the same 1C:Enterprise
+  exchange endpoint. The server is a single binary with the web server,
+  embedded SQLite database, full-text search, cache, templates and sandboxed
+  JavaScript plugins in one process.

@@ -26,7 +26,7 @@ struct Page {
     page: u64,
     pages: u64,
     facets: Vec<Facet>,
-    /// Reference book value labels.
+    /// Reference table value labels.
     names: Names,
 }
 

@@ -74,7 +74,7 @@ fn check(entries: &[MenuEntry], prefix: &str, id: &str, top: bool, out: &mut Vec
     for entry in entries {
         match (&entry.parent_menu, top) {
             (None, true) => out.push(format!(
-                "item “{}”: no parent_menu; possible: {}",
+                "item \"{}\": no parent_menu; possible: {}",
                 entry.text,
                 ids()
             )),

@@ -80,13 +80,13 @@ fn check_time(text: &str) -> bool {
 pub async fn save(db: &Db, id: Option<i64>, input: &RuleInput) -> Result<i64, DbError> {
     let net = IpNet::parse(&input.net).ok_or_else(|| {
         DbError::InvalidArgument(format!(
-            "“{}” is neither an address nor a subnet; example: 203.0.113.7 or 203.0.113.0/24",
+            "\"{}\" is neither an address nor a subnet; example: 203.0.113.7 or 203.0.113.0/24",
             input.net
         ))
     })?;
     if let Some(to) = input.active_to.as_deref().filter(|t| !check_time(t)) {
         return Err(DbError::InvalidArgument(format!(
-            "term “{to}”: expected YYYY-MM-DD HH:MM:SS"
+            "term \"{to}\": expected YYYY-MM-DD HH:MM:SS"
         )));
     }
     let id = match id {
@@ -131,7 +131,7 @@ pub async fn delete(db: &Db, id: i64) -> Result<bool, DbError> {
 /// Blocks an address for `minutes` minutes: this is how the proactive filter responds to an attack.
 pub async fn block(db: &Db, ip: &str, minutes: u32, note: &str) -> Result<i64, DbError> {
     let net = IpNet::parse(ip)
-        .ok_or_else(|| DbError::InvalidArgument(format!("“{ip}” is not an address")))?;
+        .ok_or_else(|| DbError::InvalidArgument(format!("\"{ip}\" is not an address")))?;
     Ok(sqlx::query_scalar(
         "INSERT INTO security_stop_list (net, active, active_to, note)
          VALUES (?1, 1, datetime('now', ?2, ?3), ?4) RETURNING id",

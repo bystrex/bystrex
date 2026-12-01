@@ -1,11 +1,11 @@
 # Contributing
 
-Bug reports, compatibility cases and proposals help: open them in issues.
+Bug reports, compatibility reports and feature requests are welcome: open an issue from one of the templates.
 
-## Our own implementation
+## An independent implementation
 
-- Do not send code from proprietary CMSs or paid modules, neither as files nor as fragments. The implementation, SQL, texts, markup and styles in Bystrex are our own.
-- The internal Bystrex database schema is our own; nobody else's is reproduced.
+- Do not submit code from proprietary CMSs or paid modules, whole or in fragments. The implementation, SQL, texts, markup and styles in Bystrex are our own.
+- The internal database schema is our own and does not reproduce anyone else's.
 - Names of the public Bitrix API — classes, methods, functions, constants, events and parameters that site and module code calls — can and should be repeated: a developer should recognize the familiar architecture. The name, signature and documented behavior are repeated; the implementation is our own.
 - Test data must not contain real people's personal data.
 
@@ -24,9 +24,9 @@ cargo deny check     # vulnerabilities, licenses and sources of dependencies
 
 CI runs the same checks on every pull request. A new dependency must come from crates.io, have a permissive license from [deny.toml](deny.toml) and be at least two weeks old.
 
-Code, comments, commit messages and docs are in English. User-facing texts go through i18n (English and Russian).
+Code, comments, commit messages and docs are in English. User-facing texts are written in English.
 
-First task? Look for the [good first issue](https://github.com/bystrex/bystrex/labels/good%20first%20issue) label. A question about Bitrix compatibility or an idea: open an issue from a template. Participants follow the [code of conduct](CODE_OF_CONDUCT.md).
+First task? Look for the [good first issue](https://github.com/bystrex/bystrex/labels/good%20first%20issue) label. Have a question about Bitrix compatibility or an idea? Open an issue from a template. Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Security
 

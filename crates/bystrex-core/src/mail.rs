@@ -1,7 +1,7 @@
 //! Mail and SMS events: sending settings (`[mail]`, `[sms]` in `bystrex.toml`)
 //! and substitution of `#FIELD#` macros into email templates.
 //!
-//! The model is as in the previous system: an event type (`NEW_USER`, `FEEDBACK_FORM`, ...) with
+//! The model is as in 1C-Bitrix: an event type (`NEW_USER`, `FEEDBACK_FORM`, ...) with
 //! a field description and several templates for it. Site code fires the event with fields,
 //! and emails for all active templates go out from the queue.
 

@@ -1,4 +1,4 @@
-//! The `AGENTS.md` block written by the core: the site's infoblocks, reference books and events.
+//! The `AGENTS.md` block written by the core: the site's infoblocks, reference tables and events.
 //! The rest of the file belongs to the site owner and is not changed.
 
 use std::fmt::Write;
@@ -30,7 +30,7 @@ pub(crate) fn block(project: &Project) -> String {
         iblock_section(&mut out, iblock, &template);
     }
     if !project.references.is_empty() {
-        out.push_str("\n## Reference books\n\n");
+        out.push_str("\n## Reference tables\n\n");
         for r in &project.references {
             let _ = writeln!(out, "- `{}` — {}", r.code, r.name);
         }

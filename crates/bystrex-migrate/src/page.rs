@@ -8,7 +8,7 @@ use crate::ast::{Expr, Kind, Stmt};
 use crate::emit::{Emitter, Note};
 use crate::lex::LexError;
 
-/// Core files of the previous system that a page includes around its content.
+/// Core files of 1C-Bitrix that a page includes around its content.
 const FRAME: &[&str] = &[
     "/bitrix/header.php",
     "/bitrix/footer.php",
@@ -94,7 +94,7 @@ fn property(page: &mut Page, stmt: &Stmt, notes: &mut Vec<Note>) -> bool {
                 "title" => {
                     page.window_title = Some(value.to_owned());
                     note(format!(
-                        "the window title “{value}” differs from the page title: front matter has one title"
+                        "the window title \"{value}\" differs from the page title: front matter has one title"
                     ));
                 }
                 other => match bystrex_core::page_dirs::property_name(other) {
@@ -102,7 +102,7 @@ fn property(page: &mut Page, stmt: &Stmt, notes: &mut Vec<Note>) -> bool {
                         page.properties
                             .insert(name, value.replace(['\r', '\n'], " "));
                     }
-                    None => note(format!("page property {other:?}: the name is not moved")),
+                    None => note(format!("page property {other:?}: the name is not migrated")),
                 },
             }
         }

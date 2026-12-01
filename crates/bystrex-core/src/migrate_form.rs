@@ -25,7 +25,7 @@ const MAX_OPTIONS: usize = 500;
 pub struct FormRecord {
     /// The form's symbolic identifier, also the file name.
     pub code: String,
-    /// Form ID in the previous system.
+    /// Form ID in 1C-Bitrix.
     #[serde(default)]
     pub id: Option<i64>,
     pub name: String,
@@ -75,7 +75,7 @@ pub fn write(root: &Path, records: Vec<FormRecord>) -> Written {
         }
         for skipped in record.skipped.iter().take(MAX_FIELDS) {
             out.notes.push(format!(
-                "- [ ] form {at}: question {} not moved",
+                "- [ ] form {at}: question {} not migrated",
                 code(skipped)
             ));
         }

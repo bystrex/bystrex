@@ -1,6 +1,6 @@
-//! Smart filter value labels for reference books. The index stores the record's external
+//! Smart filter value labels for reference tables. The index stores the record's external
 //! code (the legacy filter address is built from it too), while the visitor
-//! sees the reference book record name.
+//! sees the reference table record name.
 
 use std::collections::HashMap;
 
@@ -8,10 +8,10 @@ use bystrex_core::schema::{IblockSchema, PropertyType};
 use bystrex_db::{references, Db, DbError};
 use bystrex_search::{Facet, FacetValue};
 
-/// (property code, value key) → reference book record name.
+/// (property code, value key) → reference table record name.
 pub(crate) type Names = HashMap<(String, String), String>;
 
-/// Record names for the schema's reference book facets.
+/// Record names for the schema's reference table facets.
 pub(crate) async fn load(
     db: &Db,
     schema: &IblockSchema,

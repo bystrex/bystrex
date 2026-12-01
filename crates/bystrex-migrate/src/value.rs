@@ -60,7 +60,7 @@ const RESERVED: &[&str] = &[
     "debug",
 ];
 
-/// Constants of the previous system available in the page context.
+/// Constants of 1C-Bitrix available in the page context.
 const CONSTS: &[(&str, &str)] = &[
     ("SITE_DIR", "site.dir"),
     ("SITE_ID", "site.id"),
@@ -175,7 +175,7 @@ impl Scope {
 
     pub fn value(&self, e: &Expr) -> R {
         Ok(match e {
-            // No parameter gives an empty string, as in the previous system.
+            // No parameter gives an empty string, as in 1C-Bitrix.
             Expr::Index(base, Some(_)) if matches!(&**base, Expr::Var(v) if is_request(v)) => {
                 format!("({}|default(\"\"))", self.path(e)?)
             }

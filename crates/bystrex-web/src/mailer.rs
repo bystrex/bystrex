@@ -113,7 +113,7 @@ fn smtp_transport(c: &SmtpConfig) -> Result<AsyncSmtpTransport<Tokio1Executor>, 
 fn message(letter: &Letter) -> Result<Message, String> {
     let parse = |a: &str| {
         a.parse::<Mailbox>()
-            .map_err(|e| format!("address “{a}”: {e}"))
+            .map_err(|e| format!("address \"{a}\": {e}"))
     };
     let from = letter.from.trim();
     if from.is_empty() {

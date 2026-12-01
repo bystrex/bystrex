@@ -111,7 +111,10 @@ pub fn parse(rel_path: &str, text: &str) -> Option<(Page, Vec<(u32, String)>)> {
             continue;
         }
         let Some((key, value)) = trimmed.split_once(':') else {
-            problems.push((line_no, format!("expected “key: value”, got “{trimmed}”")));
+            problems.push((
+                line_no,
+                format!("expected \"key: value\", got \"{trimmed}\""),
+            ));
             continue;
         };
         let value = unquote(value.trim()).to_owned();
@@ -127,7 +130,7 @@ pub fn parse(rel_path: &str, text: &str) -> Option<(Page, Vec<(u32, String)>)> {
                 None => problems.push((
                     line_no,
                     format!(
-                        "unknown key “{key}”; allowed: title, description, keywords, \
+                        "unknown key \"{key}\"; allowed: title, description, keywords, \
                          robots, property.<name>, legacy_path, layout"
                     ),
                 )),

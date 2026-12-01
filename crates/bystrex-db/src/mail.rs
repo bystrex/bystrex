@@ -96,7 +96,7 @@ impl MailEvent {
     }
 }
 
-/// Event type code: uppercase Latin letters, digits and `_`.
+/// Event type code: uppercase ASCII letters, digits and `_`.
 pub fn is_code(code: &str) -> bool {
     !code.is_empty()
         && code.len() <= 100
@@ -127,7 +127,7 @@ pub async fn event_type(db: &Db, code: &str) -> Result<Option<EventType>, DbErro
 pub async fn save_type(db: &Db, old: Option<&str>, item: &EventType) -> Result<(), DbError> {
     if !is_code(&item.code) {
         return Err(DbError::InvalidArgument(format!(
-            "event type code \"{}\": Latin capitals, digits and _",
+            "event type code \"{}\": uppercase ASCII letters, digits and _",
             item.code
         )));
     }

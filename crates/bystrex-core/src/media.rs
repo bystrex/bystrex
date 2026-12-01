@@ -189,11 +189,11 @@ fn matches(magic: Magic, data: &[u8]) -> bool {
 /// Checks a file by name and content.
 pub fn check(filename: &str, data: &[u8]) -> Result<Checked, String> {
     if data.is_empty() {
-        return Err(format!("“{filename}”: empty file"));
+        return Err(format!("\"{filename}\": empty file"));
     }
     if data.len() > MAX_SIZE {
         return Err(format!(
-            "“{filename}”: larger than {} MB",
+            "\"{filename}\": larger than {} MB",
             MAX_SIZE / 1024 / 1024
         ));
     }
@@ -203,13 +203,13 @@ pub fn check(filename: &str, data: &[u8]) -> Result<Checked, String> {
         .unwrap_or_default();
     let Some(&(ext, mime, kind, magic)) = TYPES.iter().find(|t| t.0 == ext) else {
         return Err(format!(
-            "“{filename}”: the type is not accepted; allowed: {}",
+            "\"{filename}\": the type is not accepted; allowed: {}",
             allowed()
         ));
     };
     if !matches(magic, data) {
         return Err(format!(
-            "“{filename}”: the content does not look like a .{ext} file"
+            "\"{filename}\": the content does not look like a .{ext} file"
         ));
     }
     let size = (kind == Kind::Image).then(|| dimensions(data)).flatten();
@@ -285,7 +285,7 @@ pub fn dimensions(d: &[u8]) -> Option<(u32, u32)> {
     None
 }
 
-/// File name on disk: Latin letters, digits, `-` and `_`, with a checked extension.
+/// File name on disk: ASCII letters, digits, `-` and `_`, with a checked extension.
 pub fn disk_name(filename: &str, ext: &str) -> String {
     let stem = filename.rsplit_once('.').map_or(filename, |(s, _)| s);
     let stem = slug(stem);

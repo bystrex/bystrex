@@ -63,7 +63,7 @@ pub const COMPONENT_FILE: &str = "component.js";
 pub const RESULT_MODIFIER: &str = "result_modifier.js";
 
 /// The site's own component `acme:promo` → (`acme`, `promo`). The namespace is
-/// lowercase Latin letters, digits, `_`; the name also allows `.` and `-`, not leading with a dot.
+/// lowercase ASCII letters, digits, `_`; the name also allows `.` and `-`, not leading with a dot.
 /// Core namespaces (`bx`, `bitrix`) do not belong to own components.
 pub fn own_component(name: &str) -> Option<(&str, &str)> {
     let (ns, local) = name.split_once(':')?;

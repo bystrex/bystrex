@@ -1,8 +1,8 @@
 //! `CSocServAuth::AuthorizeUser`: by the service profile, either
 //! log in, link to the logged-in user or register.
 //!
-//! Differences from the previous system, chosen for security: a link that
-//! belongs to another user is not moved (error 1); registration through
+//! Differences from 1C-Bitrix, chosen for security: a link that
+//! belongs to another user is not transferred (error 1); registration through
 //! services is off by default.
 
 use bystrex_core::socserv::{
@@ -80,7 +80,7 @@ pub(crate) async fn run(
                 socserv::refresh(db, l.id, &input).await?;
                 Outcome::Linked
             }
-            // Another user's link is not moved: otherwise the logged-in user could take over their login.
+            // Another user's link is not transferred: otherwise the logged-in user could take over their login.
             Some(_) => Outcome::Error(AUTHORISATION_ERROR),
             None if !fresh => Outcome::Error(REGISTRATION_DENY),
             None => {

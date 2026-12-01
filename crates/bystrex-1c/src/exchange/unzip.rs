@@ -61,7 +61,7 @@ pub fn unzip(archive: &Path, dest: &Path, limits: UnzipLimits) -> Result<Vec<Str
             .filter(|_| !absolute)
             .filter(|n| !n.to_ascii_lowercase().ends_with(".zip"))
         else {
-            return Err(bad(format!("archive: invalid name “{raw}”")));
+            return Err(bad(format!("archive: invalid name \"{raw}\"")));
         };
         let path = dest.join(&name);
         if let Some(parent) = path.parent() {

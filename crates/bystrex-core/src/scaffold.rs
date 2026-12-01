@@ -27,7 +27,7 @@ pub fn write_auto_schema(
     if !crate::schema::is_code(&header.code) {
         return Err(invalid(
             format!("schema/{}.auto.toml", header.code),
-            "the infoblock code must consist of Latin letters, digits and _".to_owned(),
+            "the infoblock code must consist of ASCII letters, digits and _".to_owned(),
         ));
     }
     let dir = root.join("schema");
@@ -43,7 +43,7 @@ pub fn write_auto_schema(
     if file.reference.is_some() || manual.as_ref().is_some_and(|m| m.reference.is_some()) {
         return Err(invalid(
             format!("schema/{}.auto.toml", header.code),
-            "the code is already taken by a reference book".to_owned(),
+            "the code is already taken by a reference table".to_owned(),
         ));
     }
 
@@ -70,7 +70,7 @@ pub fn write_auto_schema(
     Ok(auto_path)
 }
 
-/// Writes a reference book to `schema/<code>.auto.toml`: `[reference]` and the
+/// Writes a reference table to `schema/<code>.auto.toml`: `[reference]` and the
 /// `[[property]]` fields missing from the manual file. An infoblock code is not taken over.
 pub fn write_auto_reference(
     root: &Path,
@@ -81,7 +81,7 @@ pub fn write_auto_reference(
     if !crate::schema::is_code(code) {
         return Err(invalid(
             name,
-            "reference book code: Latin letters, digits and _".to_owned(),
+            "reference table code: ASCII letters, digits and _".to_owned(),
         ));
     }
     let dir = root.join("schema");

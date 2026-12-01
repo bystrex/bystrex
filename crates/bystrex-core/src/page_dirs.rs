@@ -39,7 +39,7 @@ pub struct Section {
 /// Sections by folder address: `/`, `/about/`.
 pub type Sections = BTreeMap<String, Section>;
 
-/// Property name in lowercase: Latin letters, digits, `_`. `None` means invalid.
+/// Property name in lowercase: ASCII letters, digits, `_`. `None` means invalid.
 pub fn property_name(name: &str) -> Option<String> {
     let ok = !name.is_empty()
         && name.len() <= MAX_NAME
@@ -52,7 +52,7 @@ pub fn normalize(props: BTreeMap<String, String>) -> Result<BTreeMap<String, Str
     let mut out = BTreeMap::new();
     for (key, value) in props {
         let name = property_name(&key)
-            .ok_or_else(|| format!("property name {key:?}: Latin letters, digits and _"))?;
+            .ok_or_else(|| format!("property name {key:?}: ASCII letters, digits and _"))?;
         if value.len() > MAX_VALUE {
             return Err(format!("property {name}: longer than {MAX_VALUE} bytes"));
         }

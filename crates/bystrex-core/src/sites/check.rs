@@ -2,7 +2,7 @@
 
 use super::{default_index, SiteConfig};
 
-/// Site ID: 1–16 lowercase Latin letters, digits and `_`.
+/// Site ID: 1–16 lowercase ASCII letters, digits and `_`.
 pub fn is_id(id: &str) -> bool {
     (1..=16).contains(&id.len())
         && id
@@ -44,7 +44,7 @@ pub fn problems(sites: &[SiteConfig]) -> Vec<String> {
     for (n, site) in sites.iter().enumerate() {
         if !is_id(&site.id) {
             out.push(format!(
-                "{} = \"{}\" — expected 1–16 lowercase Latin letters, digits and \"_\"",
+                "{} = \"{}\" — expected 1–16 lowercase ASCII letters, digits and \"_\"",
                 key(site, "id"),
                 site.id
             ));
@@ -60,7 +60,7 @@ pub fn problems(sites: &[SiteConfig]) -> Vec<String> {
             && !dir.split('/').any(|part| part == "." || part == "..");
         if !dir.is_empty() && (!dir.starts_with('/') || dir.ends_with('/') || !clean) {
             out.push(format!(
-                "{} = \"{dir}\" — expected an empty string or a path like /shop: Latin letters, digits, \"-\", \"_\"",
+                "{} = \"{dir}\" — expected an empty string or a path like /shop: ASCII letters, digits, \"-\", \"_\"",
                 key(site, "site_dir")
             ));
         }
@@ -82,7 +82,7 @@ pub fn problems(sites: &[SiteConfig]) -> Vec<String> {
             .chain(site.template_rule.iter().map(|r| r.template.as_str()));
         for template in templates.filter(|t| !is_template_name(t)) {
             out.push(format!(
-                "{} = \"{template}\" — expected a folder name in local/templates/: Latin letters, digits, \"_\", \"-\", \".\"",
+                "{} = \"{template}\" — expected a folder name in local/templates/: ASCII letters, digits, \"_\", \"-\", \".\"",
                 key(site, "template")
             ));
         }

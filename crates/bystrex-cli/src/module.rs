@@ -103,7 +103,7 @@ fn source_id(source: &Path) -> anyhow::Result<String> {
         toml::from_str(&text).with_context(|| format!("{} not parsed", path.display()))?;
     if !package::valid_id(&file.module.id) {
         bail!(
-            "module id \"{}\" — expected vendor.module in Latin letters",
+            "module id \"{}\" — expected vendor.module in ASCII letters",
             file.module.id
         );
     }

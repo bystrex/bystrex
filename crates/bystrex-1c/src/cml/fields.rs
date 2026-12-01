@@ -265,7 +265,7 @@ impl Sub {
 fn number(field: &str, value: &str) -> Result<Fixed, Error> {
     Fixed::parse(value).ok_or_else(|| {
         let shown: String = value.chars().take(40).collect();
-        Error::Value(format!("invalid number “{shown}” in <{field}>"))
+        Error::Value(format!("invalid number \"{shown}\" in <{field}>"))
     })
 }
 

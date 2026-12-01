@@ -188,7 +188,7 @@ impl Converter {
                 self.only_changes |= h.only_changes;
                 if !self.state.catalogs.contains_key(&h.catalog_id) {
                     return Err(Error::Value(format!(
-                        "offer package refers to unknown catalog “{}”: import.xml is loaded first",
+                        "offer package refers to unknown catalog \"{}\": import.xml is loaded first",
                         h.catalog_id
                     )));
                 }
@@ -232,7 +232,7 @@ impl Converter {
                     Ok(())
                 }
                 _ => Err(Error::Value(format!(
-                    "product “{}” outside the Каталог section",
+                    "product \"{}\" outside the Каталог section",
                     p.id
                 ))),
             },
@@ -242,7 +242,7 @@ impl Converter {
                     Ok(())
                 }
                 _ => Err(Error::Value(format!(
-                    "offer “{}” outside an offer package",
+                    "offer \"{}\" outside an offer package",
                     o.id
                 ))),
             },
@@ -260,7 +260,7 @@ impl Converter {
             _ => "",
         };
         Err(Error::Value(format!(
-            "classifier “{cls}” is not bound to a catalog: the file has no Каталог section"
+            "classifier \"{cls}\" is not bound to a catalog: the file has no Каталог section"
         )))
     }
 

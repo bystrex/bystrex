@@ -14,7 +14,7 @@ pub(crate) fn list() -> Value {
         {
             "name": "get_schema",
             "description": "Site schema: settings, infoblocks with fields, properties and SEF masks, \
-                            reference books, pages and menus. The iblock parameter limits it to one infoblock.",
+                            reference tables, pages and menus. The iblock parameter limits it to one infoblock.",
             "inputSchema": {
                 "type": "object",
                 "properties": { "iblock": { "type": "string", "description": "infoblock code" } },
@@ -189,7 +189,7 @@ async fn exchange_log(state: &AppState, args: &Value) -> Result<Value, String> {
     use bystrex_db::catalog::{self, exchange_log};
     let db = state.db();
     if !state.site().await.project.config.modules.catalog {
-        return Err("the “Catalog” module is off: modules.catalog in bystrex.toml".into());
+        return Err("the \"Catalog\" module is off: modules.catalog in bystrex.toml".into());
     }
     catalog::ensure(db).await.map_err(|e| e.to_string())?;
     let text = |e: bystrex_db::DbError| e.to_string();

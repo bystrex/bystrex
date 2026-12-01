@@ -232,7 +232,7 @@ pub(crate) async fn results(page: &Page<'_>) -> Result<Response, AdminError> {
     titles.extend(visible.iter().map(|f| f.title.as_str()));
     let total = forms::count(page.db, &code).await?;
     let view = ListView {
-        title: format!("Results of form “{}”", form.name),
+        title: format!("Results of form \"{}\"", form.name),
         buttons: vec![
             Link::new("Form settings", edit_url(Some(&code))),
             Link::new(

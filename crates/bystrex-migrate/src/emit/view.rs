@@ -37,7 +37,7 @@ pub(crate) fn view_args(args: &[Expr]) -> Result<(String, String), Unsupported> 
     Ok((name, pos))
 }
 
-/// A name `bx_view_show` accepts: Latin letters, digits, `_`, `-`, `.`.
+/// A name `bx_view_show` accepts: ASCII letters, digits, `_`, `-`, `.`.
 fn view_name(s: &str) -> bool {
     !s.is_empty()
         && s.len() <= 64

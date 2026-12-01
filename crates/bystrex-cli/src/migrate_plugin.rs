@@ -22,7 +22,7 @@ pub(crate) fn draft_name(file: &Path) -> anyhow::Result<String> {
                 && s.chars()
                     .all(|c| c.is_ascii_alphanumeric() || "_.-".contains(c))
         })
-        .context("file name: only Latin letters, digits, “_”, “-” and “.”")?;
+        .context("file name: only ASCII letters, digits, \"_\", \"-\" and \".\"")?;
     Ok(format!("{stem}.js"))
 }
 
@@ -133,8 +133,8 @@ pub fn run(
     } else {
         println!("{shown} → {}", target.display());
         println!(
-            "  handlers {} (without a counterpart {}), API calls {} (not in the layer {}), \
-             places not moved {}, includes {}",
+            "  handlers {} (without an equivalent {}), API calls {} (not in the layer {}), \
+             places not migrated {}, includes {}",
             summary.handlers,
             summary.handlers_without_event,
             summary.calls,

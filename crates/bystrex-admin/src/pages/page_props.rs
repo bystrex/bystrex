@@ -67,7 +67,7 @@ impl PropFields {
         out.push(
             Field::new("textarea", "PROPERTIES", "Other properties")
                 .value(other)
-                .hint("one “name = value” per line; in a template: page_props.name; whatever the page lacks is taken from the section properties"),
+                .hint("one \"name = value\" per line; in a template: page_props.name; whatever the page lacks is taken from the section properties"),
         );
         out
     }
@@ -88,18 +88,18 @@ impl PropFields {
             }
             let (key, value) = line
                 .split_once('=')
-                .ok_or_else(|| format!("Property “{line}”: “name = value” is required."))?;
+                .ok_or_else(|| format!("Property \"{line}\": \"name = value\" is required."))?;
             let (key, value) = (key.trim(), value.trim());
             let name = page_dirs::property_name(key)
                 .filter(|n| !self.reserved.contains(&n.as_str()))
                 .ok_or_else(|| {
                     format!(
-                        "Property “{key}”: the name consists of Latin letters, digits and _{}.",
+                        "Property \"{key}\": the name consists of ASCII letters, digits and _{}.",
                         self.reserved_hint()
                     )
                 })?;
             if props.contains_key(&name) {
-                return Err(format!("Property “{name}” is specified twice."));
+                return Err(format!("Property \"{name}\" is specified twice."));
             }
             if !value.is_empty() {
                 props.insert(name, value.to_owned());

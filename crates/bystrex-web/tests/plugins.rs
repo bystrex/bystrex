@@ -113,7 +113,7 @@ async fn plugin_lists_elements_with_bitrix_filter() {
         "bystrex.on(\"before:page.render\", (ctx) => {\n\
            const [last] = bystrex.iblock.list({ iblock: \"news\", filter: { ACTIVE: \"Y\" },\n\
              order: { ACTIVE_FROM: \"desc\" }, select: [\"NAME\"], nav: { nTopCount: 1 } });\n\
-           const total = bystrex.iblock.count({ iblock: \"news\", filter: { \"!CODE\": \"chernovik\" } });\n\
+           const total = bystrex.iblock.count({ iblock: \"news\", filter: { \"!CODE\": \"draft\" } });\n\
            const page = bystrex.iblock.page({ iblock: \"news\", select: [\"ID\"], nav: { nPageSize: 2 } });\n\
            ctx.seo.title = `${last.NAME} | ${total} | ${page.rows.length}/${page.nav.record_count}`;\n\
          });",

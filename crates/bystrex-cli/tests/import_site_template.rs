@@ -138,7 +138,7 @@ async fn legacy_site_template_serves_pages() {
         "<li><a href=\"/\">Home</a></li>",
         "<h1 class=\"page-title\">Promotion</h1>",
         "<p>Discounts</p>",
-        "Made to test the move",
+        "Made to test the migration",
         "&copy; Example Company",
         // An area from the template folder: `SITE_TEMPLATE_PATH."/include_areas/phone.php"`.
         "<a class=\"phone\" href=\"tel:+70000000000\">",

@@ -19,7 +19,7 @@ pub(super) fn scan(theme: &Path, rel: &str, names: &[String], diagnostics: &mut 
             if let Some(at) = line.find("{# MIGRATE:") {
                 let note = line[at + 8..].split("#}").next().unwrap_or_default().trim();
                 diagnostics.push(
-                    Diagnostic::warning("BX507", file.clone(), format!("not moved: {note}"))
+                    Diagnostic::warning("BX507", file.clone(), format!("not migrated: {note}"))
                         .at_line(at_line)
                         .with_hint("rewrite the place by hand and delete the MIGRATE comment"),
                 );

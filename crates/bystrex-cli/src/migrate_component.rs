@@ -31,7 +31,7 @@ pub(crate) fn usable_template(tpl: &str) -> bool {
 pub fn component(root: &Path, name: &str, rel: &Path) -> String {
     let shown = rel.display().to_string();
     let Some(dir) = own_dir(name) else {
-        return format!("{shown}: component {name} is not moved automatically (a core name or an invalid one), move it by hand");
+        return format!("{shown}: component {name} is not migrated automatically (a core name or an invalid one), port it by hand");
     };
     let target_rel = format!("{dir}/{COMPONENT_FILE}");
     let target = root.join(&target_rel);
@@ -40,7 +40,7 @@ pub fn component(root: &Path, name: &str, rel: &Path) -> String {
     }
     let src = match std::fs::read_to_string(root.join(rel)) {
         Ok(src) if src.len() <= MAX_SOURCE => src,
-        Ok(_) => return format!("{shown}: the file is too large, move it by hand"),
+        Ok(_) => return format!("{shown}: the file is too large, port it by hand"),
         Err(error) => return format!("{shown}: not read — {error}"),
     };
     let analysis = match plugin::analyze(&src) {
@@ -74,7 +74,7 @@ pub fn template(root: &Path, rel: &Path, name: &str, tpl: &str) -> String {
         layout::component_folder(name.split(':').nth(1).unwrap_or(""), tpl),
         usable_template(tpl),
     ) else {
-        return format!("{shown}: invalid name {name}/{tpl}, move it by hand");
+        return format!("{shown}: invalid name {name}/{tpl}, port it by hand");
     };
     let target_rel = format!("{dir}/templates/{tpl}");
     let target = root.join(&target_rel);
@@ -95,7 +95,7 @@ pub fn template(root: &Path, rel: &Path, name: &str, tpl: &str) -> String {
                 report.notes.len()
             )
         }
-        Err(error) => format!("{shown}: not moved — {error}"),
+        Err(error) => format!("{shown}: not migrated — {error}"),
     }
 }
 
@@ -111,7 +111,7 @@ pub fn run_dir(dir: &Path, source: &Path) -> anyhow::Result<std::process::ExitCo
     };
     let name = name().context("could not get the component name from the path")?;
     own_dir(&name).with_context(|| {
-        format!("{name}: the namespace is lowercase Latin letters, digits and “_”, not bx and not bitrix")
+        format!("{name}: the namespace is lowercase ASCII letters, digits and \"_\", not bx and not bitrix")
     })?;
     anyhow::ensure!(
         dir.join("bystrex.toml").is_file(),

@@ -235,7 +235,7 @@ async fn groups_with_module_rights() {
         .await;
     assert!(system
         .body
-        .contains("The system group “Administrators” cannot be deleted."));
+        .contains("The system group &quot;Administrators&quot; cannot be deleted."));
     client.get("/bitrix/admin/group_admin.php").await;
     client
         .submit(

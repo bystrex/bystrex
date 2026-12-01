@@ -108,7 +108,7 @@ async fn result_has_component_shape() {
         item["~URL"]
             .as_str()
             .unwrap()
-            .ends_with("/otkrytie-novogo-ofisa/"),
+            .ends_with("/new-office-opening/"),
         "{item}"
     );
     assert_eq!(item["DATE_CHANGE"], "14.03.2026");
@@ -190,11 +190,7 @@ async fn builtin_template_renders_results() {
         "{}",
         reply.body
     );
-    assert!(
-        reply.body.contains("otkrytie-novogo-ofisa/"),
-        "{}",
-        reply.body
-    );
+    assert!(reply.body.contains("new-office-opening/"), "{}", reply.body);
     assert!(reply.body.contains("<b>office</b>"), "{}", reply.body);
     let reply = get(&state, "/look/").await;
     assert!(!reply.body.contains("bx-search-error"), "{}", reply.body);

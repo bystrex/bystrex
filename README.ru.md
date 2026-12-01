@@ -23,8 +23,9 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-555" alt="Лицензия MIT"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-22C55E" alt="Пулреквесты приветствуются"></a>
   <br>
-  <a href="https://github.com/bystrex/bystrex/stargazers"><img src="https://img.shields.io/github/stars/bystrex/bystrex?style=flat&color=C60C30" alt="Звёзды на GitHub"></a>
-  <a href="https://github.com/bystrex/bystrex/issues"><img src="https://img.shields.io/github/issues/bystrex/bystrex" alt="Открытые issues"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/bystrex/bystrex"><img src="https://api.scorecard.dev/projects/github.com/bystrex/bystrex/badge" alt="OpenSSF Scorecard"></a>
+  <a href="https://github.com/bystrex/bystrex/actions/workflows/codeql.yml"><img src="https://github.com/bystrex/bystrex/actions/workflows/codeql.yml/badge.svg" alt="CodeQL"></a>
+  <img src="https://img.shields.io/badge/MSRV-1.94-CE422B?logo=rust&logoColor=white" alt="Минимальная версия Rust: 1.94">
   <a href="https://github.com/bystrex/bystrex/commits/main"><img src="https://img.shields.io/github/last-commit/bystrex/bystrex" alt="Последний коммит"></a>
 </p>
 

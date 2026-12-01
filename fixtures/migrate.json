@@ -34,7 +34,7 @@
     },
     {
       "kind": "element", "iblock": "news", "id": 102, "xml_id": "e-1", "section_xml_id": "s-2",
-      "code": "otkrytie-novogo-ofisa", "name": "New office opening",
+      "code": "new-office-opening", "name": "New office opening",
       "active_from": "2026-03-14T10:00:00",
       "preview_text": "We have moved to a new office.",
       "detail_text": "<p>We have moved to a new office on the embankment.</p>",
@@ -45,7 +45,7 @@
     },
     {
       "kind": "element", "iblock": "news", "id": 85, "xml_id": "e-2", "section_xml_id": "s-1",
-      "code": "itogi-goda", "name": "Year in review",
+      "code": "year-in-review", "name": "Year in review",
       "active_from": "2025-12-25T09:00:00",
       "preview_text": "Summing up.",
       "detail_text": "<p>It was a busy year.</p>",
@@ -54,7 +54,7 @@
     },
     {
       "kind": "element", "iblock": "news", "id": 97, "xml_id": "e-3", "section_xml_id": "s-3",
-      "code": "novyy-standart", "name": "New standard adopted",
+      "code": "new-standard", "name": "New standard adopted",
       "active_from": "2026-02-01T12:00:00",
       "preview_text": "The industry is moving to a new standard.",
       "detail_text": "<p>The standard takes effect in July.</p>",
@@ -62,7 +62,7 @@
     },
     {
       "kind": "element", "iblock": "news", "id": 110, "xml_id": "e-4",
-      "code": "chernovik", "name": "Draft", "active": false,
+      "code": "draft", "name": "Draft", "active": false,
       "legacy_path": "/новости/черновик/"
     },
     {
@@ -75,7 +75,7 @@
     { "kind": "property", "iblock": "services", "code": "DURATION", "name": "Duration, days", "type": "number" },
     {
       "kind": "element", "iblock": "services", "id": 204, "xml_id": "srv-1",
-      "code": "audit-sayta", "name": "Site audit", "sort": 100,
+      "code": "site-audit", "name": "Site audit", "sort": 100,
       "preview_text": "We check speed and errors.",
       "detail_text": "<p>A report with prioritized fixes.</p>",
       "props": { "DURATION": 5 },
@@ -83,8 +83,8 @@
     },
     {
       "kind": "element", "iblock": "services", "xml_id": "srv-2",
-      "code": "pereezd", "name": "Site move", "sort": 200,
-      "preview_text": "We move the site and keep its addresses.",
+      "code": "site-migration", "name": "Site migration", "sort": 200,
+      "preview_text": "We migrate the site and keep its addresses.",
       "detail_text": "<p>Page addresses and search rankings are kept.</p>",
       "props": { "DURATION": 14 }
     },

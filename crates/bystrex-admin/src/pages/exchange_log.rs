@@ -1,6 +1,6 @@
 //! "Store → Settings → 1C exchange log" (`exchange_1c_log.php`):
 //! exchange sessions and the steps of the selected session. A Bystrex page:
-//! the previous system has no exchange log. Read only.
+//! 1C-Bitrix has no exchange log. Read only.
 
 use axum::response::Response;
 use bystrex_db::catalog::exchange_log;

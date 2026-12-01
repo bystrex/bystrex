@@ -1,4 +1,4 @@
-# The “News” infoblock. The file name matches code.
+# The "News" infoblock. The file name matches code.
 # Templates: local/templates/main/news.html (list and section), news.element.html (element).
 
 [iblock]

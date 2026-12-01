@@ -86,8 +86,8 @@ async fn template_conditions_become_site_rules() {
     for line in [
         "- [x] `landing` with condition `CSite::InDir('/promo/')` → rule",
         "- [ ] `print` with condition `$_GET['print']=='Y'` — move the template to `local/templates/print/`",
-        "- [ ] `../../etc` with condition `CSite::InDir('/etc/')` — the condition is not moved automatically",
-        "— the condition is not moved automatically",
+        "- [ ] `../../etc` with condition `CSite::InDir('/etc/')` — the condition is not migrated automatically",
+        "— the condition is not migrated automatically",
         "- [x] `late` with condition `CSite::InDir('/late/')` — not shown",
     ] {
         assert!(migration.contains(line), "{line}\n{migration}");

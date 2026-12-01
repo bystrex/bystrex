@@ -1,6 +1,6 @@
-//! "Content → Reference books" (the counterpart of Highload blocks):
-//! the reference book list (`highloadblock_index.php`) and a reference book's records
-//! (`highloadblock_rows_list.php`). Reference book fields are described in
+//! "Content → Reference tables" (the equivalent of Highload blocks):
+//! the reference table list (`highloadblock_index.php`) and a reference table's records
+//! (`highloadblock_rows_list.php`). Reference table fields are described in
 //! `schema/<code>.toml`, records are stored in the database.
 
 use axum::response::Response;
@@ -18,7 +18,7 @@ pub(crate) const MODULE: &str = "highloadblock";
 /// Records per list page.
 const PAGE_SIZE: u64 = 50;
 
-/// Reference books module permission of at least `need`; returns the one in effect.
+/// Reference tables module permission of at least `need`; returns the one in effect.
 pub(crate) async fn require(page: &Page<'_>, need: char) -> Result<char, AdminError> {
     let have = groups::module_letter(page.db, &page.viewer.groups, MODULE).await?;
     if have < need {
@@ -51,7 +51,7 @@ pub(super) fn edit_url(code: &str, id: Option<i64>) -> String {
     }
 }
 
-/// The reference book from the request's `ENTITY_ID`; unknown means "not found".
+/// The reference table from the request's `ENTITY_ID`; unknown means "not found".
 pub(super) fn reference<'a>(page: &Page<'a>) -> Result<&'a ReferenceSchema, AdminError> {
     let code = page.req.query.get("ENTITY_ID").unwrap_or_default();
     page.site
@@ -92,11 +92,11 @@ pub(crate) async fn index(page: &Page<'_>) -> Result<Response, AdminError> {
         });
     }
     let view = ListView {
-        title: "Reference books".into(),
+        title: "Reference tables".into(),
         columns: columns(&["Name", "Code (table)", "Records", "Entity fields"]),
         rows,
         notice: Some(
-            "Reference book fields are described in schema/<code>.toml: add a [[property]] and the field appears in the record form."
+            "Reference table fields are described in schema/<code>.toml: add a [[property]] and the field appears in the record form."
                 .into(),
         ),
         ..ListView::default()
@@ -169,14 +169,14 @@ pub(crate) async fn rows(page: &Page<'_>) -> Result<Response, AdminError> {
         })
         .collect();
     let view = ListView {
-        title: format!("Reference book “{}”: records", reference.name),
+        title: format!("Reference table \"{}\": records", reference.name),
         buttons: if writable {
             vec![
                 Link::new("Add record", edit_url(code, None)),
-                Link::new("Reference books", index_url()),
+                Link::new("Reference tables", index_url()),
             ]
         } else {
-            vec![Link::new("Reference books", index_url())]
+            vec![Link::new("Reference tables", index_url())]
         },
         columns: columns(&["ID", "Name", "External code", "Sort"]),
         rows,

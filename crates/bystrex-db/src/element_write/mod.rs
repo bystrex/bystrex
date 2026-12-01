@@ -1,7 +1,7 @@
 //! Adding, updating and deleting elements with Bitrix checks and error
 //! texts.
 //!
-//! The order is the same as in the previous system: `prepare` checks fields and collects errors,
+//! The order is the same as in 1C-Bitrix: `prepare` checks fields and collects errors,
 //! the caller runs the "before" event (it may change fields or cancel the write),
 //! then `save` writes the element and queues the "after" event in the same transaction.
 

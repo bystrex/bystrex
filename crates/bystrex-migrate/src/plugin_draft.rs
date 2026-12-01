@@ -116,7 +116,7 @@ pub(crate) fn marks(out: &mut String, file: &str, analysis: &Analysis) {
     for inc in &analysis.includes {
         let _ = writeln!(
             out,
-            "// MIGRATE: {file}:{} — includes the file `{}`: move it too (`bystrex migrate plugin`)",
+            "// MIGRATE: {file}:{} — includes the file `{}`: migrate it too (`bystrex migrate plugin`)",
             inc.line,
             safe(&inc.code)
         );
@@ -135,9 +135,9 @@ fn handler(out: &mut String, file: &str, src: &str, h: &Handler, allowed: &dyn F
     let name = safe(&target_name(&h.target));
     let body = h.body.as_ref().and_then(|r| src.get(r.clone()));
     let what = if body.is_some() {
-        "move the body below"
+        "port the body below"
     } else {
-        "the body is not in this file — find it and move it"
+        "the body is not in this file — find it and port it"
     };
     match h.bystrex {
         Some(event) if !allowed(event) => {
@@ -145,7 +145,7 @@ fn handler(out: &mut String, file: &str, src: &str, h: &Handler, allowed: &dyn F
                 out,
                 "// MIGRATE: {file}:{} — handler `{name}` ({} → {event}): an event of a module \
                  which is disabled on the site; enable the module in `[modules]` of bystrex.toml and \
-                 move the handler",
+                 port the handler",
                 h.line,
                 safe(&h.event)
             );
@@ -171,7 +171,7 @@ fn handler(out: &mut String, file: &str, src: &str, h: &Handler, allowed: &dyn F
         None => {
             let _ = writeln!(
                 out,
-                "// MIGRATE: {file}:{} — Bystrex has no {}/{} event: move handler `{name}` \
+                "// MIGRATE: {file}:{} — Bystrex has no {}/{} event: port handler `{name}` \
                  to another event or to a module",
                 h.line,
                 safe(&h.module),
@@ -206,8 +206,8 @@ pub fn markdown(file: &str, target: &str, analysis: &Analysis, summary: &Summary
     let mut out = format!("## Code `{file}`\n\n");
     let _ = writeln!(
         out,
-        "Draft: `{target}`. Handlers: {} (without a Bystrex counterpart: {}); API calls: {} \
-         (not in the layer: {}); places without a mechanical move: {}; included files: {}.\n",
+        "Draft: `{target}`. Handlers: {} (without a Bystrex equivalent: {}); API calls: {} \
+         (not in the layer: {}); places that need manual work: {}; included files: {}.\n",
         summary.handlers,
         summary.handlers_without_event,
         summary.calls,
@@ -219,7 +219,7 @@ pub fn markdown(file: &str, target: &str, analysis: &Analysis, summary: &Summary
     for h in &analysis.handlers {
         let event = h
             .bystrex
-            .map_or("no counterpart".to_owned(), |e| format!("`{e}`"));
+            .map_or("no equivalent".to_owned(), |e| format!("`{e}`"));
         let _ = writeln!(
             out,
             "- [ ] line {}: `{}` on {}/{} → {event}",
@@ -244,9 +244,9 @@ pub fn markdown(file: &str, target: &str, analysis: &Analysis, summary: &Summary
     }
     let _ = writeln!(
         out,
-        "\nTask for the AI agent: “Move the code from `{target}`: for each `// MIGRATE:` comment \
-         rewrite the PHP from the `//|` lines in JS with the API from `bystrex.d.ts`, delete the moved comments, \
-         get a clean `bystrex check` and run `bystrex test`”.\n"
+        "\nTask for the AI agent: \"Port the code from `{target}`: for each `// MIGRATE:` comment \
+         rewrite the PHP from the `//|` lines in JS with the API from `bystrex.d.ts`, delete the copied PHP comments, \
+         get a clean `bystrex check` and run `bystrex test`\".\n"
     );
     out
 }

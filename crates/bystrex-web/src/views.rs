@@ -49,7 +49,7 @@ fn invalid(message: impl Into<String>) -> Error {
     Error::new(ErrorKind::InvalidOperation, message.into())
 }
 
-/// An area name: Latin letters, digits, `_`, `-`, `.`.
+/// An area name: ASCII letters, digits, `_`, `-`, `.`.
 fn check_name(name: &str) -> Result<(), Error> {
     let ok = !name.is_empty()
         && name.len() <= MAX_NAME
@@ -58,7 +58,7 @@ fn check_name(name: &str) -> Result<(), Error> {
             .all(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | '-' | '.'));
     ok.then_some(()).ok_or_else(|| {
         invalid(format!(
-            "view area name {name:?}: Latin letters, digits, _ - ."
+            "view area name {name:?}: ASCII letters, digits, _ - ."
         ))
     })
 }

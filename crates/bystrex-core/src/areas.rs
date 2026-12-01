@@ -42,7 +42,7 @@ pub struct AreaRecord {
     pub php: Option<String>,
 }
 
-/// A path part that may go into `areas/`: Latin letters, digits, `_`, `-`, `.`,
+/// A path part that may go into `areas/`: ASCII letters, digits, `_`, `-`, `.`,
 /// not hidden and not `..`.
 fn segment(s: &str) -> bool {
     !s.is_empty()

@@ -30,7 +30,7 @@ pub fn property(scope: &Scope, map: &str, args: &[Expr]) -> R {
     let value = match (seo, bystrex_core::page_dirs::property_name(name)) {
         (Some(key), _) => key.to_owned(),
         (None, Some(key)) => format!("{map}[{}]", crate::value::lit(&key)),
-        (None, None) => return no(format!("property {name:?}: the name is not moved")),
+        (None, None) => return no(format!("property {name:?}: the name is not migrated")),
     };
     Ok(match default {
         Some(Expr::Const(c)) if c.eq_ignore_ascii_case("false") => value,

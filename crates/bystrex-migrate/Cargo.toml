@@ -1,11 +1,16 @@
 [package]
 name = "bystrex-migrate"
-description = "Bystrex CMS: template.php → Jinja converter and PHP plugin drafts for `bystrex migrate`"
+description = "Bystrex CMS: converts 1C-Bitrix component templates (template.php) to Jinja and drafts plugins for `bystrex migrate`"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories.workspace = true
+readme = "../../README.md"
 
 [lints]
 workspace = true

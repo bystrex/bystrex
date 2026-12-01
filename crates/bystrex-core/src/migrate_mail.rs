@@ -61,7 +61,7 @@ impl MailKind {
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct MailTemplateRecord {
-    /// Template key in the previous system: `message:12`, `sms:3`.
+    /// Template key in 1C-Bitrix: `message:12`, `sms:3`.
     pub xml_id: String,
     /// Event code.
     pub event: String,
@@ -133,7 +133,7 @@ impl MailTemplateRecord {
 /// Checklist line about a template with PHP.
 pub fn php_note(record: &MailTemplateRecord) -> String {
     format!(
-        "- [ ] template {} of event {}: PHP in the text — moved disabled, \
+        "- [ ] template {} of event {}: PHP in the text — migrated as disabled, \
          replace the inserts with `#FIELD#` fields and enable it",
         code(&record.xml_id),
         code(&record.event)

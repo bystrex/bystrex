@@ -190,7 +190,7 @@ async fn view(
     }
     Ok(FormView {
         title: match id {
-            Some(_) => format!("{}: element “{}”: editing", ib.name, v.text("NAME")),
+            Some(_) => format!("{}: element \"{}\": editing", ib.name, v.text("NAME")),
             None => format!("{}: adding an element", ib.name),
         },
         tabs,

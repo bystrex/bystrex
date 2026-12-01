@@ -154,7 +154,7 @@ fn view(
         }
     }
     FormView {
-        title: format!("Block parameters “{}”", info.title),
+        title: format!("Block parameters \"{}\"", info.title),
         tabs,
         errors,
         notice: (page.req.query.get("saved") == Some("Y")).then(|| "Changes saved.".into()),
@@ -180,20 +180,26 @@ fn args_from(
             (Some(Arg::Raw(expr)), _) if *expr == text => continue,
             _ if text.is_empty() => {
                 if param.required {
-                    errors.push(format!("Parameter “{}” is not filled in.", param.title));
+                    errors.push(format!("Parameter \"{}\" is not filled in.", param.title));
                 }
                 None
             }
             (_, Kind::Number { min, max }) => match text.parse::<i64>() {
                 Ok(n) if (min..=max).contains(&n) => Some(Arg::Int(n)),
                 _ => {
-                    errors.push(format!("“{}”: a number from {min} to {max}.", param.title));
+                    errors.push(format!(
+                        "\"{}\": a number from {min} to {max}.",
+                        param.title
+                    ));
                     continue;
                 }
             },
             (_, kind) => {
                 if !choices(page, kind).iter().any(|c| c.value == text) {
-                    errors.push(format!("“{}”: there is no value “{text}”.", param.title));
+                    errors.push(format!(
+                        "\"{}\": there is no value \"{text}\".",
+                        param.title
+                    ));
                     continue;
                 }
                 Some(Arg::Str(text))

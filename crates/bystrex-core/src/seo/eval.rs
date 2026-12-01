@@ -1,6 +1,6 @@
 //! Formula evaluation. A formula's value is a list of strings; at the top level
 //! it is joined with a space. `None` means the evaluation failed (like an exception
-//! in the previous system): the whole template gives an empty string.
+//! in 1C-Bitrix): the whole template gives an empty string.
 
 use serde_json::Value;
 

@@ -71,7 +71,7 @@ async fn folder_menu_is_edited_in_place() {
         .await;
     assert_eq!(list.status, StatusCode::OK, "{}", list.body);
     assert!(
-        list.body.contains("Menu “top” of the folder"),
+        list.body.contains("Menu &quot;top&quot; of the folder"),
         "{}",
         list.body
     );

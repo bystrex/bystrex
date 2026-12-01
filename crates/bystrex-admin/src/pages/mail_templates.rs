@@ -254,12 +254,12 @@ fn problems(kind: Kind, t: &TemplateInput) -> Vec<String> {
         out.push("No event type selected.".into());
     }
     if kind == Kind::Email && t.letter.from.is_empty() {
-        out.push("The “From” field is not filled in.".into());
+        out.push("The \"From\" field is not filled in.".into());
     }
     if t.letter.to.is_empty() {
         out.push(match kind {
-            Kind::Email => "The “To” field is not filled in.".into(),
-            Kind::Sms => "The “Recipient” field is not filled in.".into(),
+            Kind::Email => "The \"To\" field is not filled in.".into(),
+            Kind::Sms => "The \"Recipient\" field is not filled in.".into(),
         });
     }
     if kind == Kind::Sms && t.letter.body.trim().is_empty() {

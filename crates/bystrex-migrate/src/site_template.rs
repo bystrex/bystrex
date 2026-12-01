@@ -1,4 +1,4 @@
-//! Site template folder of the previous system → Bystrex template folder:
+//! Site template folder of 1C-Bitrix → Bystrex template folder:
 //! `header.php` + `footer.php` → a single
 //! `layout.html`, with the page content as `{% block content %}` between them;
 //! `lang/<language>/header.php` and `footer.php` → `lang/<language>.toml`; styles,
@@ -68,7 +68,7 @@ impl Job<'_> {
     fn site_area(&mut self, path: &Path, rel: &str) -> Result<(), ConvertError> {
         let Some(target) = bystrex_core::areas::rel(rel) else {
             self.report
-                .note(rel, 0, "invalid file name, the area is not moved");
+                .note(rel, 0, "invalid file name, the area is not migrated");
             return Ok(());
         };
         let Some(src) = self.read_text(path, rel)? else {
@@ -90,8 +90,11 @@ impl Job<'_> {
         let valid =
             (1..=8).contains(&lang.len()) && lang.chars().all(|c| c.is_ascii_alphanumeric());
         if !valid {
-            self.report
-                .note(rel, 0, "invalid language name, the phrases are not moved");
+            self.report.note(
+                rel,
+                0,
+                "invalid language name, the phrases are not migrated",
+            );
             return Ok(());
         }
         let Some(src) = self.read_text(path, rel)? else {

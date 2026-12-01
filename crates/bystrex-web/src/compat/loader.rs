@@ -20,7 +20,7 @@ pub struct Loader<'a> {
     sections: HashMap<i64, Option<SectionRow>>,
     chains: HashMap<i64, Vec<SectionRow>>,
     addrs: HashMap<i64, Addr>,
-    /// (reference book, external code) → reference book record.
+    /// (reference table, external code) → reference table record.
     references: HashMap<(String, String), Option<ReferenceItem>>,
 }
 
@@ -88,7 +88,7 @@ impl<'a> Loader<'a> {
         Ok(self.sections.get(&id).and_then(Option::as_ref))
     }
 
-    /// A reference book record by external code.
+    /// A reference table record by external code.
     pub async fn reference_item(
         &mut self,
         reference: &str,

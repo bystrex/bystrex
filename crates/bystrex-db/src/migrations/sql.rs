@@ -102,7 +102,7 @@ ALTER TABLE elements ADD COLUMN updated_at TEXT;
 "#;
 
 /// Users, groups, permissions, admin sessions and the event log.
-/// Group IDs 1 and 2 are as in the previous system: "Administrators" and "All users".
+/// Group IDs 1 and 2 are as in 1C-Bitrix: "Administrators" and "All users".
 pub(super) const V5: &str = r#"
 CREATE TABLE access_groups (
     id          INTEGER PRIMARY KEY,
@@ -179,7 +179,7 @@ CREATE INDEX event_log_at ON event_log(at DESC, id DESC);
 "#;
 
 /// Mail and SMS events: types, templates and the send queue.
-/// Type codes are as in the previous system; template texts are our own.
+/// Type codes are as in 1C-Bitrix; template texts are our own.
 pub(super) const V6: &str = r#"
 CREATE TABLE mail_event_types (
     code        TEXT PRIMARY KEY,

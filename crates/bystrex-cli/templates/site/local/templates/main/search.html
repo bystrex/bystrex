@@ -7,8 +7,8 @@
 </form>
 
 {% if search.typed %}
-<p class="mt-4 text-sm">Showing results for “{{ search.query }}”.
-  <a class="underline" href="{{ search.typed_url }}">Search for “{{ search.typed }}”</a></p>
+<p class="mt-4 text-sm">Showing results for "{{ search.query }}".
+  <a class="underline" href="{{ search.typed_url }}">Search for "{{ search.typed }}"</a></p>
 {% endif %}
 
 {% if search.error %}

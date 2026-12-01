@@ -149,7 +149,7 @@ async fn page_content_is_not_executed() {
     assert!(notes.contains("- [x] `iblock`"), "{notes}");
     assert!(notes.contains("- [ ] `acme.delivery`"), "{notes}");
     assert!(
-        notes.contains("`Sync::push` (/local/php_interface/init.php:7) — move to a plugin, Bystrex event `after:element.save`"),
+        notes.contains("`Sync::push` (/local/php_interface/init.php:7) — port to a plugin, Bystrex event `after:element.save`"),
         "{notes}"
     );
     assert!(notes.contains("- [ ] `acme:promo`"), "{notes}");

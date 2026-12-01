@@ -46,7 +46,7 @@ pub struct PropertyRecord {
 #[derive(Debug, Clone, Default, PartialEq, Deserialize, Serialize)]
 pub struct SectionRecord {
     pub iblock: String,
-    /// ID in the previous system; kept as is, addresses with `#ID#` rely on it.
+    /// ID in 1C-Bitrix; kept as is, addresses with `#ID#` rely on it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
     pub xml_id: String,
@@ -69,7 +69,7 @@ pub struct SectionRecord {
 #[derive(Debug, Clone, Default, PartialEq, Deserialize, Serialize)]
 pub struct ElementRecord {
     pub iblock: String,
-    /// ID in the previous system; kept as is, addresses with `#ID#` rely on it.
+    /// ID in 1C-Bitrix; kept as is, addresses with `#ID#` rely on it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
     pub xml_id: String,
@@ -182,7 +182,7 @@ pub struct DeleteRecord {
     /// Infoblock of the element or section.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub iblock: String,
-    /// Reference book of the record (`entity = "reference_item"`).
+    /// Reference table of the record (`entity = "reference_item"`).
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub reference: String,
     pub xml_id: String,
@@ -226,9 +226,9 @@ pub enum Record {
     Media(MediaRecord),
     /// A file from texts: only a copy in `data/upload/`.
     File(crate::migrate_file::FileRecord),
-    /// Reference book (Highload block): `schema/<code>.auto.toml`.
+    /// Reference table (Highload block): `schema/<code>.auto.toml`.
     Reference(crate::migrate_reference::ReferenceRecord),
-    /// Reference book record.
+    /// Reference table record.
     ReferenceItem(Box<crate::migrate_reference::ReferenceItemRecord>),
     /// Audit of the previous site: the `MIGRATION.md` checklist.
     Audit(crate::migrate_audit::AuditRecord),

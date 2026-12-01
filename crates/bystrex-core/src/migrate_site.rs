@@ -1,9 +1,9 @@
-//! Site migration: `site` records, sites of the previous system (`CSite`) with
+//! Site migration: `site` records, sites of 1C-Bitrix (`CSite`) with
 //! regional settings, become `[[site]]` in `bystrex.toml`.
 //! A site with the same ID is updated: name, folder, domains, sort, email
 //! address, language, date formats, first day of the week, text direction. The address
 //! (`base_url`), time zone and templates set on the new site stay.
-//! The previous system's default site takes the place of the default site
+//! 1C-Bitrix's default site takes the place of the default site
 //! created by `bystrex init`, unless another record refers to it.
 //!
 //! Records are untrusted: the resulting list passes the same checks as
@@ -83,7 +83,7 @@ fn text(value: Option<&String>) -> Option<String> {
         .filter(|v| !v.is_empty() && v.len() <= MAX_TEXT && !v.chars().any(char::is_control))
 }
 
-/// A domain without scheme and path: Latin letters, digits, `-`, `.`, `*.` at the start.
+/// A domain without scheme and path: ASCII letters, digits, `-`, `.`, `*.` at the start.
 fn domain(value: &str) -> Option<String> {
     let d = value.trim().to_ascii_lowercase();
     let body = d.strip_prefix("*.").unwrap_or(&d);
@@ -187,7 +187,7 @@ pub fn write(root: &Path, records: Vec<SiteRecord>) -> Written {
     if !problems.is_empty() {
         out.notes.clear();
         out.errors
-            .push(format!("sites not moved: {}", problems.join("; ")));
+            .push(format!("sites not migrated: {}", problems.join("; ")));
         return out;
     }
     let saved = file::replace(&current, &list)

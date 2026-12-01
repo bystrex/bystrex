@@ -14,7 +14,7 @@ use crate::see_other;
 use crate::urls;
 use crate::view::{Cell, Column, Field, FormView, Link, ListView, Row, RowAction, Tab};
 
-/// The section's permission module, as in the previous system.
+/// The section's permission module, as in 1C-Bitrix.
 pub(crate) const MODULE: &str = "currency";
 
 pub(crate) fn list_url() -> String {
@@ -192,7 +192,7 @@ fn view(
                 Field::new("text", "CURRENCY", "Code")
                     .value(&input.code)
                     .required(true)
-                    .hint("Three Latin letters per ISO 4217: USD, EUR, CNY"),
+                    .hint("A three-letter ISO 4217 code: USD, EUR, CNY"),
             );
             main.push(
                 Field::new("text", "DIGITS", "Digits in minor units")
@@ -217,12 +217,12 @@ fn view(
         Field::new("text", "FORMAT_STRING", "Template")
             .value(opt(&input.template))
             .hint(format!(
-                "# is the number position; empty means “{}”",
+                "# is the number position; empty means \"{}\"",
                 defaults.template
             )),
         Field::new("text", "DEC_POINT", "Decimal separator")
             .value(opt(&input.dec_point))
-            .hint(format!("Empty means “{}”", defaults.dec_point)),
+            .hint(format!("Empty means \"{}\"", defaults.dec_point)),
         Field::new("text", "THOUSANDS_SEP", "Thousands separator")
             .value(opt(&input.thousands_sep))
             .hint("Empty means the currency default"),

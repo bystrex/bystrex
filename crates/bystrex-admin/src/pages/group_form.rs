@@ -49,14 +49,14 @@ async fn validate(
             .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-');
         if !valid {
             errors.push(
-                "The symbolic ID may contain only Latin letters, digits, “_” and “-”.".into(),
+                "The symbolic ID may contain only ASCII letters, digits, \"_\" and \"-\".".into(),
             );
         } else if groups::list(page.db)
             .await?
             .iter()
             .any(|g| Some(g.id) != id && g.code.as_deref() == Some(code.as_str()))
         {
-            errors.push(format!("A group with ID “{code}” already exists."));
+            errors.push(format!("A group with ID \"{code}\" already exists."));
         }
     }
     Ok(errors)
@@ -112,7 +112,7 @@ fn view(
     }
     FormView {
         title: match id {
-            Some(_) => format!("Group “{}”", input.name),
+            Some(_) => format!("Group \"{}\"", input.name),
             None => "New group".into(),
         },
         tabs: vec![

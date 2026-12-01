@@ -23,11 +23,11 @@ pub(crate) fn own_file(file: &str) -> bool {
 async fn delete(page: &Page<'_>, code: &str) -> Result<Vec<String>, AdminError> {
     let project = &page.site.project;
     let Some(schema) = project.iblock(code) else {
-        return Ok(vec![format!("Infoblock “{code}” not found.")]);
+        return Ok(vec![format!("Infoblock \"{code}\" not found.")]);
     };
     if !own_file(&schema.file) {
         return Ok(vec![format!(
-            "Infoblock “{code}” is described in module {}: delete or disable the module.",
+            "Infoblock \"{code}\" is described in module {}: delete or disable the module.",
             schema.file
         )]);
     }
@@ -146,7 +146,7 @@ pub(crate) async fn show(page: &Page<'_>) -> Result<Response, AdminError> {
         );
     }
     let view = ListView {
-        title: format!("Information blocks of type “{}”", kind.name),
+        title: format!("Information blocks of type \"{}\"", kind.name),
         buttons,
         filter: vec![
             Field::new("text", "find_name", "Name").value(page.req.query.text("find_name"))

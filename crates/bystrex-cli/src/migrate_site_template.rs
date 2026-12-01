@@ -30,14 +30,14 @@ pub fn convert(
         .to_string();
     if name == layout::DEFAULT_COMPONENT_TEMPLATE {
         let line = format!(
-            "{shown}: {name} holds shared component templates, the header and footer are not moved — \
-             move them by hand if it was a site template"
+            "{shown}: {name} holds shared component templates, the header and footer are not migrated — \
+             port them by hand if it was a site template"
         );
         return (line, None);
     }
     if !is_template_name(name) {
         return (
-            format!("{shown}: invalid template name, move it by hand"),
+            format!("{shown}: invalid template name, port it by hand"),
             None,
         );
     }
@@ -53,7 +53,7 @@ pub fn convert(
     };
     let mut report = match bystrex_migrate::merge_site_template(source, &target, &replace) {
         Ok(report) => report,
-        Err(error) => return (format!("{shown}: not moved — {error}"), None),
+        Err(error) => return (format!("{shown}: not migrated — {error}"), None),
     };
     let base = Project::load(root)
         .map(|p| p.config.site().template().to_owned())
@@ -104,7 +104,7 @@ pub fn shared_area(root: &Path, rel: &Path) -> String {
         .join(layout::DEFAULT_COMPONENT_TEMPLATE);
     let inner = rel.strip_prefix(&prefix).ok().and_then(Path::to_str);
     let Some(file) = inner.and_then(bystrex_core::areas::rel) else {
-        return format!("{shown}: invalid file name, the area is not moved");
+        return format!("{shown}: invalid file name, the area is not migrated");
     };
     let target_rel = format!(
         "{}/{file}",
@@ -120,7 +120,7 @@ pub fn shared_area(root: &Path, rel: &Path) -> String {
     };
     let done = match bystrex_migrate::page(&src) {
         Ok(done) => done,
-        Err(error) => return format!("{shown}: not moved — {}", error.message),
+        Err(error) => return format!("{shown}: not migrated — {}", error.message),
     };
     let written = target
         .parent()
@@ -205,7 +205,7 @@ pub fn run_dir(
                 .context("could not get the template name from the path")?;
             let (line, report) = convert(dir, source, name);
             println!("{line}");
-            report.context("the site template is not moved")?
+            report.context("the site template is not migrated")?
         }
     };
     for (file, note) in &report.notes {

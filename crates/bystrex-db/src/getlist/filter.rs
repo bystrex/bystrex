@@ -137,7 +137,7 @@ fn items<'a>(key: &str, value: &'a Value) -> Result<Option<Vec<&'a Value>>, DbEr
         Value::Array(list) => {
             if list.iter().any(|v| v.is_array() || v.is_object()) {
                 return Err(DbError::InvalidArgument(format!(
-                    "filter: value “{key}” is a nested list"
+                    "filter: value \"{key}\" is a nested list"
                 )));
             }
             list.iter().collect()

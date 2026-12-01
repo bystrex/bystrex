@@ -44,7 +44,7 @@ async fn element_seo_is_saved_kept_and_cleared() {
 
     let evil = "Results \"><script>alert(1)</script>";
     let body = format!(
-        "ACTIVE=Y&NAME={}&CODE=itogi-goda&{}&save=Y",
+        "ACTIVE=Y&NAME={}&CODE=year-in-review&{}&save=Y",
         enc("Year in review"),
         seo(
             &format!("  {evil}  "),
@@ -92,7 +92,7 @@ async fn element_seo_is_saved_kept_and_cleared() {
     // Empty fields go back to the infoblock template.
     client.get(EDIT).await;
     let body = format!(
-        "ACTIVE=Y&NAME={}&CODE=itogi-goda&{}&save=Y",
+        "ACTIVE=Y&NAME={}&CODE=year-in-review&{}&save=Y",
         enc("Year in review"),
         seo(" ", "", "", "")
     );

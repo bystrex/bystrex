@@ -74,22 +74,22 @@ async fn renamed_product_gets_new_code_and_site_codes_are_not_taken() {
     // code prefix does not change the code.
     run(
         &db,
-        vec![element("t-1", "Screwdriver", "shurupovert")],
+        vec![element("t-1", "Screwdriver", "screwdriver")],
         EXCHANGE,
     )
     .await;
-    assert_eq!(code(&db, "t-1").await, "shurupovert");
-    run(&db, vec![element("t-1", "Screw", "shurup")], EXCHANGE).await;
-    assert_eq!(code(&db, "t-1").await, "shurupovert");
+    assert_eq!(code(&db, "t-1").await, "screwdriver");
+    run(&db, vec![element("t-1", "Screw", "screw")], EXCHANGE).await;
+    assert_eq!(code(&db, "t-1").await, "screwdriver");
 
     // Outside exchange mode the record's code is taken as is.
     run(
         &db,
-        vec![element("t-1", "Screw", "shurup")],
+        vec![element("t-1", "Screw", "screw")],
         Options::default(),
     )
     .await;
-    assert_eq!(code(&db, "t-1").await, "shurup");
+    assert_eq!(code(&db, "t-1").await, "screw");
 }
 
 #[tokio::test]

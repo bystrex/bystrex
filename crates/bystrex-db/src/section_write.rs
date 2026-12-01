@@ -39,7 +39,7 @@ pub async fn subtree(db: &Db, id: i64) -> Result<Vec<i64>, DbError> {
 async fn check(db: &Db, id: Option<i64>, input: &SectionInput) -> Result<Vec<String>, DbError> {
     let mut errors = Vec::new();
     if input.name.trim().is_empty() {
-        errors.push("The “Name” field is not filled in.".to_owned());
+        errors.push("The \"Name\" field is not filled in.".to_owned());
     }
     if let Some(parent) = input.parent_id {
         let iblock: Option<i64> =
@@ -68,7 +68,7 @@ async fn check(db: &Db, id: Option<i64>, input: &SectionInput) -> Result<Vec<Str
         .await?;
         if taken {
             errors.push(format!(
-                "A section with external code “{xml_id}” already exists."
+                "A section with external code \"{xml_id}\" already exists."
             ));
         }
     }

@@ -80,7 +80,7 @@ async fn now(db: &Db, given: Option<&str>) -> Result<i64, DbError> {
         }
     };
     value::stored_date(&text)
-        .ok_or_else(|| DbError::InvalidArgument(format!("date “{text}” not recognized")))
+        .ok_or_else(|| DbError::InvalidArgument(format!("date \"{text}\" not recognized")))
 }
 
 /// Element query.

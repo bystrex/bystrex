@@ -42,12 +42,12 @@ impl SchemaFile {
     }
 }
 
-/// Manual schema file of an infoblock or reference book.
+/// Manual schema file of an infoblock or reference table.
 pub fn manual_path(root: &std::path::Path, code: &str) -> std::path::PathBuf {
     root.join("schema").join(format!("{code}.toml"))
 }
 
-/// File name → (infoblock or reference book code, whether it is an `.auto` file).
+/// File name → (infoblock or reference table code, whether it is an `.auto` file).
 pub fn split_name(file_name: &str) -> Option<(&str, bool)> {
     let stem = file_name.strip_suffix(".toml")?;
     Some(match stem.strip_suffix(".auto") {

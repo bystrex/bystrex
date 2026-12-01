@@ -91,7 +91,7 @@ pub fn new(root: &Path, id: &str, name: Option<&str>) -> anyhow::Result<ExitCode
     require_project(root)?;
     if !package::valid_id(id) {
         bail!(
-            "module id \"{id}\" — expected vendor.module: lowercase Latin letters, digits, \"_\""
+            "module id \"{id}\" — expected vendor.module: lowercase ASCII letters, digits, \"_\""
         );
     }
     let dir = root.join(MODULES).join(id);

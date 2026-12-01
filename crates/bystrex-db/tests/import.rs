@@ -86,7 +86,7 @@ async fn imports_fixture_and_builds_urls() {
     assert_eq!(report.pages.len(), 2);
 
     let news = iblocks::by_code(&db, "news").await.unwrap().unwrap();
-    let element = elements::by_url(&db, "/news/company/2026/otkrytie-novogo-ofisa/")
+    let element = elements::by_url(&db, "/news/company/2026/new-office-opening/")
         .await
         .unwrap()
         .unwrap();
@@ -114,13 +114,13 @@ async fn imports_fixture_and_builds_urls() {
         2
     );
     assert_eq!(elements::count(&db, news.id, None).await.unwrap(), 3);
-    assert!(elements::by_url(&db, "/news/chernovik/")
+    assert!(elements::by_url(&db, "/news/draft/")
         .await
         .unwrap()
         .is_none());
 
     // An element without a section: no double slash in the address.
-    let service = elements::by_url(&db, "/services/audit-sayta/")
+    let service = elements::by_url(&db, "/services/site-audit/")
         .await
         .unwrap();
     assert!(service.is_some());
@@ -172,7 +172,7 @@ async fn resolves_legacy_paths_and_redirects() {
         .await
         .unwrap()
         .unwrap();
-    assert_eq!(element.code, "otkrytie-novogo-ofisa");
+    assert_eq!(element.code, "new-office-opening");
 
     let target = paths::resolve_legacy(&db, "/новости/компания/")
         .await
@@ -211,7 +211,7 @@ async fn changed_mask_rebuilds_urls() {
         .find(|h| h.code == "services")
         .unwrap()
         .clone();
-    header.url_element = Some("#SITE_DIR#/uslugi/#ELEMENT_ID#/".to_owned());
+    header.url_element = Some("#SITE_DIR#/services/#ELEMENT_ID#/".to_owned());
     let schema = IblockSchema {
         header,
         properties: Vec::new(),
@@ -222,14 +222,14 @@ async fn changed_mask_rebuilds_urls() {
         .await
         .unwrap();
 
-    assert!(elements::by_url(&db, "/services/audit-sayta/")
+    assert!(elements::by_url(&db, "/services/site-audit/")
         .await
         .unwrap()
         .is_none());
     let row = sqlx_free_lookup(&db).await;
     assert_eq!(
         row.url.as_deref(),
-        Some(format!("/site/uslugi/{}/", row.id).as_str())
+        Some(format!("/site/services/{}/", row.id).as_str())
     );
 }
 
@@ -263,7 +263,7 @@ async fn keeps_legacy_ids() {
     assert_eq!(news.id, 3);
     let services = iblocks::by_code(&db, "services").await.unwrap().unwrap();
     assert_eq!(services.id, 7);
-    let opening = elements::by_url(&db, "/news/company/2026/otkrytie-novogo-ofisa/")
+    let opening = elements::by_url(&db, "/news/company/2026/new-office-opening/")
         .await
         .unwrap()
         .unwrap();
@@ -316,7 +316,7 @@ async fn reports_legacy_id_conflicts() {
         // The ID is taken by another record.
         json!({"iblock": "news", "id": 102, "xml_id": "other", "code": "x", "name": "X"}),
         // The record is already in the database under another ID.
-        json!({"iblock": "news", "id": 999, "xml_id": "e-2", "code": "itogi-goda", "name": "Results"}),
+        json!({"iblock": "news", "id": 999, "xml_id": "e-2", "code": "year-in-review", "name": "Results"}),
     ]
     .map(|v| Ok(Record::Element(serde_json::from_value(v).unwrap())));
     let report = import::run(&db, records.into_iter()).await.unwrap();
@@ -325,7 +325,7 @@ async fn reports_legacy_id_conflicts() {
     assert!(report.errors[1].contains("85"), "{:?}", report.errors);
     assert_eq!(
         elements::by_id(&db, 102).await.unwrap().unwrap().code,
-        "otkrytie-novogo-ofisa"
+        "new-office-opening"
     );
 }
 

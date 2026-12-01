@@ -1,7 +1,7 @@
 //! Currency codes in 1C files: `руб`, `RUB`, `643` are the same currency.
 
 /// ISO 4217 letter code for a currency designation from CommerceML. An unknown
-/// three-Latin-letter designation is accepted as a code; anything else gives `None`.
+/// three-letter ASCII designation is accepted as a code; anything else gives `None`.
 pub fn iso(raw: &str) -> Option<String> {
     let s = raw.trim().trim_end_matches('.').to_lowercase();
     let code = match s.as_str() {

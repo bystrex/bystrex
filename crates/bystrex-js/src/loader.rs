@@ -91,8 +91,8 @@ pub fn load_components(
             };
             if own_component(&name).is_none() {
                 errors.push(fail(format!(
-                    "component name {name}: the namespace is lowercase Latin letters, \
-                     digits and “_”, not bx and not bitrix; the name is Latin letters, digits, “_”, “-”, “.”"
+                    "component name {name}: the namespace is lowercase ASCII letters, \
+                     digits and \"_\", not bx and not bitrix; the name is ASCII letters, digits, \"_\", \"-\", \".\""
                 )));
                 continue;
             }

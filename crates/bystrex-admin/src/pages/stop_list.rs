@@ -167,7 +167,7 @@ pub(crate) async fn edit(page: &Page<'_>) -> Result<Response, AdminError> {
         .zip(bystrex_core::security::IpNet::parse(&input.net));
     if input.active && own.is_some_and(|(ip, net)| net.contains(ip)) && !form.flag("CONFIRM_SELF") {
         let mut errors = vec![format!(
-            "The rule will block you too: your address is {}. Check “Block my address too” if this is intended.",
+            "The rule will block you too: your address is {}. Check \"Block my address too\" if this is intended.",
             page.req.client.map(|ip| ip.to_string()).unwrap_or_default()
         )];
         errors.dedup();

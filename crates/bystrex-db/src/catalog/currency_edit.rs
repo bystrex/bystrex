@@ -65,7 +65,7 @@ pub async fn save(
 ) -> Result<Result<(), Vec<String>>, DbError> {
     let mut errors = Vec::new();
     if !valid_code(&input.code) {
-        errors.push("The currency code is 1 to 3 Latin letters, for example USD".to_owned());
+        errors.push("The currency code is 1 to 3 ASCII letters, for example USD".to_owned());
     }
     let existing = get(db, &input.code).await?;
     match (&existing, create) {

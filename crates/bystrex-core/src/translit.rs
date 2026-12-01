@@ -1,4 +1,4 @@
-//! Cyrillic transliteration the same way the previous system did it:
+//! Cyrillic transliteration the same way 1C-Bitrix did it:
 //! symbolic codes, the 1C exchange and the `translit` SEO function.
 //! The expected behavior is the `translit` cases in `fixtures/compat/seo-cases.json`.
 
@@ -60,7 +60,7 @@ impl<'a> Translit<'a> {
     }
 }
 
-/// Lowercase letter → Latin by the previous system's Russian interface table.
+/// Lowercase letter → Latin by 1C-Bitrix's Russian interface table.
 /// `None` means the letter is not in the table (including `є`, `ў`, `ß`, Greek letters).
 fn map_lower(c: char) -> Option<&'static str> {
     Some(match c {
@@ -184,7 +184,7 @@ fn replacement(text: &str) -> String {
 }
 
 impl CodeSettings {
-    /// Allowed values, normalized as the previous system does; replacements are
+    /// Allowed values, normalized as 1C-Bitrix does; replacements are
     /// only characters safe in an address.
     pub fn normalized(&self) -> Self {
         Self {

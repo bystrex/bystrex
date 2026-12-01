@@ -128,7 +128,7 @@ pub(super) fn tabs(s: &SiteConfig, existing: bool, templates: &[String]) -> (Vec
         Field::new("text", "LID", "ID")
             .value(&s.id)
             .required(true)
-            .hint("lowercase Latin letters and digits, for example s2; cannot be changed later")
+            .hint("lowercase ASCII letters and digits, for example s2; cannot be changed later")
     }];
     let languages = LANGUAGES
         .iter()

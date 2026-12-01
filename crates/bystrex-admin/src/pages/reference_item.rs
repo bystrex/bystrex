@@ -1,4 +1,4 @@
-//! A reference book record (`highloadblock_row_edit.php`): external code, name,
+//! A reference table record (`highloadblock_row_edit.php`): external code, name,
 //! sort and `UF_*` fields from `schema/<code>.toml`. Values are checked by
 //! field type; a file comes from the media library.
 
@@ -93,7 +93,7 @@ async fn typed(
         PropertyType::Bool => match raw {
             "Y" => Ok(json!(true)),
             "N" => Ok(json!(false)),
-            _ => bad("expected “Yes” or “No”"),
+            _ => bad("expected \"Yes\" or \"No\""),
         },
         PropertyType::Number => match raw.replace(',', ".").parse::<f64>() {
             Ok(n) if n.is_finite() && n.fract() == 0.0 && n.abs() < 9e15 => Ok(json!(n as i64)),

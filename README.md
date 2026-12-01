@@ -23,8 +23,9 @@ No PHP, no external database, no Redis, no separate search server. Docker is opt
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-555" alt="MIT license"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-22C55E" alt="PRs welcome"></a>
   <br>
-  <a href="https://github.com/bystrex/bystrex/stargazers"><img src="https://img.shields.io/github/stars/bystrex/bystrex?style=flat&color=C60C30" alt="GitHub stars"></a>
-  <a href="https://github.com/bystrex/bystrex/issues"><img src="https://img.shields.io/github/issues/bystrex/bystrex" alt="Open issues"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/bystrex/bystrex"><img src="https://api.scorecard.dev/projects/github.com/bystrex/bystrex/badge" alt="OpenSSF Scorecard"></a>
+  <a href="https://github.com/bystrex/bystrex/actions/workflows/codeql.yml"><img src="https://github.com/bystrex/bystrex/actions/workflows/codeql.yml/badge.svg" alt="CodeQL"></a>
+  <img src="https://img.shields.io/badge/MSRV-1.94-CE422B?logo=rust&logoColor=white" alt="Minimum supported Rust version: 1.94">
   <a href="https://github.com/bystrex/bystrex/commits/main"><img src="https://img.shields.io/github/last-commit/bystrex/bystrex" alt="Last commit"></a>
 </p>
 
@@ -74,7 +75,7 @@ Bystrex is an open-source (MIT) content management system written in Rust, compa
 | News, company blog, knowledge base | Core: content blocks, sections, search |
 | Product catalog without a cart | Core: content blocks, faceted filter |
 
-It is designed for sites migrating from 1C-Bitrix: page URLs and SEO metadata keep working after the move, and so does the 1C exchange endpoint.
+It is designed for sites migrating from 1C-Bitrix: page URLs and SEO metadata keep working after the migration, and so does the 1C exchange endpoint.
 
 ## Why Rust, and why it is fast
 
@@ -129,11 +130,9 @@ Security is the top priority of Bystrex. Sites on PHP CMSs are most often broken
 | Scripts on a third-party CDN get replaced | The starter site and the admin panel load no scripts from third-party CDNs: the files are embedded in the binary |
 | Many services to keep patched: PHP, web server, database, cache, search | One binary. Fewer parts, fewer vulnerabilities to patch in time |
 
-These paths are common to PHP CMSs, 1C-Bitrix included. There they are closed by server configuration and the "Proactive protection" module: an attack filter, an intrusion log and activity control. Bystrex has counterparts of these tools too — an IP stop list, an intrusion log, rate limits — but the main bet is that an attack has nothing to hold on to.
+These paths are common to PHP CMSs, 1C-Bitrix included. There they are closed by server configuration and the "Proactive protection" module: an attack filter, an intrusion log and activity control. Bystrex has equivalents of these tools too — an IP stop list, an intrusion log, rate limits — but the main bet is that an attack has nothing to hold on to.
 
 **Deployment.** Docker is optional, but a [distroless](deploy/Dockerfile) image is ready: a static binary only, no shell and no package manager, an unprivileged user and a read-only root filesystem. Without a container, use the [systemd unit](deploy/bystrex.service) with sandboxing.
-
-**Isn't the database inside the site process a risk?** In a PHP CMS the site code holds the database password and full access anyway, so a compromised site already means a compromised database. A separate database server does not prevent that; it adds a network port and a password that can be stolen. What protects data is making sure the site cannot be made to run foreign code — and offsite, encrypted backups (`bystrex backup` works on a live site).
 
 **Supply chain.** Every change passes the tests, clippy with no warnings, a build on the minimum supported Rust and a [cargo-deny](deny.toml) dependency check: known vulnerabilities from the RustSec database, permissive licenses only, crates.io only. CodeQL scans the code and OpenSSF Scorecard rates the development practices. Dependency updates are proposed no sooner than two weeks after release. Workflows pin GitHub Actions by commit hash, not by tag. Release files are built in GitHub Actions from the tagged commit and carry a signed build provenance attestation: `gh attestation verify <file> -R bystrex/bystrex`.
 
@@ -160,7 +159,7 @@ A disabled module adds no tables, routes or admin screens.
 
 ## Compatibility with 1C-Bitrix
 
-Bystrex is a CMS compatible with 1C-Bitrix Site Manager. Compatibility is external: protocols, URLs, data formats and familiar concepts. 1C-Bitrix PHP code does not run; templates and custom code are converted by a converter and an AI agent.
+Bystrex is a CMS compatible with 1C-Bitrix Site Manager. Compatibility is external: protocols, URLs, data formats and familiar concepts. 1C-Bitrix PHP code does not run: templates are converted by `bystrex migrate`, and custom code is ported to JavaScript plugins with the help of an AI agent.
 
 | What | How |
 |---|---|
@@ -172,9 +171,9 @@ Bystrex is a CMS compatible with 1C-Bitrix Site Manager. Compatibility is extern
 | Data | Import of content blocks, sections, items and redirects from an open format |
 | Settings | Content block settings, component parameters on pages, groups and permissions, module settings carry over and show up in the same admin places |
 | Templates | Templates get data shaped like `$arResult` and `$arParams`; `bystrex migrate template` converts `template.php` to Jinja |
-| Custom code | An event mapping table and the familiar query filter syntax for moving logic from `init.php` into plugins; the same names in JS — `AddEventHandler`, `CIBlockElement::GetList` |
+| Custom code | An event mapping table and the familiar query filter syntax for porting logic from `init.php` into plugins; the same names in JS — `AddEventHandler`, `CIBlockElement::GetList` |
 
-### 1C-Bitrix modules and their Bystrex counterparts
+### 1C-Bitrix modules and their Bystrex equivalents
 
 | 1C-Bitrix Site Manager module | In Bystrex |
 |---|---|
@@ -196,8 +195,8 @@ Bystrex is a CMS compatible with 1C-Bitrix Site Manager. Compatibility is extern
 2. `bystrex import` recreates the same content blocks, properties, sections and items.
 3. Pages open at their existing URLs; a 301 redirect map covers the ones that changed.
 4. 1C keeps exchanging with the same endpoint — no changes to the exchange settings in 1C.
-5. Content block settings, groups, permissions and component parameters on pages move along with the data.
-6. `bystrex migrate template` converts component and site templates to Jinja, and logic from `init.php` moves into JavaScript plugins; whatever was not converted automatically is collected in a `MIGRATION.md` checklist with ready-made tasks for an AI agent.
+5. Content block settings, groups, permissions and component parameters on pages are migrated along with the data.
+6. `bystrex migrate template` converts component and site templates to Jinja, and logic from `init.php` is ported to JavaScript plugins; whatever was not converted automatically is collected in a `MIGRATION.md` checklist with ready-made tasks for an AI agent.
 
 ## What a site looks like
 
@@ -274,7 +273,7 @@ No. Rust stays inside the binary. You change only TOML, HTML and JavaScript, wit
 The same concepts, the same page URLs, the same 1C exchange, and data migration. Compatibility is external: 1C-Bitrix PHP code does not run in Bystrex.
 
 **Will 1C-Bitrix Marketplace modules and templates work?**
-No. They are written in PHP and tied to another core. Custom logic moves to plugins.
+No. They are written in PHP for a different core. Custom logic is ported to JavaScript plugins.
 
 **How is this different from a headless CMS?**
 Bystrex renders pages itself and contains the whole site: content, search, forms, catalog. A JSON API is available, but a separate front end is optional.
@@ -284,7 +283,7 @@ No. The core is a general-purpose CMS: a company site, a portal or an article ca
 
 ## Contributing
 
-Own implementation: public API names and behaviour match Bitrix so Bitrix developers feel at home. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Bystrex is an independent implementation. Public API names and behavior match 1C-Bitrix, so Bitrix developers feel at home. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the issues labeled [good first issue](https://github.com/bystrex/bystrex/labels/good%20first%20issue).
 
 ## License
 

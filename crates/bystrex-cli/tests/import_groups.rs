@@ -126,7 +126,7 @@ async fn groups_keep_ids_and_rights() {
     );
     assert!(checklist.contains("`IsInGroup(3)`"), "{checklist}");
     assert!(
-        checklist.contains("“All users”: right `W` on module `iblock`"),
+        checklist.contains("\"All users\": right `W` on module `iblock`"),
         "{checklist}"
     );
     assert!(
@@ -145,14 +145,14 @@ async fn groups_keep_ids_and_rights() {
     assert_eq!(
         on_news,
         [(5, "W".to_owned()), (editors.id, "R".to_owned())],
-        "administrators get no record, “All” without W, foreign keys dropped"
+        "administrators get no record, \"All\" without W, foreign keys dropped"
     );
     for line in [
-        "infoblock `news`: right `AU` not moved",
-        "right `2:W` not moved — above read",
-        "right `9:R` not moved — the group is not moved",
-        "right `x:R` not moved — invalid record",
-        "right `6:<>` not moved",
+        "infoblock `news`: right `AU` not migrated",
+        "right `2:W` not migrated — above read",
+        "right `9:R` not migrated — the group is not migrated",
+        "right `x:R` not migrated — invalid record",
+        "right `6:<>` not migrated",
     ] {
         assert!(checklist.contains(line), "{line}\n{checklist}");
     }

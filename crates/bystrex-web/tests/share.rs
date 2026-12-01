@@ -8,16 +8,17 @@ use axum::http::StatusCode;
 use bystrex_web::Mode;
 use common::{get, TestSite};
 
-const DETAIL: &str = "{{ block(\"bx:news.detail\", IBLOCK_ID=\"news\", ELEMENT_CODE=\"itogi-goda\"";
+const DETAIL: &str =
+    "{{ block(\"bx:news.detail\", IBLOCK_ID=\"news\", ELEMENT_CODE=\"year-in-review\"";
 
 async fn page(args: &str) -> String {
     let site = TestSite::new().await;
     site.write(
-        "pages/kartochka.html",
+        "pages/card.html",
         &format!("---\ntitle: Card\n---\n{DETAIL}{args}) }}}}"),
     );
     let state = site.state(Mode::Dev).await;
-    let page = get(&state, "/kartochka/").await;
+    let page = get(&state, "/card/").await;
     assert_eq!(page.status, StatusCode::OK, "{args}: {}", page.body);
     page.body
 }

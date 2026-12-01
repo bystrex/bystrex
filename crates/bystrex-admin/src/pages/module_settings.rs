@@ -63,7 +63,7 @@ fn form(
         .map(|o| field(o, values.get(&o.code).map_or("", String::as_str)))
         .collect();
     FormView {
-        title: format!("Module settings “{}”", package.manifest.module.name),
+        title: format!("Module settings \"{}\"", package.manifest.module.name),
         tabs: vec![Tab::new("edit1", "Settings", fields)],
         errors,
         notice: (page.req.query.get("saved") == Some("Y")).then(|| "Changes saved.".into()),
@@ -92,12 +92,15 @@ fn collect(
             value = saved.get(&o.code).cloned().unwrap_or_default();
         }
         if o.required && value.trim().is_empty() {
-            errors.push(format!("The “{}” field is not filled in.", o.name));
+            errors.push(format!("The \"{}\" field is not filled in.", o.name));
         } else if o.kind == OptionType::Number && !value.is_empty() && value.parse::<f64>().is_err()
         {
-            errors.push(format!("The “{}” field must be a number.", o.name));
+            errors.push(format!("The \"{}\" field must be a number.", o.name));
         } else if o.kind == OptionType::Enum && !value.is_empty() && !o.values.contains(&value) {
-            errors.push(format!("Field “{}”: there is no option “{value}”.", o.name));
+            errors.push(format!(
+                "Field \"{}\": there is no option \"{value}\".",
+                o.name
+            ));
         }
         values.insert(o.code.clone(), value);
     }

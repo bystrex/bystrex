@@ -1,4 +1,4 @@
-//! Strings in the previous system's form: selective
+//! Strings in 1C-Bitrix's form: selective
 //! and standard escaping, "text → HTML", counter plural forms,
 //! the edit area identifier.
 

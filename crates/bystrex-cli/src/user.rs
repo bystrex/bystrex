@@ -41,7 +41,9 @@ pub async fn add(root: &Path, login: &str, email: &str, admin: bool) -> anyhow::
     }
     let db = open(root).await?;
     if users::login_taken(&db, login, None).await? {
-        bail!("user “{login}” already exists; to change the password: bystrex user passwd {login}");
+        bail!(
+            "user \"{login}\" already exists; to change the password: bystrex user passwd {login}"
+        );
     }
     let password = read_password()?;
     let hash = auth::hash_password_async(password)
@@ -66,7 +68,7 @@ pub async fn add(root: &Path, login: &str, email: &str, admin: bool) -> anyhow::
     println!(
         "User {login} added (ID {id}){}. Sign in: /bitrix/admin/",
         if admin {
-            ", group “Administrators”"
+            ", group \"Administrators\""
         } else {
             ""
         }
@@ -77,7 +79,7 @@ pub async fn add(root: &Path, login: &str, email: &str, admin: bool) -> anyhow::
 pub async fn passwd(root: &Path, login: &str) -> anyhow::Result<ExitCode> {
     let db = open(root).await?;
     let Some(found) = users::credentials(&db, login).await? else {
-        bail!("no user “{login}”");
+        bail!("no user \"{login}\"");
     };
     let user = users::by_id(&db, found.id)
         .await?

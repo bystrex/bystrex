@@ -223,11 +223,11 @@ pub fn render(project: &Project) -> String {
         out.push_str("}\n");
     }
     out.push_str(
-        "\n/** Site events and their context. The Bitrix counterpart is in the comment. */\ninterface BxEvents {\n",
+        "\n/** Site events and their context. The Bitrix equivalent is in the comment. */\ninterface BxEvents {\n",
     );
     for def in EVENTS.iter().filter(|d| enabled(project, d)) {
         let bitrix = if def.bitrix.is_empty() {
-            "Bitrix has no counterpart".to_owned()
+            "Bitrix has no equivalent".to_owned()
         } else {
             def.bitrix.join(", ")
         };

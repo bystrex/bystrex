@@ -37,7 +37,7 @@ fn view(page: &Page<'_>, rel: &str, text: &str, writable: bool, errors: Vec<Stri
         errors.insert(0, "Insufficient permissions for the file.".into());
     }
     FormView {
-        title: format!("Include area “{rel}”"),
+        title: format!("Include area \"{rel}\""),
         tabs: vec![Tab::new("edit1", "Area", main)],
         errors,
         notice: (page.req.query.get("saved") == Some("Y")).then(|| "Changes saved.".into()),

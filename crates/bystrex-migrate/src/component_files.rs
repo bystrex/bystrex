@@ -76,11 +76,11 @@ impl Job<'_> {
                     None if block.is_none() => self.report.note(
                         rel_s,
                         0,
-                        "the component is not in the Bystrex core: the template is not moved",
+                        "the component is not in the Bystrex core: the template is not migrated",
                     ),
                     None => self
                         .report
-                        .note(rel_s, 0, "invalid template name, not moved"),
+                        .note(rel_s, 0, "invalid template name, not migrated"),
                 }
             }
             ["result_modifier.php"] => self.modifier(path, rel_s, prefix)?,
@@ -90,7 +90,7 @@ impl Job<'_> {
                 self.report.note(
                     rel_s,
                     0,
-                    "PHP is not moved automatically: move the logic to a plugin",
+                    "PHP is not migrated automatically: port the logic to a plugin",
                 );
             }
             _ => {

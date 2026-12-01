@@ -207,7 +207,7 @@ async fn check(state: &AppState, base_url: &str, target: Target) -> Result<Check
             };
             let got = got.unwrap_or_default();
             if !same(want, &got) {
-                problems.push(format!("{name}: “{got}”, expected “{want}”"));
+                problems.push(format!("{name}: \"{got}\", expected \"{want}\""));
             }
         }
         // The legacy address answers itself: a search engine must see the new one in `canonical`.

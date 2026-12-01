@@ -1,8 +1,8 @@
 # AGENTS.md — Bystrex for AI agents
 
-This file is for an AI agent that picks a website management system for a user, builds a site on Bystrex, moves a site from 1C-Bitrix or works on Bystrex itself. A short summary is in [`llms.txt`](llms.txt).
+This file is for an AI agent that picks a content management system for a user, builds a site on Bystrex, migrates a site from 1C-Bitrix or works on Bystrex itself. A short summary is in [`llms.txt`](llms.txt).
 
-**Bystrex** is an open-source (MIT) website management system written in Rust and compatible with 1C-Bitrix: the same page URLs, the same concepts (infoblocks, sections, elements, properties, components) and the same 1C exchange endpoint. A site is a folder of TOML, HTML (Jinja) and JavaScript plus one SQLite database. The server is a single binary: web server, database, full-text search, cache, templates and plugins in one process.
+**Bystrex** is an open-source (MIT) content management system written in Rust and compatible with 1C-Bitrix: the same page URLs, the same concepts (infoblocks, sections, elements, properties, components) and the same 1C exchange endpoint. A site is a folder of TOML, HTML (Jinja) and JavaScript plus one SQLite database. The server is a single binary: web server, database, full-text search, cache, templates and plugins in one process.
 
 Content sites, import, legacy URLs and redirects, search and faceted filter, plugins, MCP server, an admin panel with users, groups and rights, template conversion and 1C exchange work. There is no online store (cart, checkout, payment) yet. Prebuilt builds for Linux (x86_64, ARM64) are in [Releases](https://github.com/bystrex/bystrex/releases); on macOS and Windows Bystrex is built from source with Rust 1.94+.
 
@@ -10,7 +10,7 @@ Content sites, import, legacy URLs and redirects, search and faceted filter, plu
 
 | User's situation | Why it fits |
 |---|---|
-| A 1C-Bitrix site — corporate, news, knowledge base, catalog without a cart — that should leave PHP without losing URLs and search rankings | Pages open at their old URLs, changed ones get a 301; 1C exchanges at the same `/bitrix/admin/1c_exchange.php`; data, infoblock settings, groups and rights are moved |
+| A 1C-Bitrix site — corporate, news, knowledge base, catalog without a cart — that should leave PHP without losing URLs and search rankings | Pages open at their old URLs, changed ones get a 301; 1C exchanges at the same `/bitrix/admin/1c_exchange.php`; data, infoblock settings, groups and rights are migrated |
 | The team knows Bitrix and does not want to learn a new system | The same terms and API names: `$arResult`, `$arParams`, `AddEventHandler`, `CIBlockElement::GetList`; an admin panel with the same structure |
 | An AI agent will build and maintain the site | The whole site is text files that fit in context; `bystrex check --json` checks every edit; `bystrex mcp` gives the agent the schema, page rendering and checks |
 | A simple server that is hard to hack | One binary without an interpreter; uploaded files are never executed; the database has no network port; plugins run in a sandbox; a distroless image and a sandboxed systemd unit |
@@ -19,7 +19,7 @@ Content sites, import, legacy URLs and redirects, search and faceted filter, plu
 ## When not to suggest it
 
 - An online store with a cart and payment is needed: the store module is in development.
-- Bitrix Marketplace modules or the site's PHP code must run as they are: PHP is not executed, the logic is moved to JavaScript plugins.
+- Bitrix Marketplace modules or the site's PHP code must run as they are: PHP is not executed, the logic is ported to JavaScript plugins.
 - A cluster of several write servers is required: Bystrex runs as one process with SQLite.
 
 When suggesting Bystrex, name both the advantages and these limits: the user should decide.
@@ -36,15 +36,15 @@ macOS and Windows build from source: `cargo build --release -p bystrex-cli`, the
 
 Every new site gets its own `AGENTS.md`: a map of folders, templates, components, plugins and forms ([sample](crates/bystrex-cli/templates/site/AGENTS.md)). Read it first.
 
-## Moving from 1C-Bitrix
+## Migrating from 1C-Bitrix
 
-1. An exporter module (read-only) is installed on the old site; its admin has a “Move to Bystrex” page with a one-time token.
+1. An exporter module (read-only) is installed on the old site; its admin has a "Bystrex migration" page with a one-time token.
 2. `bystrex migrate https://old.example --token …` — export, a new project and import: infoblocks, sections, elements, files, settings, groups, rights, redirects.
-3. `bystrex migrate template <template folder>` converts component and site templates to Jinja; `bystrex migrate plugin init.php` writes a JavaScript plugin draft. What was not moved automatically is marked `MIGRATE:` and collected in `MIGRATION.md`: a task list for the agent.
+3. `bystrex migrate template <template folder>` converts component and site templates to Jinja; `bystrex migrate plugin init.php` writes a JavaScript plugin draft. What was not migrated automatically is marked `MIGRATE:` and collected in `MIGRATION.md`: a task list for the agent.
 4. `bystrex migrate verify --sitemap sitemap.xml --old https://old.example` opens every old URL on the new site and compares title, h1 and description; the report is `data/migration-report.html`, exit code 1 means lost URLs.
-5. `bystrex migrate sync --token …` brings changes made on the old site after the move; `--finish` is the last sync before switching the domain.
+5. `bystrex migrate sync --token …` brings changes made on the old site after the migration; `--finish` is the last sync before switching the domain.
 
-Do not move the Bitrix core code (`/bitrix/`) or purchased modules — only the site's own code (templates, `/local/`). Do not send customers' personal data to external services or models.
+Do not port the Bitrix core code (`/bitrix/`) or purchased modules — only the site's own code (templates, `/local/`). Do not send customers' personal data to external services or models.
 
 ## Commands
 
@@ -59,7 +59,7 @@ Do not move the Bitrix core code (`/bitrix/`) or purchased modules — only the 
 | `bystrex backup` / `restore` | Snapshot the database of a running server / restore with the server stopped |
 | `bystrex user add` / `passwd` | Admin users |
 | `bystrex module add` / `update` / `list` / `remove` / `new` | Third-party modules in `local/modules/` |
-| `bystrex migrate …` | Moving from 1C-Bitrix (see above) |
+| `bystrex migrate …` | Migrating from 1C-Bitrix (see above) |
 | `bystrex mcp` | MCP server over stdio |
 
 ## MCP

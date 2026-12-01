@@ -1,4 +1,4 @@
-//! Reference book records (the counterpart of Highload blocks). A reference book is described in
+//! Reference table records (the equivalent of Highload blocks). A reference table is described in
 //! `schema/<code>.toml` (`[reference]`), and records are `reference_items` rows:
 //! external code, name, sort and field values in JSON, like an element's
 //! `props`. An infoblock property with `type = "reference"` stores the external code.
@@ -37,7 +37,7 @@ pub struct ReferenceItem {
     pub name: String,
     pub sort: i64,
     pub props: Map<String, Value>,
-    /// Record ID in the previous system.
+    /// Record ID in 1C-Bitrix.
     pub legacy_id: Option<i64>,
 }
 
@@ -73,7 +73,7 @@ impl From<Row> for ReferenceItem {
 const SELECT: &str =
     "SELECT id, reference, xml_id, name, sort, props, legacy_id FROM reference_items";
 
-/// Reference book records by sort: at most `limit` (up to [`MAX_LIST`]) from `offset`.
+/// Reference table records by sort: at most `limit` (up to [`MAX_LIST`]) from `offset`.
 pub async fn list(
     db: &Db,
     reference: &str,
@@ -90,7 +90,7 @@ pub async fn list(
     Ok(rows.into_iter().map(ReferenceItem::from).collect())
 }
 
-/// Number of records in a reference book.
+/// Number of records in a reference table.
 pub async fn count(db: &Db, reference: &str) -> Result<i64, DbError> {
     Ok(
         sqlx::query_scalar("SELECT COUNT(*) FROM reference_items WHERE reference = ?1")
@@ -211,7 +211,7 @@ pub async fn save(
     Ok(saved.ok_or_else(|| "record not found".to_owned()))
 }
 
-/// Deletes a reference book record; `false` means there is no such record.
+/// Deletes a reference table record; `false` means there is no such record.
 pub async fn delete(db: &Db, reference: &str, id: i64) -> Result<bool, DbError> {
     let done = sqlx::query("DELETE FROM reference_items WHERE id = ?1 AND reference = ?2")
         .bind(id)

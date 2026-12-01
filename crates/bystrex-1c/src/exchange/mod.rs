@@ -110,7 +110,7 @@ const EXTENSIONS: &[&str] = &[
 /// A checked file name in the exchange directory: `import_files/ab/c.jpg`.
 ///
 /// The name arrives already decoded from the URL. The `/tmp/` and
-/// `upload/1c/webdata` prefixes are stripped, `\` becomes `/`. Only Latin letters,
+/// `upload/1c/webdata` prefixes are stripped, `\` becomes `/`. Only ASCII letters,
 /// digits and `._-/` are allowed, with no `..`, hidden files or empty parts, and an
 /// extension from the list. Anything else is `None`: the protocol replies "Unknown command.".
 pub fn filename(raw: &str) -> Option<String> {

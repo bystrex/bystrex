@@ -152,7 +152,7 @@ fn view(
             Field::new("text", "NAME", "Menu type")
                 .value(page.req.form.text("NAME"))
                 .required(true)
-                .hint("Latin letters, digits, _ and -; output in a template: {{ block(\"bx:menu\", name=\"…\") }}"),
+                .hint("ASCII letters, digits, _ and -; output in a template: {{ block(\"bx:menu\", name=\"…\") }}"),
         ),
     }
     fields.push(
@@ -186,8 +186,8 @@ fn view(
     }
     FormView {
         title: match (name, folder) {
-            (Some(name), Some(path)) => format!("Menu “{name}” of folder {path}"),
-            (Some(name), None) => format!("Menu “{name}”"),
+            (Some(name), Some(path)) => format!("Menu \"{name}\" of folder {path}"),
+            (Some(name), None) => format!("Menu \"{name}\""),
             (None, _) => "New menu".into(),
         },
         tabs: vec![Tab::new("edit1", "Menu", fields)],
@@ -244,9 +244,9 @@ pub(crate) async fn show(page: &Page<'_>) -> Result<Response, AdminError> {
     let (rows, mut errors) = rows_from(form);
     if name.is_none() {
         if !menu::is_name(&target) {
-            errors.push("Menu type: Latin letters, digits, _ and -.".into());
+            errors.push("Menu type: ASCII letters, digits, _ and -.".into());
         } else if project.menus.contains_key(&target) {
-            errors.push(format!("Menu “{target}” already exists."));
+            errors.push(format!("Menu \"{target}\" already exists."));
         }
     }
     if errors.is_empty() {

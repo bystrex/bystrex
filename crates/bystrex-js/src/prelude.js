@@ -42,7 +42,7 @@
       // A package admin page: the handler gets the request and returns a list or a form.
       page(name, fn) {
         if (typeof fn !== "function") throw new TypeError("bystrex.admin.page: the handler must be a function");
-        if (!/^[a-z0-9_]+$/.test(String(name))) throw new Error("bystrex.admin.page: the name is lowercase Latin letters, digits, “_”");
+        if (!/^[a-z0-9_]+$/.test(String(name))) throw new Error("bystrex.admin.page: the name must be lowercase ASCII letters, digits or _");
         pages[name] = fn;
       },
     }),

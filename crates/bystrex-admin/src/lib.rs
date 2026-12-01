@@ -1,5 +1,5 @@
 //! The Bystrex admin section: the `/bitrix/admin/` address and the short `/admin`.
-//! The structure of sections, tabs and fields repeats the previous system;
+//! The structure of sections, tabs and fields repeats 1C-Bitrix;
 //! the markup, styles and hint texts are our own.
 
 pub mod auth;

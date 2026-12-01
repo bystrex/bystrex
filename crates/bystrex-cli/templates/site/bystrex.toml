@@ -18,11 +18,11 @@ bind = "127.0.0.1:8080"
 [search]
 url = "/search/"       # site search page (template search.html in the site template folder)
 # page_size = 50        # results per page
-# detect_layout = true  # “ghbdtn” → “привет” (wrong keyboard layout)
+# detect_layout = true  # "ghbdtn" → "привет" (wrong keyboard layout)
 # suggest_size = 5      # titles in the hint under the search field
 
 [modules]
-catalog = false        # the “Catalog” module: currencies, prices, warehouses, stock
+catalog = false        # the "Catalog" module: currencies, prices, warehouses, stock
 exchange_1c = false    # 1C exchange: /bitrix/admin/1c_exchange.php; requires catalog
 
 [mail]

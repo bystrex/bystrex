@@ -10,7 +10,7 @@ use sqlx::SqliteConnection;
 use super::Put;
 use crate::mail::is_code;
 
-/// Core migration: the previous system's template key.
+/// Core migration: 1C-Bitrix's template key.
 pub(crate) const SCHEMA: &str = "
 ALTER TABLE mail_templates ADD COLUMN xml_id TEXT;
 CREATE UNIQUE INDEX mail_templates_xml_id ON mail_templates(xml_id) WHERE xml_id IS NOT NULL;
@@ -25,7 +25,7 @@ fn event_code(code: &str) -> Option<String> {
 
 pub(super) async fn put_type(conn: &mut SqliteConnection, r: &MailTypeRecord) -> Put {
     let Some(code) = event_code(&r.code) else {
-        return Ok(Err("event code: Latin letters, digits and _".into()));
+        return Ok(Err("event code: ASCII letters, digits and _".into()));
     };
     if let Some(why) = r.invalid() {
         return Ok(Err(why));
@@ -56,7 +56,7 @@ pub(super) async fn put_template(
     notes: &mut Vec<String>,
 ) -> Put {
     let Some(event) = event_code(&r.event) else {
-        return Ok(Err("event code: Latin letters, digits and _".into()));
+        return Ok(Err("event code: ASCII letters, digits and _".into()));
     };
     if let Some(why) = r.invalid() {
         return Ok(Err(why));

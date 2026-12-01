@@ -1,4 +1,4 @@
-//! SEO templates in the previous system's publicly documented format:
+//! SEO templates in 1C-Bitrix's publicly documented format:
 //! `{=this.Name}`, `{=lower this.Name}`, `{=concat this.Name parent.Name " / "}`,
 //! the `/l` and `/t-` modifiers at the end of the template.
 //!
@@ -58,7 +58,7 @@ impl SeoTemplate {
         }
     }
 
-    /// Constructs the previous system silently turned into an empty string.
+    /// Constructs 1C-Bitrix silently turned into an empty string.
     pub fn problems(&self) -> &[String] {
         &self.problems
     }

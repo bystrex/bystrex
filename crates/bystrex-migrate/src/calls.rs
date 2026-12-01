@@ -1,5 +1,5 @@
 //! Calls of functions, static methods and template object methods, and
-//! trust in output: which values the previous system has already escaped.
+//! trust in output: which values 1C-Bitrix has already escaped.
 
 use crate::ast::Expr;
 use crate::value::{bare, Origin, Scope, Unsupported, R};
@@ -193,7 +193,7 @@ impl Scope {
 
     /// The value is already escaped or safe: it is output through `|safe`.
     /// `arResult` keys without `~` and first-level `arParams` keys (and the strings
-    /// of their arrays) come escaped from the previous system; `~` keys, deeper
+    /// of their arrays) come escaped from 1C-Bitrix; `~` keys, deeper
     /// `arParams` values and everything else are escaped by Jinja.
     pub fn trusted(&self, e: &Expr) -> bool {
         if let Some(depth) = self.params_depth(e) {

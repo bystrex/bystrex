@@ -25,7 +25,7 @@ fn escape(text: &str) -> String {
 
 fn shell(title: &str, body: &str) -> String {
     format!(
-        "<!doctype html><html lang=\"ru\"><head><meta charset=\"utf-8\"><title>{title}</title>\
+        "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>{title}</title>\
          <style>body{{font:16px/1.5 system-ui,sans-serif;max-width:60rem;margin:3rem auto;\
          padding:0 1rem;color:#1a1a1a}}pre{{background:#f4f4f5;padding:1rem;overflow:auto;\
          border-radius:6px}}h1{{color:#c60c30}}</style></head><body>{body}</body></html>"

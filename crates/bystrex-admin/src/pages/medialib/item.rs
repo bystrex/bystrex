@@ -85,7 +85,7 @@ pub(crate) async fn item(page: &Page<'_>) -> Result<Response, AdminError> {
             .hint("comma-separated; the list filter searches by them"),
     ]);
     page.form(&FormView {
-        title: format!("File “{}”", item.name),
+        title: format!("File \"{}\"", item.name),
         tabs: vec![Tab::new("edit1", "File", fields)],
         errors,
         notice: (page.req.query.get("saved") == Some("Y")).then(|| "Changes saved.".into()),

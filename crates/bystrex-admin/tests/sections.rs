@@ -33,7 +33,8 @@ async fn section_form_tree_and_delete() {
 
     let bad = admin.submit(&new, "NAME=&ACTIVE=Y&SORT=500").await;
     assert!(
-        bad.body.contains("The “Name” field is not filled in."),
+        bad.body
+            .contains("The &quot;Name&quot; field is not filled in."),
         "{}",
         bad.body
     );

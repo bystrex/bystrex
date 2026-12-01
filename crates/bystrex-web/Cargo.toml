@@ -1,11 +1,16 @@
 [package]
 name = "bystrex-web"
-description = "Bystrex CMS: web"
+description = "Bystrex CMS: HTTP server, routing, server-side rendering with MiniJinja and 1C-Bitrix compatible components"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories.workspace = true
+readme = "../../README.md"
 
 [lints]
 workspace = true

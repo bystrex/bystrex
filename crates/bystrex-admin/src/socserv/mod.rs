@@ -4,7 +4,7 @@
 //! go into a short-lived cookie, the browser goes to the service. With `code` it is the callback: `state`
 //! is matched against the cookie, the code is exchanged for a profile, then `AuthorizeUser`. An error
 //! returns to the page with `auth_service_id` and `auth_service_error` (1 or 2).
-//! The callback address is the same as in the previous system: service applications
+//! The callback address is the same as in 1C-Bitrix: service applications
 //! need no reconfiguration after the migration.
 
 mod authorize;

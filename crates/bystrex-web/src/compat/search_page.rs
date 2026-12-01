@@ -1,5 +1,5 @@
 //! `bx:search.page` is the search page over the Bystrex
-//! index: `arResult` in the same shape as the previous system's search component.
+//! index: `arResult` in the same shape as 1C-Bitrix's search component.
 //!
 //! Differences: `arrFILTER_main` addresses do not narrow the page search; element
 //! active dates are always checked; at most [`MAX_TAGS`] tags per

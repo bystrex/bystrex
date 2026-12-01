@@ -1,4 +1,4 @@
-//! Strings and dates in the previous system's form for the `arResult` layer and
+//! Strings and dates in 1C-Bitrix's form for the `arResult` layer and
 //! "for template" query rows. Examples are in `fixtures/compat/template-data.json`.
 
 pub mod dates;

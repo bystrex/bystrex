@@ -48,7 +48,7 @@ async fn apply(page: &Page<'_>) -> Result<Vec<String>, AdminError> {
             "activate" | "deactivate" => {
                 if system && action == "deactivate" {
                     errors.push(format!(
-                        "The system group “{}” cannot be deactivated.",
+                        "The system group \"{}\" cannot be deactivated.",
                         group.name
                     ));
                     continue;
@@ -67,7 +67,7 @@ async fn apply(page: &Page<'_>) -> Result<Vec<String>, AdminError> {
             "delete" => {
                 if system {
                     errors.push(format!(
-                        "The system group “{}” cannot be deleted.",
+                        "The system group \"{}\" cannot be deleted.",
                         group.name
                     ));
                     continue;

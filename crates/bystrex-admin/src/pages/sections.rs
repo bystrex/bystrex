@@ -16,7 +16,7 @@ use crate::view::{Cell, Choice, Column, Link, ListView, Row, RowAction};
 
 pub(crate) fn schema<'a>(ib: &IblockCtx<'a>) -> Result<&'a IblockSchema, AdminError> {
     ib.schema
-        .ok_or_else(|| AdminError::Internal(format!("infoblock “{}” is not in schema/", ib.code)))
+        .ok_or_else(|| AdminError::Internal(format!("infoblock \"{}\" is not in schema/", ib.code)))
 }
 
 /// Deletes a section with its subtree. Returns errors from element deletion handlers.
@@ -187,7 +187,7 @@ pub(crate) async fn show(page: &Page<'_>) -> Result<Response, AdminError> {
     }
     buttons.push(Link::new("Elements", ib.list_url()));
     let title = match parent.and_then(|p| all.iter().find(|(s, _)| s.id == p)) {
-        Some((s, _)) => format!("{}: section “{}”", ib.name, s.name),
+        Some((s, _)) => format!("{}: section \"{}\"", ib.name, s.name),
         None => format!("{}: sections", ib.name),
     };
     let columns = [

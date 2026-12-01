@@ -74,7 +74,7 @@ where
     iblocks::sync(db, &project.iblocks, &sites, &[]).await?;
     let mut report = import::run_with(db, records, options).await?;
     let mut schema_files = Vec::new();
-    // Reference books go before infoblocks: infoblock properties refer to them.
+    // Reference tables go before infoblocks: infoblock properties refer to them.
     for reference in std::mem::take(&mut report.references) {
         let file = format!("{}.auto.toml", reference.code);
         let created = !root.join("schema").join(file).exists();

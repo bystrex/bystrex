@@ -1,11 +1,16 @@
 [package]
 name = "bystrex-core"
-description = "Bystrex CMS: core"
+description = "Bystrex CMS: domain types, configuration, infoblock schema, SEF URL masks and the event bus"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories.workspace = true
+readme = "../../README.md"
 
 [lints]
 workspace = true

@@ -93,12 +93,12 @@ fn view(
                 &page.req.form.text("SID"),
             )
             .required(true)
-            .hint("Latin letters, digits, _ and -; it is also the file name and part of the mail event"),
+            .hint("ASCII letters, digits, _ and -; it is also the file name and part of the mail event"),
         ),
     }
     main.extend([
         text("BUTTON", "Button text", def.button.as_deref().unwrap_or_default())
-            .hint("“Submit” by default"),
+            .hint("\"Submit\" by default"),
         Field::new("textarea", "SUCCESS", "Text after submission")
             .value(def.success.as_deref().unwrap_or_default()),
         text("EMAIL_TO", "Send results by e-mail", def.email_to.as_deref().unwrap_or_default())
@@ -149,7 +149,7 @@ fn view(
             rows,
         },
     )
-    .hint("The field code is the #CODE# macro in the mail. Options for a list, radio buttons and checkboxes are separated by “;”.");
+    .hint("The field code is the #CODE# macro in the mail. Options for a list, radio buttons and checkboxes are separated by \";\".");
     let mut errors = errors;
     if !writable {
         errors.insert(0, "Insufficient permissions to edit.".into());
@@ -160,7 +160,7 @@ fn view(
     }
     FormView {
         title: match code {
-            Some(_) => format!("Web form “{}”", def.name),
+            Some(_) => format!("Web form \"{}\"", def.name),
             None => "New web form".into(),
         },
         tabs: vec![
@@ -223,9 +223,9 @@ pub(crate) async fn show(page: &Page<'_>) -> Result<Response, AdminError> {
     }
     if code.is_none() {
         if !core_forms::is_code(&target) {
-            errors.push("Symbolic ID: Latin letters, digits, _ and -.".into());
+            errors.push("Symbolic ID: ASCII letters, digits, _ and -.".into());
         } else if project.forms.contains_key(&target) {
-            errors.push(format!("Form “{target}” already exists."));
+            errors.push(format!("Form \"{target}\" already exists."));
         }
     }
     if errors.is_empty() {

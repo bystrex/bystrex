@@ -77,7 +77,7 @@ fn own_component_is_converted_next_to_its_copy() {
     let (status, out) = bystrex(&site, &["import", "export.json"]);
     assert_eq!(status, Some(0), "{out}");
     assert!(out.contains("Component acme:promo"), "{out}");
-    assert!(out.contains("move it by hand"), "{out}");
+    assert!(out.contains("port it by hand"), "{out}");
 
     let js =
         std::fs::read_to_string(site.join("local/components/acme/promo/component.js")).unwrap();

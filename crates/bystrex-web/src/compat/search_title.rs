@@ -1,6 +1,5 @@
-//! `bx:search.title` is instant title search
-//! over the Bystrex index suggestion: `arResult` in the same shape as the
-//! previous system's suggestion component.
+//! `bx:search.title`: instant title suggestions from the Bystrex search index,
+//! with `arResult` in the same shape as the 1C-Bitrix component.
 //!
 //! Without a query the template gets the form (`CATEGORIES` empty, `FORM_ACTION`).
 //! A suggestion request is a POST with `ajax_call=y` to the same page: the response is
@@ -178,7 +177,7 @@ fn category(
     if title.is_empty() {
         title = modules.join(", ").trim().to_owned();
     }
-    // An empty string and "0" are empty for the previous system.
+    // An empty string and "0" are empty for 1C-Bitrix.
     if title.is_empty() || title == "0" {
         return None;
     }

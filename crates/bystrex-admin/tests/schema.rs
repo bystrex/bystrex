@@ -109,7 +109,7 @@ async fn iblock_from_admin_equals_iblock_from_file() {
     let empty = admin.get(TYPE_EDIT).await;
     assert_eq!(empty.status, StatusCode::OK, "{}", empty.body);
     let bad = admin.submit(TYPE_EDIT, "ID=1x&NAME=&SORT=100").await;
-    assert!(bad.body.contains("Type ID: Latin letters"), "{}", bad.body);
+    assert!(bad.body.contains("Type ID: ASCII letters"), "{}", bad.body);
     let saved = admin
         .submit(
             TYPE_EDIT,
@@ -143,7 +143,7 @@ async fn iblock_from_admin_equals_iblock_from_file() {
         .await;
     assert_eq!(bad.status, StatusCode::OK);
     assert!(
-        bad.body.contains("Code “news” is already taken."),
+        bad.body.contains("Code &quot;news&quot; is already taken."),
         "{}",
         bad.body
     );

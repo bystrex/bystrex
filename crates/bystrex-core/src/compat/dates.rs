@@ -1,4 +1,4 @@
-//! Dates in the previous system's form: the site's full format
+//! Dates in 1C-Bitrix's form: the site's full format
 //! `DD.MM.YYYY HH:MM:SS` and `ACTIVE_DATE_FORMAT` formats with Russian month names.
 
 /// A parsed date and time.

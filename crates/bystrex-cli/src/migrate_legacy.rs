@@ -124,7 +124,7 @@ pub fn convert(root: &Path, written: &[PathBuf]) -> Vec<String> {
 fn plugin(root: &Path, modules: &bystrex_core::config::ModulesConfig, rel: &Path) -> String {
     let shown = rel.display().to_string();
     let Ok(name) = draft_name(rel) else {
-        return format!("{shown}: the name does not fit a draft, move it by hand");
+        return format!("{shown}: the name does not fit a draft, port it by hand");
     };
     let target = root.join(PHP_INTERFACE).join(&name);
     if target.exists() {
@@ -139,7 +139,7 @@ fn plugin(root: &Path, modules: &bystrex_core::config::ModulesConfig, rel: &Path
             "{shown} → {PHP_INTERFACE}/{name}: handlers {}, MIGRATE places {}",
             done.summary.handlers, done.summary.migrate_marks
         ),
-        Err(error) => format!("{shown}: not moved — {error:#}"),
+        Err(error) => format!("{shown}: not migrated — {error:#}"),
     }
 }
 
@@ -164,10 +164,10 @@ fn template(root: &Path, project: Option<&Project>, rel: &Path, names: &Names) -
     } = *names;
     let shown = rel.display().to_string();
     let Some(project) = project else {
-        return format!("{shown}: the site did not load, the template is not moved");
+        return format!("{shown}: the site did not load, the template is not migrated");
     };
     if !is_template_name(site) {
-        return format!("{shown}: invalid site template name {site}, move it by hand");
+        return format!("{shown}: invalid site template name {site}, port it by hand");
     }
     let folder = match ns {
         "bitrix" => {
@@ -180,7 +180,7 @@ fn template(root: &Path, project: Option<&Project>, rel: &Path, names: &Names) -
     };
     let folder = folder.filter(|_| crate::migrate_component::usable_template(tpl));
     let Some(folder) = folder else {
-        return format!("{shown}: invalid name {ns}:{comp}/{tpl}, move it by hand");
+        return format!("{shown}: invalid name {ns}:{comp}/{tpl}, port it by hand");
     };
     let target = project.template_dir_of(site).join(&folder);
     let target_rel = format!("{}/{folder}", layout::template_dir(site));
@@ -200,7 +200,7 @@ fn template(root: &Path, project: Option<&Project>, rel: &Path, names: &Names) -
                 report.notes.len()
             )
         }
-        Err(error) => format!("{shown}: not moved — {error}"),
+        Err(error) => format!("{shown}: not migrated — {error}"),
     }
 }
 

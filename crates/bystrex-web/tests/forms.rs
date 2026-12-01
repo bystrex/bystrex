@@ -49,11 +49,14 @@ async fn feedback_form_saves_result_and_sends_mail() {
     .await;
     assert_eq!(bad.status, StatusCode::OK, "{}", bad.body);
     assert!(
-        bad.body.contains("Invalid value of the “E-mail” field."),
+        bad.body
+            .contains("Invalid value of the &quot;E-mail&quot; field."),
         "{}",
         bad.body
     );
-    assert!(bad.body.contains("The “Message” field is not filled in."));
+    assert!(bad
+        .body
+        .contains("The &quot;Message&quot; field is not filled in."));
     assert!(bad.body.contains("value=\"John\""), "{}", bad.body);
     assert_eq!(forms::count(&site.db, "feedback").await.unwrap(), 0);
 

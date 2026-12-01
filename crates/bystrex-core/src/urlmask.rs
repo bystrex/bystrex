@@ -2,14 +2,14 @@
 //! `#SITE_DIR#/news/#SECTION_CODE_PATH#/#ELEMENT_CODE#/`.
 //!
 //! The address is built the same way as in Bitrix: codes are percent-encoded
-//! (RFC 3986, leaving only Latin letters, digits and `- _ . ~` unencoded), `#SITE_DIR#`,
+//! (RFC 3986, leaving only ASCII letters, digits and `- _ . ~` unencoded), `#SITE_DIR#`,
 //! `#SERVER_NAME#` and the template text stay as is, repeated `/` are collapsed
 //! everywhere except `//` after `:`, an unknown macro stays text.
 //! The expected addresses are the `url_template` cases in `fixtures/compat/seo-cases.json`.
 
 use percent_encoding::{utf8_percent_encode, AsciiSet, NON_ALPHANUMERIC};
 
-/// Everything except Latin letters, digits and `- _ . ~`.
+/// Everything except ASCII letters, digits and `- _ . ~`.
 const CODE_SET: &AsciiSet = &NON_ALPHANUMERIC
     .remove(b'-')
     .remove(b'_')
@@ -148,7 +148,7 @@ impl UrlMask {
         &self.problems
     }
 
-    /// The address as the previous system output it: percent-encoded.
+    /// The address as 1C-Bitrix output it: percent-encoded.
     pub fn render(&self, vars: &MaskVars<'_>) -> String {
         let mut raw = String::new();
         for part in &self.parts {
@@ -218,7 +218,7 @@ fn allowed(m: Macro, kind: MaskKind) -> bool {
     }
 }
 
-/// `FOO` for `FOO#…`: a name of uppercase Latin letters, digits and `_`.
+/// `FOO` for `FOO#…`: a name of uppercase ASCII letters, digits and `_`.
 fn unknown_macro(after_hash: &str) -> Option<&str> {
     let end = after_hash.find('#')?;
     let name = &after_hash[..end];

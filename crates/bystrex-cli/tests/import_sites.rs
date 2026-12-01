@@ -1,6 +1,6 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 //! Migrating sites: `site` records become `[[site]]` in
-//! `bystrex.toml`, the previous system's main site takes the place of the site from
+//! `bystrex.toml`, 1C-Bitrix's main site takes the place of the site from
 //! `bystrex init`, and the new site's address stays. Attack: a site with a traversal folder
 //! is not written, the file does not change, and the import ends with an error.
 

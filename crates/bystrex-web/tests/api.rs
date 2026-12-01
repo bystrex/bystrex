@@ -134,14 +134,14 @@ async fn iblock_elements_through_rest() {
     all.sort();
     assert_eq!(
         all,
-        ["itogi-goda", "novyy-standart", "otkrytie-novogo-ofisa"]
+        ["new-office-opening", "new-standard", "year-in-review"]
     );
     let (_, page) = get(&state, &format!("{LIST}?limit=1&page=2"), None).await;
     assert_eq!(page["rows"].as_array().unwrap().len(), 1);
     assert!(page["nav"].is_object(), "{page}");
-    let filter = "filter=%7B%22CODE%22%3A%22itogi-goda%22%7D&select=ID,CODE,NAME";
+    let filter = "filter=%7B%22CODE%22%3A%22year-in-review%22%7D&select=ID,CODE,NAME";
     let (_, one) = get(&state, &format!("{LIST}?{filter}"), None).await;
-    assert_eq!(codes(&one["rows"]), ["itogi-goda"]);
+    assert_eq!(codes(&one["rows"]), ["year-in-review"]);
     assert_eq!(one["rows"][0]["NAME"], "Year in review");
     let (status, _) = get(&state, &format!("{LIST}?select=PROPERTY_X.NAME"), None).await;
     assert_eq!(status, StatusCode::BAD_REQUEST);
@@ -154,7 +154,7 @@ async fn iblock_elements_through_rest() {
     let (status, one) = get(&state, &format!("{LIST}/102"), None).await;
     assert_eq!(
         (status, &one["CODE"]),
-        (StatusCode::OK, &json!("otkrytie-novogo-ofisa"))
+        (StatusCode::OK, &json!("new-office-opening"))
     );
     let (_, list) = get(&state, "/api/iblocks", None).await;
     assert_eq!(list[0]["CODE"], "news");

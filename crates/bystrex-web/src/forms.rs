@@ -3,7 +3,7 @@
 //!
 //! Success means saving the result, the `FORM_FILLING_<CODE>` mail, the
 //! `after:form.result.add` event and a 303 redirect to `?WEB_FORM_ID=<code>&formresult=addok`
-//! (the address as in the previous system). Errors give the same page with error texts
+//! (the address as in 1C-Bitrix). Errors give the same page with error texts
 //! and entered values: they are in the `bx_form` page variable.
 
 use std::net::IpAddr;
@@ -80,7 +80,7 @@ fn foreign_origin(headers: &HeaderMap) -> bool {
 }
 
 fn done_url(path: &str, code: &str) -> String {
-    // The form code is Latin letters, digits, `_` and `-`: nothing to encode.
+    // The form code is ASCII letters, digits, `_` and `-`: nothing to encode.
     // A path `//foreign.site` would turn the redirect into an open one.
     let path = bystrex_core::urlmask::same_site_path(path);
     format!("{path}?{FORM_FIELD}={code}&formresult={DONE}")

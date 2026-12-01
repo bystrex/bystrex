@@ -1,4 +1,4 @@
-{# Smart filter. Without JavaScript the links and the “Show” button work;
+{# Smart filter. Without JavaScript the links and the "Show" button work;
    with HTMX the list updates at once, and the address in the browser bar is canonical. #}
 <form action="{{ filter.action }}" method="get" class="space-y-5 text-sm"
       hx-get="{{ filter.action }}" hx-trigger="change" hx-target="#results">

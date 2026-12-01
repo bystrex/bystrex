@@ -243,7 +243,7 @@ pub fn run(cli: Cli) -> anyhow::Result<ExitCode> {
                 ..
             }) => {
                 let token = token.context(
-                    "pass --token from the “Move to Bystrex” page in the old site's admin",
+                    "pass --token from the \"Bystrex migration\" page in the old site's admin",
                 )?;
                 migrate_sync::run(&project.dir, &token, finish).await
             }
@@ -258,7 +258,7 @@ pub fn run(cli: Cli) -> anyhow::Result<ExitCode> {
                     "specify the old site's address: bystrex migrate https://old.example --token …",
                 )?;
                 let token = token.context(
-                    "pass --token from the “Move to Bystrex” page in the old site's admin",
+                    "pass --token from the \"Bystrex migration\" page in the old site's admin",
                 )?;
                 let dir = dir.unwrap_or_else(|| PathBuf::from("."));
                 if download_only {

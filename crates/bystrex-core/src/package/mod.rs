@@ -101,7 +101,7 @@ pub fn code_prefix(id: &str) -> String {
     format!("{}_", id.replace('.', "_"))
 }
 
-/// `vendor.module`: lowercase Latin letters, digits, `_`; exactly one dot.
+/// `vendor.module`: lowercase ASCII letters, digits, `_`; exactly one dot.
 pub fn valid_id(id: &str) -> bool {
     let mut parts = id.split('.');
     let ok = |p: Option<&str>| {

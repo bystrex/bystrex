@@ -122,7 +122,7 @@ fn migrate_marks(root: &Path, diagnostics: &mut Vec<Diagnostic>) {
                 continue;
             };
             diagnostics.push(
-                Diagnostic::warning("BX806", file.clone(), format!("not moved:{note}"))
+                Diagnostic::warning("BX806", file.clone(), format!("not migrated:{note}"))
                     .at_line(u32::try_from(i + 1).ok())
                     .with_hint("rewrite the place in JS and delete the MIGRATE comment"),
             );

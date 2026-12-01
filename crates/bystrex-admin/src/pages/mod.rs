@@ -1,4 +1,4 @@
-//! Admin pages. Names follow the previous system (`iblock_element_admin.php`, ...).
+//! Admin pages. Names follow 1C-Bitrix (`iblock_element_admin.php`, ...).
 
 mod api_keys;
 mod area_edit;
@@ -91,9 +91,9 @@ pub(crate) fn medialib_url() -> String {
     medialib::list_url(None)
 }
 
-/// "Content → Reference books": permission module, list and each reference book's records.
+/// "Content → Reference tables": permission module, list and each reference table's records.
 pub(crate) fn reference_urls(site: &Site) -> (&'static str, Vec<(String, String)>) {
-    let mut out = vec![("Reference book list".to_owned(), references::index_url())];
+    let mut out = vec![("Reference table list".to_owned(), references::index_url())];
     out.extend(
         site.project
             .references

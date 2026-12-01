@@ -117,7 +117,7 @@ fn view(
     FormView {
         title: match new {
             Some(_) => "New page".into(),
-            None => format!("Page “{}”", p.title.as_deref().unwrap_or(&p.file)),
+            None => format!("Page \"{}\"", p.title.as_deref().unwrap_or(&p.file)),
         },
         tabs: vec![
             Tab::new("edit1", "Page", main),
@@ -198,7 +198,7 @@ pub(crate) async fn show(page: &Page<'_>) -> Result<Response, AdminError> {
         };
         match pages::url_for(&rel).filter(|_| safe_rel(&rel)) {
             None => errors
-                .push("File name: Latin letters, digits, _ and -, extension .html or .md.".into()),
+                .push("File name: ASCII letters, digits, _ and -, extension .html or .md.".into()),
             Some((url, format)) => {
                 if let Some(other) = project.pages.iter().find(|p| p.url == url) {
                     errors.push(format!(

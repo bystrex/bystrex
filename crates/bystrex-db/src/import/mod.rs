@@ -78,7 +78,7 @@ pub struct ImportReport {
     /// Checklist lines about mail templates, for `MIGRATION.md`.
     #[serde(skip)]
     pub mail_notes: Vec<String>,
-    /// Reference books: the caller writes them to `schema/*.auto.toml`.
+    /// Reference tables: the caller writes them to `schema/*.auto.toml`.
     #[serde(skip)]
     pub references: Vec<bystrex_core::migrate_reference::ReferenceRecord>,
     /// Checklist lines about user groups.
@@ -217,7 +217,7 @@ async fn apply_batch(
             // The infoblock code becomes the schema file name, so only a symbolic code is accepted.
             Record::Iblock(header) if !bystrex_core::schema::is_code(&header.code) => {
                 report.error(format!(
-                    "infoblock \"{}\": the code must consist of Latin letters, digits and _",
+                    "infoblock \"{}\": the code must consist of ASCII letters, digits and _",
                     header.code
                 ));
             }
@@ -296,14 +296,14 @@ async fn apply_batch(
             }
             Record::Reference(r) => match r.problems().first() {
                 Some(why) => {
-                    report.error(format!("reference book {}: {why}", r.code.escape_debug()))
+                    report.error(format!("reference table {}: {why}", r.code.escape_debug()))
                 }
                 None => report.references.push(r),
             },
             Record::ReferenceItem(r) => match reference::put_item(&mut tx, &r).await? {
                 Ok(created) => report.count("reference_item", created),
                 Err(why) => report.error(format!(
-                    "reference book record {}: {why}",
+                    "reference table record {}: {why}",
                     r.xml_id.escape_debug()
                 )),
             },

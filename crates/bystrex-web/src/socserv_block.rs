@@ -44,10 +44,10 @@ pub(crate) fn data(root: &Path, path: &str, query: &str) -> Value {
             .and_then(|id| socserv::provider(&id))
             .map_or("external service", |p| p.name);
         if code == AUTHORISATION_ERROR.to_string() {
-            format!("Could not sign in with “{name}”. Try again.")
+            format!("Could not sign in with \"{name}\". Try again.")
         } else {
             format!(
-                "Sign-in with “{name}” is not linked to an account on the site. \
+                "Sign-in with \"{name}\" is not linked to an account on the site. \
                  Sign in with your login and link the service in your profile."
             )
         }
@@ -85,6 +85,9 @@ mod tests {
             d["services"][0]["url"],
             "/bitrix/tools/oauth/yandex.php?backurl=%2Flogin%2F%3Fauth%5Fservice%5Fid%3DYandexOAuth%26auth%5Fservice%5Ferror%3D2"
         );
-        assert!(d["error"].as_str().unwrap_or_default().contains("“Yandex”"));
+        assert!(d["error"]
+            .as_str()
+            .unwrap_or_default()
+            .contains("\"Yandex\""));
     }
 }

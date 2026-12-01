@@ -41,10 +41,10 @@ fn validates_values() {
     assert_eq!(
         errors,
         vec![
-            "The “Name” field is not filled in.",
-            "Invalid value of the “E-mail” field.",
-            "Invalid value of the “Topic” field.",
-            "The “Consent” field is not filled in.",
+            "The \"Name\" field is not filled in.",
+            "Invalid value of the \"E-mail\" field.",
+            "Invalid value of the \"Topic\" field.",
+            "The \"Consent\" field is not filled in.",
         ]
     );
     let fields = form

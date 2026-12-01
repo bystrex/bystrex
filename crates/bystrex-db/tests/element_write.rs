@@ -86,7 +86,7 @@ async fn errors_follow_bitrix_texts_and_order() {
         &db,
         None,
         json!({"IBLOCK_ID": 3, "NAME": "", "ACTIVE_FROM": "2026-01-01", "ACTIVE_TO": "32.01.2026",
-               "CODE": "ITOGI-GODA", "PROPERTY_VALUES": {"SOURCE": ""}}),
+               "CODE": "YEAR-IN-REVIEW", "PROPERTY_VALUES": {"SOURCE": ""}}),
     )
     .await;
     assert_eq!(
@@ -108,7 +108,7 @@ async fn errors_follow_bitrix_texts_and_order() {
     assert_eq!(ok.message(Some("")).unwrap(), "Unknown error.<br>");
 
     // A change checks only what is passed; the element's own code does not count as taken.
-    let update = prepare(&db, Some(85), json!({"CODE": "itogi-goda", "SORT": 5})).await;
+    let update = prepare(&db, Some(85), json!({"CODE": "year-in-review", "SORT": 5})).await;
     assert_eq!(update.message(None), None);
     let cleared = prepare(&db, Some(85), json!({"PREVIEW_TEXT": "", "NAME": ""})).await;
     assert_eq!(
@@ -126,7 +126,7 @@ async fn errors_follow_bitrix_texts_and_order() {
     let dup = prepare(
         &db,
         None,
-        json!({"IBLOCK_ID": 7, "NAME": "x", "CODE": "audit-sayta"}),
+        json!({"IBLOCK_ID": 7, "NAME": "x", "CODE": "site-audit"}),
     )
     .await;
     assert_eq!(dup.message(None), None);
@@ -136,7 +136,7 @@ async fn errors_follow_bitrix_texts_and_order() {
 async fn add_update_delete_write_element_and_queue_event() {
     let db = site().await;
     let input = fields(json!({
-        "IBLOCK_ID": 3, "NAME": "New office", "CODE": "novyy-ofis", "PREVIEW_TEXT": "Preview",
+        "IBLOCK_ID": 3, "NAME": "New office", "CODE": "new-office", "PREVIEW_TEXT": "Preview",
         "ACTIVE_FROM": "01.03.2026 10:00", "IBLOCK_SECTION": [12, 11], "IBLOCK_SECTION_ID": 11,
         "PROPERTY_VALUES": {"SOURCE": "Press office", "TAGS": {"n0": {"VALUE": "office"}, "n1": "news"}},
     }));
@@ -154,7 +154,7 @@ async fn add_update_delete_write_element_and_queue_event() {
     .await
     .unwrap();
     let row = elements::by_id(&db, id).await.unwrap().unwrap();
-    assert_eq!(row.url.as_deref(), Some("/news/company/2026/novyy-ofis/"));
+    assert_eq!(row.url.as_deref(), Some("/news/company/2026/new-office/"));
     assert_eq!(row.section_id, Some(11));
     assert_eq!(row.xml_id.as_deref(), Some(id.to_string().as_str()));
     assert_eq!(row.active_from.as_deref(), Some("2026-03-01 10:00:00"));
@@ -209,7 +209,7 @@ async fn add_update_delete_write_element_and_queue_event() {
         .await
         .unwrap()
         .unwrap();
-    assert_eq!(deleted["CODE"], "novyy-ofis");
+    assert_eq!(deleted["CODE"], "new-office");
     assert!(elements::by_id(&db, id).await.unwrap().is_none());
     let events = queue::all(&db, 10).await.unwrap();
     assert_eq!(events.last().unwrap().name, "after:element.delete");

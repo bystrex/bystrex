@@ -58,7 +58,7 @@ async fn folder_routes_to_template_pages() {
     assert!(reply.body.contains("New office opening"), "{}", reply.body);
     assert!(!reply.body.contains("Year in review"), "{}", reply.body);
 
-    let reply = get(&state, "/press/company/2026/otkrytie-novogo-ofisa/").await;
+    let reply = get(&state, "/press/company/2026/new-office-opening/").await;
     assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
     assert!(
         reply
@@ -98,7 +98,7 @@ async fn links_titles_and_chain_follow_folder() {
     assert!(
         reply
             .body
-            .contains("href=\"/press/industry/novyy-standart/\""),
+            .contains("href=\"/press/industry/new-standard/\""),
         "{}",
         reply.body
     );
@@ -124,7 +124,7 @@ async fn links_titles_and_chain_follow_folder() {
 
     // A detail page: the window title and description are the element SEO, sections in the chain,
     // its own canonical.
-    let path = "/press/company/2026/otkrytie-novogo-ofisa/";
+    let path = "/press/company/2026/new-office-opening/";
     let reply = get(&state, path).await;
     let body = &reply.body;
     assert_eq!(
@@ -169,7 +169,7 @@ async fn own_pages_and_nested_templates() {
     );
     let state = site.state(Mode::Dev).await;
 
-    let reply = get(&state, "/press/company/2026/otkrytie-novogo-ofisa/").await;
+    let reply = get(&state, "/press/company/2026/new-office-opening/").await;
     assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
     assert!(
         reply

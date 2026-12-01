@@ -183,7 +183,7 @@ pub fn problems(manifest: &Manifest, dir_name: &str, config: &Config) -> Vec<Str
     let mut out = Vec::new();
     if !valid_id(&info.id) {
         out.push(format!(
-            "module.id = \"{}\" — expected <vendor>.<module>: lowercase Latin letters, digits, \"_\"",
+            "module.id = \"{}\" — expected <vendor>.<module>: lowercase ASCII letters, digits, \"_\"",
             info.id
         ));
     }

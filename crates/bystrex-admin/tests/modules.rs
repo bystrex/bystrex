@@ -37,18 +37,21 @@ async fn module_menu_page_and_settings() {
     // Settings: a required field, a number, the secret is not shown.
     let form = admin.get(SETTINGS).await;
     assert_eq!(form.status, StatusCode::OK, "{}", form.body);
-    assert!(form.body.contains("Module settings “Hello, world”"));
+    assert!(form
+        .body
+        .contains("Module settings &quot;Hello, world&quot;"));
     let bad = admin
         .submit(SETTINGS, "greeting=&stop_word=x&limit=abc&api_key=")
         .await;
     assert!(
-        bad.body.contains("The “Greeting” field is not filled in."),
+        bad.body
+            .contains("The &quot;Greeting&quot; field is not filled in."),
         "{}",
         bad.body
     );
     assert!(bad
         .body
-        .contains("The “Rows per page” field must be a number."));
+        .contains("The &quot;Rows per page&quot; field must be a number."));
     let saved = admin
         .submit(
             SETTINGS,

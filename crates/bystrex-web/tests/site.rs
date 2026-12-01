@@ -21,7 +21,7 @@ async fn legacy_paths_with_cyrillic_return_200() {
         .body
         .contains("<title>New office opening — company news</title>"));
     assert!(reply.body.contains(
-        "rel=\"canonical\" href=\"http://localhost:8080/news/company/2026/otkrytie-novogo-ofisa/\""
+        "rel=\"canonical\" href=\"http://localhost:8080/news/company/2026/new-office-opening/\""
     ));
 
     // A section at a legacy Cyrillic address.
@@ -99,7 +99,7 @@ async fn pages_lists_and_blocks_render() {
     assert!(reply.body.contains("New office opening"));
     assert!(!reply.body.contains("New standard adopted"));
 
-    let reply = get(&state, "/services/audit-sayta/").await;
+    let reply = get(&state, "/services/site-audit/").await;
     assert_eq!(reply.status, StatusCode::OK);
     assert!(reply.body.contains("Site audit"));
 

@@ -24,7 +24,7 @@
   </p>
   {% endif %}
   {% if req.ORIGINAL_QUERY %}
-  <p>Showing results for “{{ req.QUERY|safe }}”. <a href="{{ arResult.ORIGINAL_QUERY_URL|safe }}">Search for “{{ req.ORIGINAL_QUERY|safe }}”</a></p>
+  <p>Showing results for "{{ req.QUERY|safe }}". <a href="{{ arResult.ORIGINAL_QUERY_URL|safe }}">Search for "{{ req.ORIGINAL_QUERY|safe }}"</a></p>
   {% endif %}
   {% if req['~QUERY'] == false and req['~TAGS'] == false %}
   {% elif arResult.ERROR_CODE %}

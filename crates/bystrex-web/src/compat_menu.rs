@@ -113,7 +113,7 @@ impl Expand<'_> {
         if let Some(s) = level.sections {
             let found = self.source.menu_sections(&s.iblock, s.depth).map_err(|e| {
                 invalid(format!(
-                    "infoblock “{}” sections for the menu: {e}",
+                    "infoblock \"{}\" sections for the menu: {e}",
                     s.iblock
                 ))
             })?;

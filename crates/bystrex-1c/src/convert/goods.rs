@@ -97,7 +97,7 @@ impl Converter {
                     Some(n) => Some(n),
                     None => {
                         self.warnings
-                            .push(format!("property {}: “{raw}” is not a number", prop.code));
+                            .push(format!("property {}: \"{raw}\" is not a number", prop.code));
                         None
                     }
                 }
@@ -112,7 +112,7 @@ impl Converter {
             match safe_path(&raw) {
                 Some(p) => ok.push(p),
                 None => self.warnings.push(format!(
-                    "product {owner}: path “{raw}” outside the exchange folder skipped"
+                    "product {owner}: path \"{raw}\" outside the exchange folder skipped"
                 )),
             }
         }

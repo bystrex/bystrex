@@ -180,10 +180,10 @@ pub fn report_html(report: &VerifyReport) -> String {
     let body: String = rows.into_iter().map(row).collect();
     format!(
         "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">\
-         <title>Move check</title><style>body{{font:14px system-ui;margin:2em}}\
+         <title>Migration check</title><style>body{{font:14px system-ui;margin:2em}}\
          table{{border-collapse:collapse}}td,th{{border:1px solid #ccc;padding:4px 8px;\
          text-align:left}}.lost{{background:#fde8e8}}</style></head><body>\
-         <h1>Move check</h1><p>Addresses checked: {checked}; lost: {lost}; \
+         <h1>Migration check</h1><p>Addresses checked: {checked}; lost: {lost}; \
          with mismatches: {mismatched}; inactive skipped: {skipped}.</p>\
          <table><tr><th>Address</th><th>From</th><th>Code</th><th>Result</th><th>Notes</th></tr>\n\
          {body}</table></body></html>\n",

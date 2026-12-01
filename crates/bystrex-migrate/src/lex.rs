@@ -187,7 +187,7 @@ impl<'a> Lexer<'a> {
                 self.pos += p.len();
                 self.push(Tok::Punct(p), start);
             } else {
-                return Err(self.error(&format!("unexpected character “{c}”")));
+                return Err(self.error(&format!("unexpected character \"{c}\"")));
             }
         }
     }

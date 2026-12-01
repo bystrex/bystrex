@@ -1,5 +1,5 @@
 // A 1C-Bitrix style API over bystrex.*: the same names, signatures
-// and behavior, so code moved from init.php stays recognizable.
+// and behavior, so code ported from init.php stays recognizable.
 (() => {
   const bx = globalThis.bystrex;
   const call = globalThis.__bx_call;
@@ -62,7 +62,7 @@
     GetNext() {
       const row = this.Fetch();
       if (!row) return false;
-      // As in Bitrix: values are escaped, the originals have the “~” prefix.
+      // As in Bitrix: values are escaped, the originals have the "~" prefix.
       const out = {};
       for (const [k, v] of Object.entries(row)) {
         out[k] = typeof v === "string" ? escape(v) : v;
@@ -77,7 +77,7 @@
   const escape = (s) =>
     s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-  // An empty PHP array arrives as `[]`: where a “key → value” set is needed, it is an empty object.
+  // An empty PHP array arrives as `[]`: where a "key → value" set is needed, it is an empty object.
   const fields = (v) => (Array.isArray(v) && v.length === 0 ? {} : v);
 
   class CIBlockElement {

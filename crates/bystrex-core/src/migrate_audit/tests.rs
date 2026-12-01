@@ -30,17 +30,20 @@ fn checklist_maps_modules_and_events() {
         text.contains("- [x] `iblock` 24.0.0 — infoblocks"),
         "{text}"
     );
-    assert!(text.contains("- [ ] `sale` — the “Shop” module"), "{text}");
+    assert!(
+        text.contains("- [ ] `sale` — the \"Shop\" module"),
+        "{text}"
+    );
     assert!(text.contains("- [ ] `acme.delivery` — a third-party module"));
     assert!(text.contains("- [x] `perfmon` — not needed"));
-    assert!(text.contains("- [ ] `zzz` — Bystrex has no counterpart"));
+    assert!(text.contains("- [ ] `zzz` — Bystrex has no equivalent"));
     assert!(text.contains(
         "`iblock`:`OnBeforeIBlockElementUpdate` → `Handlers::check` \
-         (/local/php_interface/init.php:12) — move to a plugin, Bystrex event \
+         (/local/php_interface/init.php:12) — port to a plugin, Bystrex event \
          `before:element.save`"
     ));
-    assert!(text.contains("`OnPageStart` → `x` — Bystrex has no counterpart"));
-    assert!(text.contains("- [ ] `main` “Main” in `/local/templates/main`"));
+    assert!(text.contains("`OnPageStart` → `x` — Bystrex has no equivalent"));
+    assert!(text.contains("- [ ] `main` \"Main\" in `/local/templates/main`"));
     assert!(text.contains(
         "- [ ] `promo` with condition `CSite::InDir('/promo/')` — move the template to \
          `local/templates/promo/` and add the rule \
@@ -70,7 +73,7 @@ fn hostile_strings_stay_on_one_line() {
     let mut a = AuditRecord::default();
     a.modules.push(AuditModule {
         id: "x`\n## Hack\n<script>".into(),
-        version: Some("1\r\n- [x] everything moved".into()),
+        version: Some("1\r\n- [x] everything migrated".into()),
     });
     a.components.push(AuditComponent {
         name: "a".repeat(10_000),

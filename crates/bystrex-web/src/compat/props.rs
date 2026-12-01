@@ -1,5 +1,5 @@
 //! Element `PROPERTIES`: property metadata and
-//! the value in the previous system's form.
+//! the value in 1C-Bitrix's form.
 
 use bystrex_core::compat::dates;
 use bystrex_core::schema::{PropertySchema, PropertyType};
@@ -7,7 +7,7 @@ use serde_json::{json, Map, Value};
 
 use super::{escape_deep, put};
 
-/// A property value in the Bystrex database → strings of the previous system.
+/// A property value in the Bystrex database → strings of 1C-Bitrix.
 pub struct Values {
     /// Original values without empty ones.
     pub raw: Vec<Value>,

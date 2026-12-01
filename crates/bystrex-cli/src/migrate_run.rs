@@ -84,7 +84,7 @@ async fn fetch_records(
     let endpoint = exporter.endpoint().to_string();
     let mut state = match load_state(&state_path)? {
         Some(state) if state.endpoint != endpoint => bail!(
-            "a move from another address ({}) was started in {}; delete data/migrate/ to start over",
+            "a migration from another address ({}) was started in {}; delete data/migrate/ to start over",
             dir.display(),
             state.endpoint
         ),
@@ -168,7 +168,7 @@ pub async fn run(url: &str, token: &str, dir: &Path) -> anyhow::Result<ExitCode>
         if state.records_done && state.journal.is_some() && !work.join("records.ndjson").exists() {
             ensure!(
                 state.endpoint == exporter.endpoint().as_str(),
-                "another site ({}) was moved into {}",
+                "another site ({}) was migrated into {}",
                 dir.display(),
                 state.endpoint
             );
@@ -215,7 +215,7 @@ pub async fn run(url: &str, token: &str, dir: &Path) -> anyhow::Result<ExitCode>
     }
     if ok && journal.is_some() {
         // The previous site keeps a change log: the sync needs the token and the log.
-        println!("The move is ready. While the old site is running, its changes are moved by");
+        println!("The migration is ready. While the old site is running, its changes are carried over by");
         println!("  bystrex migrate {origin} {}", dir.display());
         println!(
             "Before switching the address, run bystrex migrate sync --dir {} --finish:",
@@ -226,7 +226,7 @@ pub async fn run(url: &str, token: &str, dir: &Path) -> anyhow::Result<ExitCode>
         if let Err(error) = exporter.done().await {
             eprintln!("The exporter did not confirm completion: {error:#}. Revoke the token and delete the bystrex.migrate module in the old site's admin.");
         }
-        println!("The move is complete. Next: bystrex dev and MIGRATION.md");
+        println!("The migration is complete. Next: bystrex dev and MIGRATION.md");
     } else {
         println!("There are errors (see above). Fix them and run the command again: it continues where it stopped.");
     }

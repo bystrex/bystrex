@@ -63,7 +63,9 @@ async fn mail_types_and_templates_from_admin() {
     ];
     let empty = admin.submit(new, &form(&fields)).await;
     assert!(
-        empty.body.contains("The “To” field is not filled in."),
+        empty
+            .body
+            .contains("The &quot;To&quot; field is not filled in."),
         "{}",
         empty.body
     );

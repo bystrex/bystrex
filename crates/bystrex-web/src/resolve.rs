@@ -218,7 +218,7 @@ async fn filter(site: &Site, db: &Db, path: &str) -> Result<Option<Target>, DbEr
     };
     let schema = &site.project.iblocks[base.0];
     let spec = if parts.legacy {
-        // The previous system silently skipped unknown properties and values.
+        // 1C-Bitrix silently skipped unknown properties and values.
         let section = match &target {
             Target::Section(row) => Some(row.id),
             _ => None,

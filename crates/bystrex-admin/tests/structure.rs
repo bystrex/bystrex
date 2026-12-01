@@ -27,7 +27,7 @@ async fn pages_and_menus_from_admin() {
     let root = "/bitrix/admin/fileman_admin.php?lang=ru&path=%2F";
     let list = admin.get(root).await;
     assert_eq!(list.status, StatusCode::OK, "{}", list.body);
-    assert!(list.body.contains("Menu “top”"), "{}", list.body);
+    assert!(list.body.contains("Menu &quot;top&quot;"), "{}", list.body);
     assert!(list.body.contains("index.html"), "{}", list.body);
 
     // A new page: a file with front matter, a page on the site.

@@ -95,7 +95,7 @@ async fn block_dialog_rewrites_page_file() {
     admin.get(&menu).await;
     let missing = admin.submit(&menu, "name=nope&save=Y").await;
     assert!(
-        missing.body.contains("there is no value “nope”"),
+        missing.body.contains("there is no value &quot;nope&quot;"),
         "{}",
         missing.body
     );
@@ -132,7 +132,7 @@ async fn block_dialog_rewrites_page_file() {
 fn link_before(body: &str, label: &str, attr: &str) -> String {
     let at = body
         .find(label)
-        .unwrap_or_else(|| panic!("no “{label}”: {body}"));
+        .unwrap_or_else(|| panic!("no \"{label}\": {body}"));
     let start = body[..at].rfind(attr).unwrap() + attr.len();
     let end = start + body[start..].find('"').unwrap();
     body[start..end].replace("&amp;", "&")

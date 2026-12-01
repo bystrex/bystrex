@@ -163,7 +163,7 @@ pub async fn import(root: &Path, file: &Path, json: bool) -> anyhow::Result<Exit
         let audit = &outcome.report.audit;
         let assigned = bystrex_core::migrate_assign::apply(root, &audit.assignments)
             .unwrap_or_else(|error| {
-                eprintln!("template conditions not moved to bystrex.toml: {error}");
+                eprintln!("template conditions not migrated to bystrex.toml: {error}");
                 bystrex_core::migrate_assign::preview(&audit.assignments)
             });
         let section = bystrex_core::migrate_audit::checklist(audit, &assigned);
@@ -185,7 +185,7 @@ pub async fn import(root: &Path, file: &Path, json: bool) -> anyhow::Result<Exit
             );
         }
         for (path, notes) in &outcome.page_notes {
-            println!("  page {path}: places not moved — {}", notes.len());
+            println!("  page {path}: places not migrated — {}", notes.len());
         }
         if outcome.pages_kept > 0 {
             println!(
@@ -216,7 +216,7 @@ pub async fn import(root: &Path, file: &Path, json: bool) -> anyhow::Result<Exit
             );
         }
         if !report.skipped.is_empty() {
-            println!("Not moved (this core version does not support such records):");
+            println!("Not migrated (this core version does not support such records):");
             for (kind, count) in &report.skipped {
                 println!("  {kind}: {count}");
             }

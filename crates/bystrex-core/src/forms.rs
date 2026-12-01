@@ -1,6 +1,6 @@
 //! Web forms: `forms/<code>.toml` describes the fields, results are stored in the database.
 //! A filled form fires the mail event `FORM_FILLING_<CODE>`, as in
-//! the previous system, and the email goes out using its templates.
+//! 1C-Bitrix, and the email goes out using its templates.
 
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -107,12 +107,12 @@ pub struct FormDef {
     pub fields: Vec<FormField>,
 }
 
-/// Form code: Latin letters, digits, `_` and `-`; it is also the file name.
+/// Form code: ASCII letters, digits, `_` and `-`; it is also the file name.
 pub fn is_code(code: &str) -> bool {
     crate::menu::is_name(code)
 }
 
-/// Field code: Latin letters, digits and `_`, not starting with a digit, not `bx_…` (internal).
+/// Field code: ASCII letters, digits and `_`, not starting with a digit, not `bx_…` (internal).
 pub fn is_field_code(code: &str) -> bool {
     code.chars().next().is_some_and(|c| c.is_ascii_alphabetic())
         && code.len() <= 50
@@ -206,7 +206,7 @@ impl FormDef {
         for (i, f) in self.fields.iter().enumerate() {
             if !is_field_code(&f.code) {
                 out.push(format!(
-                    "field \"{}\": the code is Latin letters, digits and _, not starting with a digit and not bx_",
+                    "field \"{}\": the code is ASCII letters, digits and _, not starting with a digit and not bx_",
                     f.code
                 ));
             }
@@ -237,7 +237,7 @@ impl FormDef {
             let title = &f.title;
             if values.is_empty() {
                 if f.required {
-                    errors.push(format!("The “{title}” field is not filled in."));
+                    errors.push(format!("The \"{title}\" field is not filled in."));
                 }
                 let empty = match f.kind {
                     FieldKind::Checkbox if !f.options.is_empty() => Value::Array(Vec::new()),
@@ -250,7 +250,7 @@ impl FormDef {
             }
             if values.iter().any(|v| v.chars().count() > MAX_VALUE) {
                 errors.push(format!(
-                    "The “{title}” field is longer than {MAX_VALUE} characters."
+                    "The \"{title}\" field is longer than {MAX_VALUE} characters."
                 ));
                 continue;
             }
@@ -267,7 +267,7 @@ impl FormDef {
                 _ => false,
             };
             if bad {
-                errors.push(format!("Invalid value of the “{title}” field."));
+                errors.push(format!("Invalid value of the \"{title}\" field."));
                 continue;
             }
             let value = match f.kind {
@@ -300,7 +300,7 @@ impl FormDef {
 
     /// Email template about a new result.
     pub fn default_letter(&self, email_to: &str) -> Letter {
-        let mut body = format!("Web form “{}” was filled in.\n\n", self.name);
+        let mut body = format!("Web form \"{}\" was filled in.\n\n", self.name);
         for f in self.fields.iter().filter(|f| f.kind != FieldKind::Hidden) {
             body.push_str(&format!("{}: #{}#\n", f.title, f.code));
         }
@@ -327,7 +327,7 @@ pub fn load(root: &Path, diags: &mut Vec<Diagnostic>) -> BTreeMap<String, FormDe
             diags.push(Diagnostic::error(
                 "BX501",
                 file,
-                "form file name: Latin letters, digits, _ and -",
+                "form file name: ASCII letters, digits, _ and -",
             ));
             continue;
         }

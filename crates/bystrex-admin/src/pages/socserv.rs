@@ -115,7 +115,7 @@ async fn view(page: &Page<'_>, s: &Settings, errors: Vec<String>) -> Result<Form
         ),
     ];
     Ok(FormView {
-        title: "Settings of the “Social services” module".into(),
+        title: "Settings of the \"Social services\" module".into(),
         tabs: vec![
             Tab::new("edit1", "Settings", main),
             Tab::new("edit2", "Sign-in", auth),

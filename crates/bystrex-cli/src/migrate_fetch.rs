@@ -155,7 +155,7 @@ impl Exporter {
             .with_context(|| format!("exporter {} did not respond", self.endpoint))?;
         let status = response.status();
         if status == StatusCode::UNAUTHORIZED || status == StatusCode::FORBIDDEN {
-            bail!("the exporter rejected the token: get a new one on the “Move to Bystrex” page in the old site's admin");
+            bail!("the exporter rejected the token: get a new one on the \"Bystrex migration\" page in the old site's admin");
         }
         if status.is_redirection() {
             bail!(

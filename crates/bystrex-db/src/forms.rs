@@ -81,7 +81,7 @@ pub async fn ensure_event(db: &Db, code: &str, form: &FormDef) -> Result<(), DbE
         None,
         &EventType {
             code: event.clone(),
-            name: format!("Web form “{}” was filled in", form.name),
+            name: format!("Web form \"{}\" was filled in", form.name),
             description: form.mail_description(),
             sort: 500,
         },

@@ -69,7 +69,7 @@ fn legacy_and_canonical_give_same_spec() {
         own.url("/vacancies/", &s, |_| Vec::new()),
         "/vacancies/f/city-kazan,moskva/salary-90000..200000/"
     );
-    // The previous system did not write transliteration: such a value is unknown and skipped.
+    // 1C-Bitrix did not write transliteration: such a value is unknown and skipped.
     assert!(LegacyFilter::parse("city-is-moskva", &s)
         .resolve(&s, known)
         .is_empty());

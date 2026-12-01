@@ -67,7 +67,7 @@ async fn validate(
         ));
     } else if users::login_taken(page.db, &input.login, id).await? {
         errors.push(format!(
-            "A user with login “{}” already exists.",
+            "A user with login \"{}\" already exists.",
             input.login
         ));
     }
@@ -162,7 +162,7 @@ async fn view(
         tabs.extend(super::user_socserv::tab(page, id).await?);
     }
     let title = match id {
-        Some(_) => format!("User “{}”", input.login),
+        Some(_) => format!("User \"{}\"", input.login),
         None => "New user".to_owned(),
     };
     Ok(FormView {

@@ -159,7 +159,7 @@ pub fn is_folder(path: &str) -> bool {
         && path.split('/').all(|part| part != "." && part != "..")
 }
 
-/// Menu name: Latin letters, digits, `_` and `-`.
+/// Menu name: ASCII letters, digits, `_` and `-`.
 pub fn is_name(name: &str) -> bool {
     !name.is_empty()
         && name.len() <= 64

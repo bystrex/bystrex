@@ -151,13 +151,13 @@ async fn hostile_input_is_escaped() {
 async fn builtin_templates_render_on_page() {
     let site = TestSite::new().await;
     site.write(
-        "pages/lenta.html",
+        "pages/feed.html",
         "---\ntitle: Feed\n---\n\
          {{ block(\"bx:news.list\", IBLOCK_ID=\"news\", NEWS_COUNT=2, PROPERTY_CODE=[\"SOURCE\"]) }}\
-         {{ block(\"bx:news.detail\", IBLOCK_ID=\"news\", ELEMENT_CODE=\"itogi-goda\", PROPERTY_CODE=[\"SOURCE\"]) }}",
+         {{ block(\"bx:news.detail\", IBLOCK_ID=\"news\", ELEMENT_CODE=\"year-in-review\", PROPERTY_CODE=[\"SOURCE\"]) }}",
     );
     let state = site.state(Mode::Dev).await;
-    let page = get(&state, "/lenta/").await;
+    let page = get(&state, "/feed/").await;
     assert_eq!(page.status, StatusCode::OK, "{}", page.body);
     assert!(page.body.contains("bx-news-detail"), "{}", page.body);
     assert!(page.body.contains("Year in review"), "{}", page.body);
@@ -190,14 +190,14 @@ async fn missing_detail_shows_message_and_404_by_params() {
     for (args, status, want) in cases {
         let site = TestSite::new().await;
         site.write(
-            "pages/kartochka.html",
+            "pages/card.html",
             &format!(
                 "---\ntitle: Card\n---\nORIGINAL\
                  {{{{ block(\"bx:news.detail\", IBLOCK_ID=\"news\", ELEMENT_CODE=\"net-takoy\"{args}) }}}}"
             ),
         );
         let state = site.state(Mode::Dev).await;
-        let page = get(&state, "/kartochka/").await;
+        let page = get(&state, "/card/").await;
         assert_eq!(page.status, status, "{args}: {}", page.body);
         assert!(page.body.contains("ORIGINAL"), "{args}: {}", page.body);
         assert!(
@@ -211,12 +211,12 @@ async fn missing_detail_shows_message_and_404_by_params() {
 
     let site = TestSite::new().await;
     site.write(
-        "pages/kartochka.html",
+        "pages/card.html",
         "---\ntitle: Card\n---\nORIGINAL\
          {{ block(\"bx:news.detail\", IBLOCK_ID=\"news\", ELEMENT_CODE=\"net-takoy\", SHOW_404=\"Y\") }}",
     );
     let state = site.state(Mode::Dev).await;
-    let page = get(&state, "/kartochka/").await;
+    let page = get(&state, "/card/").await;
     assert_eq!(page.status, StatusCode::NOT_FOUND, "{}", page.body);
     assert!(!page.body.contains("ORIGINAL"), "{}", page.body);
     assert!(!page.body.contains("errortext"), "{}", page.body);

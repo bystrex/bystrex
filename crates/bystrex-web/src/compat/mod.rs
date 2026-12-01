@@ -1,5 +1,5 @@
 //! The template compatibility layer: `arResult`/`arParams` data in the same
-//! shape as the previous system's standard components. Examples are in
+//! shape as 1C-Bitrix's standard components. Examples are in
 //! `fixtures/compat/template-data.json`; strings and dates are in
 //! `bystrex_core::compat`.
 //!
@@ -139,7 +139,7 @@ pub(crate) fn put(map: &mut Map<String, Value>, key: &str, raw: Value) {
     map.insert(format!("~{key}"), raw);
 }
 
-/// The previous system returns an empty dictionary as an empty list `[]`.
+/// 1C-Bitrix returns an empty dictionary as an empty list `[]`.
 pub(crate) fn php_map(map: Map<String, Value>) -> Value {
     if map.is_empty() {
         Value::Array(Vec::new())

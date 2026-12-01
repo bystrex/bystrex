@@ -283,7 +283,7 @@ pub fn section(out: &mut String, list: &[Assigned]) {
                 "- [x] {name} {when} — not shown: a template without a condition comes earlier in sort order"
             ),
             Status::Manual => format!(
-                "- [ ] {name} {when} — the condition is not moved automatically: add a \
+                "- [ ] {name} {when} — the condition is not migrated automatically: add a \
                  `[[site.template_rule]]` rule or `layout` on the pages where it holds"
             ),
         };

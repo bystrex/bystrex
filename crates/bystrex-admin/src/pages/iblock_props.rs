@@ -21,7 +21,7 @@ const TYPES: &[(PropertyType, &str, &str)] = &[
     (PropertyType::Html, "html", "HTML/text"),
     (PropertyType::Date, "date", "Date"),
     (PropertyType::Bool, "bool", "Yes/No"),
-    (PropertyType::Reference, "reference", "Reference book"),
+    (PropertyType::Reference, "reference", "Reference table"),
 ];
 
 fn type_key(kind: PropertyType) -> &'static str {
@@ -93,7 +93,7 @@ const COLUMNS: &[&str] = &[
     "Sort",
     "Code",
     "List values",
-    "Reference book",
+    "Reference table",
     "Del.",
 ];
 
@@ -120,8 +120,8 @@ pub(super) fn tab(
         },
     )
     .hint(
-        "List values, one per line. “Filter” puts the property in the smart filter, \
-         “Sort” lets the list be sorted by the property.",
+        "List values, one per line. \"Filter\" puts the property in the smart filter, \
+         \"Sort\" lets the list be sorted by the property.",
     )];
     if !auto.is_empty() {
         out.push(Field::heading(
@@ -172,7 +172,7 @@ pub(super) fn from_form(
         }
         if !is_code(&code) {
             errors.push(format!(
-                "Property “{name}”: code “{code}”: Latin letters, digits and _ are allowed, not starting with a digit."
+                "Property \"{name}\": code \"{code}\": ASCII letters, digits and _ are allowed, not starting with a digit."
             ));
             continue;
         }

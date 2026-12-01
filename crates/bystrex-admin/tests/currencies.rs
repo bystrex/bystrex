@@ -34,7 +34,7 @@ async fn admin_adds_currency_rate_and_format() {
     let desk = admin.get("/bitrix/admin/").await;
     assert!(
         desk.body.contains("currencies.php"),
-        "“Currencies” menu item"
+        "\"Currencies\" menu item"
     );
 
     admin.get(EDIT).await;

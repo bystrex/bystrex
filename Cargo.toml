@@ -8,6 +8,10 @@ edition = "2021"
 rust-version = "1.94"
 license = "MIT"
 repository = "https://github.com/bystrex/bystrex"
+homepage = "https://bystrex.dev"
+authors = ["The Bystrex contributors"]
+keywords = ["cms", "bitrix", "1c", "sqlite", "website"]
+categories = ["web-programming::http-server", "command-line-utilities"]
 
 [workspace.dependencies]
 bystrex-1c = { path = "crates/bystrex-1c", version = "0.0.1" }

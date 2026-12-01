@@ -7,7 +7,7 @@ use axum::http::StatusCode;
 use bystrex_web::{check, Mode};
 use common::{get, TestSite};
 
-const ELEMENT_URL: &str = "/news/company/2026/otkrytie-novogo-ofisa/";
+const ELEMENT_URL: &str = "/news/company/2026/new-office-opening/";
 
 #[tokio::test(flavor = "multi_thread")]
 async fn clean_project_passes() {

@@ -1,7 +1,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
-//! "Content → Reference books" (Highload block): the reference book
+//! "Content → Reference tables" (Highload block): the reference table
 //! list, records, "Add record", `highloadblock` module permissions.
-//! Attacks: markup in the name, a foreign reference book and record, a file outside
+//! Attacks: markup in the name, a foreign reference table and record, a file outside
 //! the media library, invalid field values, POST without the token and without permission.
 
 mod common;
@@ -55,7 +55,7 @@ async fn reference_items_from_admin() {
     site.user("admin", &[groups::ADMINS]).await;
     let mut admin = site.login("admin").await;
     let desk = admin.get("/bitrix/admin/").await;
-    assert!(desk.body.contains("Reference books") && desk.body.contains("Colors"));
+    assert!(desk.body.contains("Reference tables") && desk.body.contains("Colors"));
 
     let index = admin
         .get("/bitrix/admin/highloadblock_index.php?lang=ru")
@@ -166,7 +166,7 @@ async fn reference_items_from_admin() {
     }
     assert_eq!(references::count(&site.db, "colors").await.unwrap(), 2);
 
-    // A foreign reference book and a record of another reference book: "not found".
+    // A foreign reference table and a record of another reference table: "not found".
     let xl = references::by_xml_id(&site.db, "sizes", "xl")
         .await
         .unwrap()
@@ -199,7 +199,7 @@ async fn reference_items_from_admin() {
         &site.db,
         None,
         &groups::GroupInput {
-            name: "Reference books: read".into(),
+            name: "Reference tables: read".into(),
             active: true,
             sort: 100,
             ..groups::GroupInput::default()

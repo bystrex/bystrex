@@ -132,7 +132,7 @@ enum Fate {
     Done(&'static str),
     /// Present in Bystrex, but enabled or configured by hand.
     Manual(&'static str),
-    /// Bystrex has no counterpart yet.
+    /// Bystrex has no equivalent yet.
     Later(&'static str),
     /// Not needed on the new site.
     Unneeded(&'static str),
@@ -146,23 +146,23 @@ fn module_fate(id: &str) -> Option<Fate> {
         "search" => Done("search: the index is built on import"),
         "fileman" => Done("pages in `pages/`, menus in `menu/*.toml`"),
         "seo" => {
-            Done("infoblock SEO templates and ready values are moved; `sitemap.xml` is built automatically")
+            Done("infoblock SEO templates and ready values are migrated; `sitemap.xml` is built automatically")
         }
         "socialservices" => Manual("social sign-in: app keys are set in the admin"),
-        "form" => Done("web forms in `forms/*.toml`; results are not moved"),
-        "catalog" => Manual("the “Catalog” module: `[modules] catalog = true` in `bystrex.toml`"),
-        "sale" | "currency" => Manual("the “Shop” module: `[modules] shop = true` in `bystrex.toml`"),
-        "highloadblock" => Done("reference books: schema in `schema/*.auto.toml`, records in the database"),
-        "subscribe" | "sender" => Later("the “Marketing” module"),
+        "form" => Done("web forms in `forms/*.toml`; results are not migrated"),
+        "catalog" => Manual("the \"Catalog\" module: `[modules] catalog = true` in `bystrex.toml`"),
+        "sale" | "currency" => Manual("the \"Shop\" module: `[modules] shop = true` in `bystrex.toml`"),
+        "highloadblock" => Done("reference tables: schema in `schema/*.auto.toml`, records in the database"),
+        "subscribe" | "sender" => Later("the \"Marketing\" module"),
         "blog" | "forum" | "vote" | "socialnetwork" | "idea" | "learning" => {
-            Later("the “Communities” module")
+            Later("the \"Communities\" module")
         }
         "security" => Unneeded("protection is built into the core, see SECURITY.md"),
         "perfmon" | "compression" | "scale" | "cluster" => {
             Unneeded("performance is a property of the core")
         }
-        "clouds" => Unneeded("files moved to `data/upload/`"),
-        "bitrixcloud" | "translate" | "ui" => Unneeded("a service module of the old system"),
+        "clouds" => Unneeded("files migrated to `data/upload/`"),
+        "bitrixcloud" | "translate" | "ui" => Unneeded("a 1C-Bitrix service module"),
         _ => return None,
     })
 }
@@ -219,11 +219,11 @@ pub fn checklist(audit: &AuditRecord, assigned: &[crate::migrate_assign::Assigne
                 Some(Fate::Later(note)) => format!("- [ ] {name} — not yet: {note}"),
                 Some(Fate::Unneeded(note)) => format!("- [x] {name} — not needed: {note}"),
                 None if m.id.contains('.') => format!(
-                    "- [ ] {name} — a third-party module: move the logic to a plugin in \
+                    "- [ ] {name} — a third-party module: port the logic to a plugin in \
                      `local/php_interface/` or a module in `local/modules/`"
                 ),
                 None => {
-                    format!("- [ ] {name} — Bystrex has no counterpart: decide whether you need it")
+                    format!("- [ ] {name} — Bystrex has no equivalent: decide whether you need it")
                 }
             };
             out.push_str(&line);
@@ -241,7 +241,7 @@ pub fn checklist(audit: &AuditRecord, assigned: &[crate::migrate_assign::Assigne
             let name = t
                 .name
                 .as_deref()
-                .map(|n| format!(" “{}”", text(n)))
+                .map(|n| format!(" \"{}\"", text(n)))
                 .unwrap_or_default();
             let path = t
                 .path
@@ -271,8 +271,8 @@ pub fn checklist(audit: &AuditRecord, assigned: &[crate::migrate_assign::Assigne
                 format!(" → {}", code(&e.handler))
             };
             let analog = match event_analog(&e.event) {
-                Some(name) => format!("move to a plugin, Bystrex event {}", code(name)),
-                None => "Bystrex has no counterpart".to_owned(),
+                Some(name) => format!("port to a plugin, Bystrex event {}", code(name)),
+                None => "Bystrex has no equivalent".to_owned(),
             };
             let _ = writeln!(
                 out,
@@ -309,7 +309,7 @@ pub fn checklist(audit: &AuditRecord, assigned: &[crate::migrate_assign::Assigne
         out.push_str(
             "\n### Menu extensions\n\nThese files added menu items with code that \
              was not recognized as a plain `bitrix:menu.sections` call. Only the items \
-             from menu files were moved: add the missing ones to `menu/`, infoblock sections — \
+             from menu files were migrated: add the missing ones to `menu/`, infoblock sections — \
              with the line `sections = { iblock = \"code\", depth = 1 }` in the folder menu.\n\n",
         );
         for path in audit.menu_ext.iter().take(MAX_ITEMS) {
@@ -321,7 +321,7 @@ pub fn checklist(audit: &AuditRecord, assigned: &[crate::migrate_assign::Assigne
 }
 
 /// `urlrewrite.php` rules: a SEF component rule is covered by infoblock masks,
-/// a custom rule rewrites the address inside the previous system, so its addresses must
+/// a custom rule rewrites the address inside 1C-Bitrix, so its addresses must
 /// be redirected or turned into a page.
 fn rewrites(out: &mut String, rules: &[AuditRewrite]) {
     out.push_str(

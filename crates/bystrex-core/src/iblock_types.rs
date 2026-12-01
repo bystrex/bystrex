@@ -114,7 +114,7 @@ pub fn load(root: &Path, diags: &mut Vec<Diagnostic>) -> Vec<IblockType> {
             diags.push(Diagnostic::error(
                 "BX210",
                 TYPES_FILE,
-                format!("type \"{}\": Latin letters, digits and _ are allowed", t.id),
+                format!("type \"{}\": ASCII letters, digits and _ are allowed", t.id),
             ));
         }
         if types[..i].iter().any(|o| o.id == t.id) {

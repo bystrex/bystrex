@@ -22,7 +22,7 @@ const MAX_EXPRESSION: usize = 2000;
 pub enum QueryError {
     #[error("Unbalanced parenthesis")]
     Bracket,
-    #[error("Error near “{0}”")]
+    #[error("Error near \"{0}\"")]
     Syntax(String),
     #[error("Empty search query (the query has no letters or digits).")]
     Empty,

@@ -1,5 +1,5 @@
 //! Addresses by templates from component parameters: `DETAIL_URL`, `SECTION_URL`,
-//! `IBLOCK_URL` (`SetUrlTemplates` of the previous system's selection). An empty template
+//! `IBLOCK_URL` (`SetUrlTemplates` of 1C-Bitrix's selection). An empty template
 //! gives the address from the infoblock masks. The complex component passes the addresses
 //! of its SEF folder this way.
 

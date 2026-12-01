@@ -44,7 +44,7 @@ impl Table {
 
 /// Code for a record with the base code `base`. An existing record (`existing` is
 /// its id and previous code) keeps its previous code if it starts with `base`
-/// (differs by a suffix), as in the previous system; otherwise `base`, `base_1`,
+/// (differs by a suffix), as in 1C-Bitrix; otherwise `base`, `base_1`,
 /// `base_2`, …, the first free one in the infoblock. `base_taken` tells whether `base` is
 /// taken by another record, if the caller already found that out.
 pub(super) async fn settle(

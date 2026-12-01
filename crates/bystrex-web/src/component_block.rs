@@ -1,5 +1,5 @@
 //! Blocks with the compatibility layer: `bx:news.list`, `bx:news.detail`,
-//! `bx:search.page` and the complex `bx:news`. Call parameters match the previous system's component,
+//! `bx:search.page` and the complex `bx:news`. Call parameters match 1C-Bitrix's component,
 //! the template gets `arResult` and `arParams` (`compat`).
 
 use bystrex_core::Project;

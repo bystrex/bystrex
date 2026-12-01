@@ -62,7 +62,7 @@ pub fn modules(site: &Site) -> Vec<ModuleRights> {
         ),
         module(
             "highloadblock",
-            "Reference books (Highload blocks)",
+            "Reference tables (Highload blocks)",
             &[
                 ("D", "Access denied"),
                 ("R", "View records"),

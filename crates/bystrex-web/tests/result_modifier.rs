@@ -44,14 +44,14 @@ fn page(site: &TestSite, name: &str, template: &str) {
 async fn modifier_changes_result_before_template() {
     let site = TestSite::new().await;
     setup(&site, FOLDER, MODIFIER);
-    page(&site, "lenta", "mod");
+    page(&site, "feed", "mod");
     let state = site.state(Mode::Dev).await;
     assert!(
         state.plugin_errors().is_empty(),
         "{:?}",
         state.plugin_errors()
     );
-    let reply = get(&state, "/lenta/").await;
+    let reply = get(&state, "/feed/").await;
     assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
     let body = &reply.body;
     assert!(body.contains("<li>NEW OFFICE OPENING</li>"), "{body}");
@@ -136,8 +136,8 @@ async fn modifier_failures_are_contained() {
         .file
         .ends_with("news.list/silent/result_modifier.js"));
 
-    page(&site, "lenta", "mod");
-    let reply = get(&state, "/lenta/").await;
+    page(&site, "feed", "mod");
+    let reply = get(&state, "/feed/").await;
     assert!(!reply.body.contains("SHARED"), "{}", reply.body);
     assert!(reply.body.contains("NEW OFFICE OPENING"), "{}", reply.body);
 
@@ -162,7 +162,7 @@ async fn modifier_failures_are_contained() {
     assert!(started.elapsed() < Duration::from_secs(5));
 
     // After the errors the handlers work.
-    let reply = get(&state, "/lenta/").await;
+    let reply = get(&state, "/feed/").await;
     assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
     assert!(reply.body.contains("NEW OFFICE OPENING"), "{}", reply.body);
 }

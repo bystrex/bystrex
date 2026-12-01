@@ -94,7 +94,7 @@ fn view(
     };
     FormView {
         title: if s.existing {
-            format!("Information block “{}”: settings", s.header.name)
+            format!("Information block \"{}\": settings", s.header.name)
         } else {
             "New information block".into()
         },
@@ -190,12 +190,12 @@ pub(crate) async fn show(page: &Page<'_>) -> Result<Response, AdminError> {
     let references: Vec<String> = project.references.iter().map(|r| r.code.clone()).collect();
     if !state.existing {
         if !is_code(&code) {
-            errors.push("Symbolic code: Latin letters, digits and _ are allowed, not starting with a digit.".into());
+            errors.push("Symbolic code: ASCII letters, digits and _ are allowed, not starting with a digit.".into());
         } else if project.iblock(&code).is_some()
             || references.contains(&code)
             || manual_path(&project.root, &code).exists()
         {
-            errors.push(format!("Code “{code}” is already taken."));
+            errors.push(format!("Code \"{code}\" is already taken."));
         }
     }
     if header.name.is_empty() {
@@ -240,7 +240,7 @@ pub(crate) async fn show(page: &Page<'_>) -> Result<Response, AdminError> {
             .to_manual_toml()
             .map_err(|e| AdminError::Internal(e.to_string()))?;
         let text = format!(
-            "# Infoblock “{}”. The file is edited by hand and in the admin: Content → Infoblocks.\n\n{text}",
+            "# Infoblock \"{}\". The file is edited by hand and in the admin: Content → Infoblocks.\n\n{text}",
             header.name
         );
         let path = manual_path(&project.root, &code);

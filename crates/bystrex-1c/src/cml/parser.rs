@@ -173,7 +173,7 @@ impl<R: Read> Parser<R> {
         let depth = self.path.len();
         if depth == 0 && name != "КоммерческаяИнформация" {
             return Err(bad(format!(
-                "root “{name}” instead of КоммерческаяИнформация"
+                "root \"{name}\" instead of КоммерческаяИнформация"
             )));
         }
         let parent = self.path.last().map(String::as_str).unwrap_or("");

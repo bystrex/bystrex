@@ -1,6 +1,6 @@
 //! The `main.share` block (`bitrix:main.share`): "share" links for a detail page.
 //!
-//! Differences from the previous system needed for security: the address and
+//! Differences from 1C-Bitrix needed for security: the address and
 //! title are encoded as a URI component, the absolute address is built from
 //! the site's `base_url`, not from the `Host` header; there are no inline scripts:
 //! the panel is shown and hidden by a `<details>` element. Service addresses are
@@ -104,7 +104,7 @@ pub(crate) fn data(given: &Map<String, Json>, lang: &str, base_url: &str) -> Jso
     })
 }
 
-/// `block("bx:main.share", …)`: parameters as in the previous system's component;
+/// `block("bx:main.share", …)`: parameters as in 1C-Bitrix's component;
 /// `SHORTEN_URL_*` are accepted and affect nothing.
 pub(crate) fn run(state: &mut State, kwargs: &Kwargs) -> Result<Value, Error> {
     let mut given = Map::new();

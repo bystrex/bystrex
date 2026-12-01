@@ -28,7 +28,7 @@ fn yes() -> bool {
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct GroupRecord {
-    /// Group ID in the previous system.
+    /// Group ID in 1C-Bitrix.
     pub id: i64,
     /// Symbolic identifier (`STRING_ID`).
     #[serde(default)]
@@ -61,7 +61,7 @@ pub struct IblockRightsRecord {
 /// Checklist line about an infoblock permission that was not migrated.
 pub fn iblock_note(iblock: &str, what: &str, why: &str) -> String {
     format!(
-        "- [ ] infoblock {}: right {} not moved — {why}",
+        "- [ ] infoblock {}: right {} not migrated — {why}",
         code(iblock),
         code(what)
     )
@@ -85,7 +85,7 @@ pub fn is_module(module: &str) -> bool {
             .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_' || c == '.')
 }
 
-/// Permission letter: one uppercase Latin letter.
+/// Permission letter: one uppercase ASCII letter.
 pub fn is_letter(letter: &str) -> bool {
     letter.len() == 1 && letter.chars().all(|c| c.is_ascii_uppercase())
 }
@@ -115,7 +115,7 @@ impl GroupRecord {
                 good.push((module.clone(), letter.clone()));
             } else {
                 notes.push(format!(
-                    "- [ ] group {}: right {} on module {} not moved",
+                    "- [ ] group {}: right {} on module {} not migrated",
                     self.id,
                     code(letter),
                     code(module)
@@ -130,8 +130,8 @@ impl GroupRecord {
 pub fn moved_note(legacy: i64, id: i64, name: &str) -> String {
     let name = name.replace(['\n', '\r', '`'], " ");
     format!(
-        "- [ ] group {legacy} “{name}”: ID {legacy} is taken, the new ID is {id}; fix \
-         the `IsInGroup({legacy})` checks and group lists in the moved code"
+        "- [ ] group {legacy} \"{name}\": ID {legacy} is taken, the new ID is {id}; fix \
+         the `IsInGroup({legacy})` checks and group lists in the migrated code"
     )
 }
 
@@ -145,7 +145,7 @@ pub const EVERYONE_WHY: &str = "above read for anonymous users; grant it by hand
 /// Checklist line: the "All users" group permission was not migrated.
 pub fn everyone_note(module: &str, letter: &str) -> String {
     format!(
-        "- [ ] group “All users”: right {} on module {} not moved — {EVERYONE_WHY}",
+        "- [ ] group \"All users\": right {} on module {} not migrated — {EVERYONE_WHY}",
         code(letter),
         code(module)
     )
@@ -154,7 +154,7 @@ pub fn everyone_note(module: &str, letter: &str) -> String {
 /// Checklist line: the symbolic identifier was not migrated.
 pub fn code_note(legacy: i64, group_code: &str) -> String {
     format!(
-        "- [ ] group {legacy}: symbolic ID {} is invalid or taken — not moved",
+        "- [ ] group {legacy}: symbolic ID {} is invalid or taken — not migrated",
         code(group_code)
     )
 }

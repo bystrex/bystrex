@@ -142,8 +142,8 @@ fn migrate_comment_cannot_close_early() {
     assert!(done.jinja.ends_with("#}"), "{}", done.jinja);
 }
 
-/// First-level `arParams` and the strings of their arrays are escaped by the previous
-/// system, so they are output as is; deeper values and `~` keys are escaped by Jinja.
+/// First-level `arParams` and the strings of their arrays are escaped by 1C-Bitrix,
+/// so they are output as is; deeper values and `~` keys are escaped by Jinja.
 #[test]
 fn params_trust_stops_at_first_level() {
     let out = jinja(

@@ -330,7 +330,7 @@ async fn verify_compares_with_old_site_live() {
     assert_eq!(code, ExitCode::SUCCESS);
     let report = read(&dir, "data/migration-report.html");
     assert!(
-        report.contains("title: on the old site “Old title”"),
+        report.contains("title: on the old site &quot;Old title&quot;"),
         "{report}"
     );
     // The h1 matched, so there is no note about it; the foreign redirect was not followed.

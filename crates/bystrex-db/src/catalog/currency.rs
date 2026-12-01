@@ -102,7 +102,7 @@ pub fn default_format(code: &str) -> Format {
 const FIELDS: &str = "code, digits, is_base, nominal, rate_e4, sort, template, dec_point, \
                       thousands_sep, decimals, hide_zero";
 
-/// Currency code: 1 to 3 uppercase Latin letters.
+/// Currency code: 1 to 3 uppercase ASCII letters.
 pub fn valid_code(code: &str) -> bool {
     (1..=3).contains(&code.len()) && code.bytes().all(|b| b.is_ascii_uppercase())
 }
@@ -178,7 +178,7 @@ pub async fn set_base(db: &Db, code: &str) -> Result<Result<(), String>, DbError
 }
 
 /// Adds a rate for a date (`CCurrencyRates::Add`). `Ok(Err(text))` is a refusal
-/// with the reason, as in the previous system.
+/// with the reason, as in 1C-Bitrix.
 pub async fn add_rate(
     db: &Db,
     code: &str,

@@ -23,7 +23,7 @@ pub struct FileRecord {
 /// The content lies in the project's uploads folder at `path`; the record describes it.
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
 pub struct MediaRecord {
-    /// File ID in the previous system; element images refer to it.
+    /// File ID in 1C-Bitrix; element images refer to it.
     pub id: i64,
     /// Path in the uploads folder: `iblock/3a1/promo.jpg` → address `/upload/iblock/3a1/promo.jpg`.
     pub path: String,

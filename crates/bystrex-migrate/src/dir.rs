@@ -120,7 +120,7 @@ impl Job<'_> {
                 self.report.note(
                     rel,
                     0,
-                    "the file is not UTF-8: convert it and repeat the move",
+                    "the file is not UTF-8: convert it and repeat the migration",
                 );
                 Ok(None)
             }

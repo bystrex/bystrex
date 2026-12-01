@@ -109,7 +109,7 @@ fn view(t: &EventType, existing: bool, errors: Vec<String>, saved: bool) -> Form
         Field::new("text", "EVENT_NAME", "Event type")
             .value(&t.code)
             .required(true)
-            .hint("the code that triggers the event from code: FEEDBACK_FORM; Latin capitals, digits and _"),
+            .hint("the code that triggers the event from code: FEEDBACK_FORM; uppercase ASCII letters, digits and _"),
         Field::new("text", "NAME", "Name")
             .value(&t.name)
             .required(true),

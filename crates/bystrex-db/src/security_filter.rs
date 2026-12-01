@@ -45,7 +45,7 @@ pub async fn get(db: &Db) -> Result<FilterSettings, DbError> {
 pub async fn save(db: &Db, settings: &FilterSettings) -> Result<(), DbError> {
     if !ACTIONS.contains(&settings.action.as_str()) {
         return Err(DbError::InvalidArgument(format!(
-            "reaction “{}”: expected filter, clear or none",
+            "reaction \"{}\": expected filter, clear or none",
             settings.action
         )));
     }
