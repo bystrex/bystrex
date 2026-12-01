@@ -22,7 +22,7 @@ bystrex-web = { path = "crates/bystrex-web", version = "0.0.1" }
 
 ammonia = "4"
 anyhow = "1"
-argon2 = "0.5"
+argon2 = "0.6"
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "query"] }
 encre-css = "0.21"
 getrandom = "0.2"
