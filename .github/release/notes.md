@@ -16,7 +16,7 @@ Or by hand: download the archive, check it against `SHA256SUMS` (`sha256sum -c S
 | Linux x86_64 | `x86_64-unknown-linux-musl.tar.gz` |
 | Linux ARM64 | `aarch64-unknown-linux-musl.tar.gz` |
 
-On macOS and Windows, build Bystrex from source: `cargo build --release -p bystrex-cli` (Rust 1.94+).
+On macOS and Windows, install Bystrex from crates.io: `cargo install bystrex-cli --locked` (Rust 1.94+).
 
 ## Verifying authenticity
 

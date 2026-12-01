@@ -23,6 +23,8 @@ No PHP, no external database, no Redis, no separate search server. Docker is opt
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-555" alt="MIT license"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-22C55E" alt="PRs welcome"></a>
   <br>
+  <a href="https://github.com/bystrex/bystrex/releases/latest"><img src="https://img.shields.io/github/v/release/bystrex/bystrex?include_prereleases&sort=semver" alt="Latest release"></a>
+  <a href="https://crates.io/crates/bystrex-cli"><img src="https://img.shields.io/crates/v/bystrex-cli?logo=rust" alt="crates.io"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/bystrex/bystrex"><img src="https://api.scorecard.dev/projects/github.com/bystrex/bystrex/badge" alt="OpenSSF Scorecard"></a>
   <a href="https://github.com/bystrex/bystrex/actions/workflows/codeql.yml"><img src="https://github.com/bystrex/bystrex/actions/workflows/codeql.yml/badge.svg" alt="CodeQL"></a>
   <img src="https://img.shields.io/badge/MSRV-1.94-CE422B?logo=rust&logoColor=white" alt="Minimum supported Rust version: 1.94">
@@ -63,7 +65,7 @@ curl -fsSL https://raw.githubusercontent.com/bystrex/bystrex/main/install.sh | s
 bystrex init my-site && cd my-site && bystrex dev   # http://127.0.0.1:8080
 ```
 
-macOS and Windows: build from source for now, `cargo build --release -p bystrex-cli` (Rust 1.94+). Releases also carry `.mcpb` bundles for desktop MCP clients; in the MCP Registry the server is `io.github.bystrex/bystrex`.
+macOS and Windows: build from source for now, `cargo install bystrex-cli --locked` (Rust 1.94+). Releases also carry `.mcpb` bundles for desktop MCP clients; in the MCP Registry the server is `io.github.bystrex/bystrex`.
 
 ## What is Bystrex
 

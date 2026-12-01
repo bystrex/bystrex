@@ -22,7 +22,7 @@ fi
 case "$(uname -s)-$(uname -m)" in
   Linux-x86_64 | Linux-amd64) target=x86_64-unknown-linux-musl ;;
   Linux-aarch64 | Linux-arm64) target=aarch64-unknown-linux-musl ;;
-  *) fail "no ready build for $(uname -s) $(uname -m); build from source: cargo build --release -p bystrex-cli" ;;
+  *) fail "no ready build for $(uname -s) $(uname -m); install from crates.io: cargo install bystrex-cli --locked" ;;
 esac
 
 tmp=$(mktemp -d)

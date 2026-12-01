@@ -23,6 +23,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-555" alt="Лицензия MIT"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-22C55E" alt="Пулреквесты приветствуются"></a>
   <br>
+  <a href="https://github.com/bystrex/bystrex/releases/latest"><img src="https://img.shields.io/github/v/release/bystrex/bystrex?include_prereleases&sort=semver" alt="Последний релиз"></a>
+  <a href="https://crates.io/crates/bystrex-cli"><img src="https://img.shields.io/crates/v/bystrex-cli?logo=rust" alt="crates.io"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/bystrex/bystrex"><img src="https://api.scorecard.dev/projects/github.com/bystrex/bystrex/badge" alt="OpenSSF Scorecard"></a>
   <a href="https://github.com/bystrex/bystrex/actions/workflows/codeql.yml"><img src="https://github.com/bystrex/bystrex/actions/workflows/codeql.yml/badge.svg" alt="CodeQL"></a>
   <img src="https://img.shields.io/badge/MSRV-1.94-CE422B?logo=rust&logoColor=white" alt="Минимальная версия Rust: 1.94">
@@ -72,7 +74,7 @@ curl -fsSL https://raw.githubusercontent.com/bystrex/bystrex/main/install.sh | s
 bystrex init my-site && cd my-site && bystrex dev   # http://127.0.0.1:8080
 ```
 
-macOS и Windows — пока из исходников: `cargo build --release -p bystrex-cli` (Rust 1.94+). Для настольных MCP-клиентов в релизе есть пакеты `.mcpb`; в реестре MCP сервер называется `io.github.bystrex/bystrex`.
+macOS и Windows — пока из исходников: `cargo install bystrex-cli --locked` (Rust 1.94+). Для настольных MCP-клиентов в релизе есть пакеты `.mcpb`; в реестре MCP сервер называется `io.github.bystrex/bystrex`.
 
 ## Что такое Bystrex
 
