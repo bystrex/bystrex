@@ -323,7 +323,7 @@ dependencies = [
  "bystrex-search",
  "bystrex-web",
  "encoding_rs",
- "getrandom 0.2.17",
+ "getrandom 0.4.3",
  "http-body-util",
  "minijinja",
  "percent-encoding",
@@ -392,7 +392,7 @@ name = "bystrex-db"
 version = "0.0.1"
 dependencies = [
  "bystrex-core",
- "getrandom 0.2.17",
+ "getrandom 0.4.3",
  "serde",
  "serde_json",
  "sha2",
@@ -469,7 +469,7 @@ dependencies = [
  "bystrex-search",
  "crc32fast",
  "encre-css",
- "getrandom 0.2.17",
+ "getrandom 0.4.3",
  "http-body-util",
  "lettre",
  "minijinja",
