@@ -104,7 +104,7 @@ impl SearchIndex {
             )?;
             (top.into_iter().map(|(_, a)| a).collect(), total)
         } else {
-            let (top, total) = searcher.search(&query, &(top, Count))?;
+            let (top, total) = searcher.search(&query, &(top.order_by_score(), Count))?;
             (top.into_iter().map(|(_, a)| a).collect(), total)
         };
         let mut snippets = SnippetGenerator::create(&searcher, &query, f.body)?;

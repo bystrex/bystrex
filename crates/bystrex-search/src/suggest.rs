@@ -189,7 +189,7 @@ impl SearchIndex {
         let query = BooleanQuery::new(clauses);
 
         let searcher = self.reader.searcher();
-        let top = searcher.search(&query, &TopDocs::with_limit(CANDIDATES))?;
+        let top = searcher.search(&query, &TopDocs::with_limit(CANDIDATES).order_by_score())?;
         let mut ranked = Vec::with_capacity(top.len());
         for (_, address) in top {
             let doc: TantivyDocument = searcher.doc(address)?;

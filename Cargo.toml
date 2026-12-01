@@ -26,10 +26,10 @@ bystrex-web = { path = "crates/bystrex-web", version = "0.0.1" }
 
 ammonia = "4"
 anyhow = "1"
-argon2 = "0.5"
+argon2 = "0.6"
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "query"] }
 encre-css = "0.21"
-getrandom = "0.2"
+getrandom = "0.4"
 clap = { version = "4", features = ["derive", "env"] }
 http-body-util = "0.1"
 hyper = { version = "1", features = ["server", "http1"] }
@@ -45,18 +45,18 @@ semver = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "sqlite", "derive"] }
-tantivy = "0.25"
+tantivy = "0.27"
 tempfile = "3"
 thiserror = "2"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "signal", "fs", "sync"] }
 toml = "1"
 crc32fast = "1"
-base64 = "0.22"
+base64 = "0.23"
 encoding_rs = "0.8"
 encoding_rs_io = "0.1"
 quick-xml = "0.42"
 # Only reading zip from 1C; no encryption and no rare compression methods.
-zip = { version = "=9.4.2", default-features = false, features = ["deflate-flate2"] }
+zip = { version = "=9.6.1", default-features = false, features = ["deflate-flate2"] }
 # Decompression backend for zip: pure Rust.
 flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
 tower = { version = "0.5", features = ["util"] }

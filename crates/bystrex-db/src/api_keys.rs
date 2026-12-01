@@ -39,7 +39,7 @@ fn hash(key: &str) -> String {
 
 fn new_key() -> Result<String, DbError> {
     let mut buf = [0u8; 20];
-    getrandom::getrandom(&mut buf).map_err(|e| DbError::InvalidArgument(e.to_string()))?;
+    getrandom::fill(&mut buf).map_err(|e| DbError::InvalidArgument(e.to_string()))?;
     let body: String = buf.iter().map(|b| format!("{b:02x}")).collect();
     Ok(format!("{KEY_PREFIX}{body}"))
 }

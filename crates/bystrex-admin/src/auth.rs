@@ -1,6 +1,7 @@
 //! Admin login: passwords (Argon2), sessions in a cookie, the form token.
 
-use argon2::password_hash::{PasswordHash, PasswordHasher, PasswordVerifier, SaltString};
+use argon2::password_hash::phc::PasswordHash;
+use argon2::password_hash::{PasswordHasher, PasswordVerifier};
 use argon2::Argon2;
 use axum::http::{header, HeaderMap};
 use bystrex_db::{groups, sessions, users, Db, DbError};
@@ -19,7 +20,7 @@ pub const MIN_PASSWORD: usize = 6;
 
 pub(crate) fn random_hex(bytes: usize) -> Result<String, AdminError> {
     let mut buf = vec![0u8; bytes];
-    getrandom::getrandom(&mut buf).map_err(|e| AdminError::Internal(e.to_string()))?;
+    getrandom::fill(&mut buf).map_err(|e| AdminError::Internal(e.to_string()))?;
     Ok(hex(&buf))
 }
 
@@ -35,10 +36,9 @@ pub(crate) fn token_hash(token: &str) -> String {
 /// Password hash for storage. A slow operation: call it outside the async thread.
 pub fn hash_password(password: &str) -> Result<String, AdminError> {
     let mut salt = [0u8; 16];
-    getrandom::getrandom(&mut salt).map_err(|e| AdminError::Internal(e.to_string()))?;
-    let salt = SaltString::encode_b64(&salt).map_err(|e| AdminError::Internal(e.to_string()))?;
+    getrandom::fill(&mut salt).map_err(|e| AdminError::Internal(e.to_string()))?;
     Argon2::default()
-        .hash_password(password.as_bytes(), &salt)
+        .hash_password_with_salt(password.as_bytes(), &salt)
         .map(|h| h.to_string())
         .map_err(|e| AdminError::Internal(e.to_string()))
 }

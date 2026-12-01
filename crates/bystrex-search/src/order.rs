@@ -3,9 +3,10 @@
 use std::cmp::Reverse;
 use std::sync::Arc;
 
-use tantivy::collector::{CustomScorer, CustomSegmentScorer};
+use tantivy::collector::sort_key::NaturalComparator;
+use tantivy::collector::{SegmentSortKeyComputer, SortKeyComputer};
 use tantivy::columnar::ColumnValues;
-use tantivy::{DocId, SegmentReader};
+use tantivy::{DocId, Score, SegmentReader};
 
 /// Sort key: a larger key is higher in the list. The last item is `id`.
 pub(crate) type OrderKey = (Reverse<i64>, i64, i64);
@@ -18,10 +19,12 @@ pub(crate) struct OrderSegment {
     id: Arc<dyn ColumnValues<i64>>,
 }
 
-impl CustomScorer<OrderKey> for Order {
+impl SortKeyComputer for Order {
+    type SortKey = OrderKey;
     type Child = OrderSegment;
+    type Comparator = NaturalComparator;
 
-    fn segment_scorer(&self, reader: &SegmentReader) -> tantivy::Result<OrderSegment> {
+    fn segment_sort_key_computer(&self, reader: &SegmentReader) -> tantivy::Result<OrderSegment> {
         let ff = reader.fast_fields();
         Ok(OrderSegment {
             sort: ff.i64("sort")?.first_or_default_col(500),
@@ -31,12 +34,20 @@ impl CustomScorer<OrderKey> for Order {
     }
 }
 
-impl CustomSegmentScorer<OrderKey> for OrderSegment {
-    fn score(&mut self, doc: DocId) -> OrderKey {
+impl SegmentSortKeyComputer for OrderSegment {
+    type SortKey = OrderKey;
+    type SegmentSortKey = OrderKey;
+    type SegmentComparator = NaturalComparator;
+
+    fn segment_sort_key(&mut self, doc: DocId, _score: Score) -> OrderKey {
         (
             Reverse(self.sort.get_val(doc)),
             self.date.get_val(doc),
             self.id.get_val(doc),
         )
+    }
+
+    fn convert_segment_sort_key(&self, key: OrderKey) -> OrderKey {
+        key
     }
 }

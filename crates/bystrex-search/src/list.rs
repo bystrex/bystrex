@@ -12,7 +12,7 @@ use bystrex_core::schema::{IblockSchema, PropertyType};
 use serde::Serialize;
 use serde_json::{json, Map, Value};
 use tantivy::aggregation::agg_req::Aggregations;
-use tantivy::aggregation::{AggregationCollector, AggregationLimitsGuard};
+use tantivy::aggregation::{AggContextParams, AggregationCollector};
 use tantivy::collector::{Count, TopDocs};
 use tantivy::query::{BooleanQuery, EmptyQuery, Occur, Query, RangeQuery, TermQuery, TermSetQuery};
 use tantivy::schema::IndexRecordOption;
@@ -124,11 +124,9 @@ impl SearchIndex {
         let narrowed = clauses.iter().any(Option::is_some);
         let top = TopDocs::with_limit(q.limit.max(1))
             .and_offset(q.offset)
-            .custom_score(Order);
-        let collector = AggregationCollector::from_aggs(
-            aggregations(&free)?,
-            AggregationLimitsGuard::default(),
-        );
+            .order_by(Order);
+        let collector =
+            AggregationCollector::from_aggs(aggregations(&free)?, AggContextParams::default());
         let (total, docs, aggs) =
             searcher.search(&BooleanQuery::new(with(None)), &(Count, top, collector))?;
         let mut counts = serde_json::to_value(aggs)?;
@@ -203,7 +201,7 @@ fn run_aggs(
         return Ok(Value::Object(Map::new()));
     }
     let collector =
-        AggregationCollector::from_aggs(aggregations(defs)?, AggregationLimitsGuard::default());
+        AggregationCollector::from_aggs(aggregations(defs)?, AggContextParams::default());
     let result = searcher.search(&BooleanQuery::new(dup(clauses)), &collector)?;
     Ok(serde_json::to_value(result)?)
 }

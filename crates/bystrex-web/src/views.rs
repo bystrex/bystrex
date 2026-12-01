@@ -34,7 +34,7 @@ pub(crate) struct Views {
 impl Default for Views {
     fn default() -> Self {
         let mut buf = [0u8; 16];
-        let nonce = getrandom::getrandom(&mut buf)
+        let nonce = getrandom::fill(&mut buf)
             .ok()
             .map(|()| buf.iter().map(|b| format!("{b:02x}")).collect());
         Views {
