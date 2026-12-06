@@ -6,6 +6,7 @@
 pub mod api_keys;
 pub mod backup;
 pub mod catalog;
+pub mod changes;
 pub mod element_write;
 pub mod elements;
 pub mod error;

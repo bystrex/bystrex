@@ -64,3 +64,13 @@ headers = true
 # Record exchange sessions to data/1c_sessions/ (for fixtures/1c/sessions/).
 # The password and session keys are not written; export files are.
 # record = false
+
+[cache]
+# Serve repeated pages to visitors who are not signed in from memory. A page
+# is dropped as soon as its data or the site files change. Leave it off if a
+# plugin makes pages differ per visitor in before:page.render.
+pages = false
+# The longest a page is served from memory, seconds: bounds publication dates
+# and changes made by another process (bystrex import while the server runs).
+# ttl = 60
+# size_mb = 64

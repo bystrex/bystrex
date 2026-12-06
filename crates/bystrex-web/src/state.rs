@@ -49,6 +49,7 @@ pub(crate) struct Inner {
     scripts: crate::own_component::Scripts,
     pub(crate) metrics: crate::metrics::Metrics,
     pub(crate) security: crate::security::Guard,
+    page_cache: crate::page_cache::PageCache,
 }
 
 #[derive(Clone)]
@@ -70,6 +71,7 @@ impl AppState {
         let scripts = crate::own_component::Scripts::default();
         let site = load_site(root, &db, mode, server, &scripts, None).await?;
         let bus = EventBus::new(site.project.config.modules.clone());
+        let page_cache = crate::page_cache::PageCache::new(&site.project.config.cache);
         let state = Self(Arc::new(Inner {
             root: root.to_path_buf(),
             db,
@@ -86,6 +88,7 @@ impl AppState {
             scripts,
             metrics: crate::metrics::Metrics::default(),
             security: crate::security::Guard::default(),
+            page_cache,
         }));
         let errors = state.reload_plugins().await;
         if mode == Mode::Serve {
@@ -275,6 +278,11 @@ impl AppState {
     pub fn db(&self) -> &Db {
         &self.0.db
     }
+    /// Cached pages of anonymous visitors (`[cache] pages`).
+    pub fn page_cache(&self) -> &crate::page_cache::PageCache {
+        &self.0.page_cache
+    }
+
     pub fn mode(&self) -> Mode {
         self.0.mode
     }
@@ -351,8 +359,11 @@ impl AppState {
             let mut slot = self.0.site.write().unwrap_or_else(|e| e.into_inner());
             *slot = (fresh.clone(), mark);
         }
+        self.0.page_cache.site_reloaded();
         self.0.bus.set_modules(fresh.project.config.modules.clone());
         self.reload_plugins().await;
+        // Again: pages rendered while the plugins were loading are dropped too.
+        self.0.page_cache.site_reloaded();
         tracing::info!("project reloaded");
         fresh
     }

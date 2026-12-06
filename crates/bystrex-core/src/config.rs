@@ -39,6 +39,8 @@ pub struct Config {
     pub delivery: crate::delivery::DeliveryConfig,
     #[serde(default)]
     pub https: crate::https::HttpsConfig,
+    #[serde(default)]
+    pub cache: crate::cache::CacheConfig,
 }
 
 /// `[webhooks]`: outgoing notifications. Addresses of the internal network are
@@ -167,6 +169,7 @@ impl Default for Config {
             webhooks: WebhooksConfig::default(),
             delivery: crate::delivery::DeliveryConfig::default(),
             https: crate::https::HttpsConfig::default(),
+            cache: crate::cache::CacheConfig::default(),
         }
     }
 }
@@ -253,6 +256,7 @@ impl Config {
             out.push("modules.shop requires modules.catalog = true".to_owned());
         }
         out.extend(self.https.problems());
+        out.extend(self.cache.problems());
         out
     }
 }

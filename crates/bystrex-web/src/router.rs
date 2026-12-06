@@ -42,6 +42,7 @@ pub fn router(state: AppState) -> Router {
     let metrics_state = state.clone();
     let security_state = state.clone();
     let shop_state = state.clone();
+    let cache_state = state.clone();
     Router::new()
         .route("/healthz", get(|| async { "ok" }))
         .route("/metrics", get(metrics))
@@ -61,6 +62,10 @@ pub fn router(state: AppState) -> Router {
             crate::shop::layer,
         ))
         .layer(CompressionLayer::new())
+        .layer(middleware::from_fn_with_state(
+            cache_state,
+            crate::page_cache::layer,
+        ))
         .layer(CatchPanicLayer::new())
         .layer(middleware::from_fn_with_state(
             security_state,

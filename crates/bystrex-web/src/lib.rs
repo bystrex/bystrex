@@ -31,6 +31,7 @@ mod migrate_fns;
 mod migrate_text;
 mod module_host;
 mod own_component;
+pub mod page_cache;
 mod plugins;
 pub mod probe;
 mod queue_worker;

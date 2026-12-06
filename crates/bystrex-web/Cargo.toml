@@ -37,6 +37,7 @@ rustls.workspace = true
 x509-parser.workspace = true
 tokio-rustls.workspace = true
 futures-util.workspace = true
+moka.workspace = true
 percent-encoding.workspace = true
 pulldown-cmark.workspace = true
 serde.workspace = true

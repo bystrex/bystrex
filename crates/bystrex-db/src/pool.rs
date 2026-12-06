@@ -9,6 +9,7 @@ use sqlx::sqlite::{
     SqliteConnectOptions, SqliteJournalMode, SqlitePool, SqlitePoolOptions, SqliteSynchronous,
 };
 
+use crate::changes::Changes;
 use crate::error::DbError;
 use crate::migrations;
 
@@ -20,6 +21,17 @@ pub struct Db {
     write: SqlitePool,
     /// Site time zone offset in seconds: dates in the database are the site's local time.
     utc_offset: Arc<AtomicI32>,
+    /// Data version for caches, raised by the write connection's hooks.
+    changes: Arc<Changes>,
+}
+
+/// Pool options of a write connection that reports its changes to `changes`.
+fn watched(options: SqlitePoolOptions, changes: &Arc<Changes>) -> SqlitePoolOptions {
+    let changes = changes.clone();
+    options.after_connect(move |conn, _| {
+        let changes = changes.clone();
+        Box::pin(async move { changes.watch(conn).await })
+    })
 }
 
 /// Overall SQLite memory limit per process, in bytes (64 MB).
@@ -64,7 +76,8 @@ impl Db {
             .filename(path)
             .journal_mode(SqliteJournalMode::Wal)
             .synchronous(SqliteSynchronous::Normal);
-        let write = SqlitePoolOptions::new()
+        let changes = Arc::new(Changes::default());
+        let write = watched(SqlitePoolOptions::new(), &changes)
             .max_connections(1)
             .connect_with(options.clone().create_if_missing(true))
             .await?;
@@ -76,6 +89,7 @@ impl Db {
             read,
             write,
             utc_offset: Arc::default(),
+            changes,
         };
         migrations::apply(&db).await?;
         Ok(db)
@@ -91,13 +105,15 @@ impl Db {
             read: pool.clone(),
             write: pool,
             utc_offset: Arc::default(),
+            changes: Arc::default(),
         })
     }
 
     /// In-memory database (`sqlite::memory:`) for tests. Such a database has one connection,
     /// so reading and writing go through one pool.
     pub async fn memory() -> Result<Self, DbError> {
-        let pool = SqlitePoolOptions::new()
+        let changes = Arc::new(Changes::default());
+        let pool = watched(SqlitePoolOptions::new(), &changes)
             .max_connections(1)
             .min_connections(1)
             .idle_timeout(None)
@@ -110,6 +126,7 @@ impl Db {
             read: pool.clone(),
             write: pool,
             utc_offset: Arc::default(),
+            changes,
         };
         migrations::apply(&db).await?;
         Ok(db)
@@ -117,6 +134,11 @@ impl Db {
 
     pub fn read(&self) -> &SqlitePool {
         &self.read
+    }
+
+    /// Data version for caches: grows on every write that may change a page.
+    pub fn changes(&self) -> &Changes {
+        &self.changes
     }
 
     pub fn write(&self) -> &SqlitePool {

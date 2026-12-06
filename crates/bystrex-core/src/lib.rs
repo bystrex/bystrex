@@ -4,6 +4,7 @@
 pub mod areas;
 pub mod block_call;
 pub mod block_params;
+pub mod cache;
 pub mod codegen;
 pub mod compat;
 pub mod config;
