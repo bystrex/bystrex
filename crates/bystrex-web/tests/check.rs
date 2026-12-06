@@ -18,6 +18,19 @@ async fn clean_project_passes() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
+async fn builtin_search_page_passes_check() {
+    // ORIGINAL_QUERY exists only after a keyboard layout fix; the built-in template
+    // must not fail the strict trial render without it.
+    let site = TestSite::new().await;
+    site.write(
+        "pages/search.html",
+        "---\ntitle: Search\n---\n{{ block(\"bx:search.page\", PAGE_RESULT_COUNT=\"10\") }}\n",
+    );
+    let report = check(site.root()).await;
+    assert!(report.ok, "{:#?}", report.diagnostics);
+}
+
+#[tokio::test(flavor = "multi_thread")]
 async fn syntax_error_is_reported_with_file_and_line() {
     let site = TestSite::new().await;
     site.write(

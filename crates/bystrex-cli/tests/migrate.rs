@@ -179,6 +179,9 @@ async fn site_moves_with_one_command_and_resumes() {
     assert!(!dir.join("data/migrate/records.ndjson").exists());
     assert!(dir.join("data/migration-report.html").is_file());
     assert!(dir.join("pages/index.html").is_file());
+    // The migrated project passes the check.
+    let check = bystrex_cli::commands::check(&dir, false).await.unwrap();
+    assert_eq!(check, ExitCode::SUCCESS);
 
     // One more run: everything is in place and the file is not downloaded again.
     let calls = ex.media_calls.load(Ordering::SeqCst);
@@ -186,6 +189,31 @@ async fn site_moves_with_one_command_and_resumes() {
     let third = migrate_run::run(&url, TOKEN, &dir).await.unwrap();
     assert_eq!(third, ExitCode::SUCCESS);
     assert_eq!(ex.media_calls.load(Ordering::SeqCst), calls);
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn news_without_demo_properties_passes_check() {
+    // A real news infoblock rarely has the SOURCE and TAGS properties of the sample site.
+    let mut ex = exporter();
+    ex.records
+        .retain(|r| !(r["kind"] == "property" && r["iblock"] == "news"));
+    ex.records.push(serde_json::json!(
+        {"kind": "property", "iblock": "news", "code": "AUTHOR", "name": "Author", "type": "string"}
+    ));
+    for r in ex.records.iter_mut() {
+        if r["kind"] == "element" && r["iblock"] == "news" {
+            r["props"] = serde_json::json!({"AUTHOR": "Editor"});
+        }
+    }
+    let (url, _) = serve(ex).await;
+    let tmp = tempfile::tempdir().unwrap();
+    let dir = tmp.path().join("new-site");
+    let done = migrate_run::run(&url, TOKEN, &dir).await.unwrap();
+    assert_eq!(done, ExitCode::SUCCESS);
+    let element = read(&dir, "local/templates/main/news.element.html");
+    assert!(!element.contains("SOURCE"), "{element}");
+    let check = bystrex_cli::commands::check(&dir, false).await.unwrap();
+    assert_eq!(check, ExitCode::SUCCESS);
 }
 
 #[tokio::test(flavor = "multi_thread")]

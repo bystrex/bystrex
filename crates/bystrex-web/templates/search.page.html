@@ -23,7 +23,7 @@
     {% for tag in arResult.TAGS_CHAIN %}<a href="{{ tag.TAG_PATH|safe }}">{{ tag.TAG_NAME|safe }}</a> <a href="{{ tag.TAG_WITHOUT|safe }}" aria-label="remove tag">×</a>{% if not loop.last %}, {% endif %}{% endfor %}
   </p>
   {% endif %}
-  {% if req.ORIGINAL_QUERY %}
+  {% if req.ORIGINAL_QUERY is defined and req.ORIGINAL_QUERY %}
   <p>Showing results for "{{ req.QUERY|safe }}". <a href="{{ arResult.ORIGINAL_QUERY_URL|safe }}">Search for "{{ req.ORIGINAL_QUERY|safe }}"</a></p>
   {% endif %}
   {% if req['~QUERY'] == false and req['~TAGS'] == false %}

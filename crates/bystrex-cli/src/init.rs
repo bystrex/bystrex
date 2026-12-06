@@ -106,6 +106,9 @@ pub async fn run(dir: &Path, template: &str) -> anyhow::Result<()> {
 /// Demo content of the sample site: absent when migrating.
 const DEMO: &[&str] = &[
     "schema/news.toml",
+    // Shows the SOURCE and TAGS demo properties: a migrated news infoblock gets the
+    // generic detail template built from its own schema instead.
+    "local/templates/main/news.element.html",
     "forms/feedback.toml",
     "pages/index.html",
     "pages/about.md",
