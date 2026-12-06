@@ -117,7 +117,7 @@ async fn legacy_site_template_serves_pages() {
     let migration = std::fs::read_to_string(dir.join("MIGRATION.md")).unwrap();
     for part in [
         "## Site template corp",
-        "bitrix:sale.basket.basket.line",
+        "bitrix:blog.new_posts",
         "- [ ] `page.html`",
         "the main site template",
     ] {
@@ -249,7 +249,7 @@ fn migrate_command_takes_site_template_folder() {
         .output()
         .unwrap();
     let out = String::from_utf8_lossy(&output.stdout);
-    // Exit code 1: a MIGRATE place is left (`bitrix:sale.basket.basket.line`).
+    // Exit code 1: a MIGRATE place is left (`bitrix:blog.new_posts`).
     assert_eq!(
         output.status.code(),
         Some(1),

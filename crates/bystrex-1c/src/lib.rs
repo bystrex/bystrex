@@ -7,6 +7,7 @@
 pub mod cml;
 pub mod convert;
 pub mod exchange;
+pub mod orders;
 
 // This dependency selects the decompression backend for `zip`.
 use flate2 as _;

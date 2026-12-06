@@ -206,7 +206,16 @@ pub async fn run(url: &str, token: &str, dir: &Path) -> anyhow::Result<ExitCode>
     // Check findings are shown but do not stop the migration.
     let _: ExitCode = crate::commands::check(dir, false).await?;
     println!();
-    let verified = crate::migrate::verify(dir, sitemap.as_deref(), None, false).await?;
+    let verified = crate::migrate::verify(
+        dir,
+        crate::migrate::Sources {
+            sitemap: sitemap.as_deref(),
+            old: None,
+            export: None,
+        },
+        false,
+    )
+    .await?;
 
     let ok = problems.is_empty() && imported == ExitCode::SUCCESS && verified == ExitCode::SUCCESS;
     if ok {

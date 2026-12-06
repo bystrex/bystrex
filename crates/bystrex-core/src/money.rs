@@ -2,9 +2,11 @@
 //! Amounts are stored in minor units (`i64`) together with the currency code.
 
 pub mod currency;
+pub mod discount;
 mod fixed;
 pub mod format;
 pub mod rate;
+pub mod rounding;
 
 pub use fixed::Fixed;
 pub use rate::Rate;

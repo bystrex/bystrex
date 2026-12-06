@@ -71,11 +71,14 @@ pub struct VerifyReport {
     /// Addresses of inactive records: the previous site did not show them either.
     pub skipped: usize,
     pub checks: Vec<Check>,
+    /// Prices compared with the export (`--export`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub prices: Option<bystrex_db::catalog::verify_prices::PriceCheck>,
 }
 
 impl VerifyReport {
     pub fn ok(&self) -> bool {
-        self.lost == 0
+        self.lost == 0 && self.prices.as_ref().is_none_or(|p| p.differing == 0)
     }
 }
 
@@ -250,6 +253,7 @@ pub async fn verify(
         mismatched,
         skipped,
         checks,
+        prices: None,
     })
 }
 

@@ -177,6 +177,7 @@ pub async fn build(db: &Db, site: &Site, viewer: &Viewer) -> Result<Vec<Section>
                 650,
                 crate::pages::api_keys_url(),
             ));
+            tools.push(Item::link("Webhooks", 660, crate::pages::webhooks_url()));
         }
         settings.push(Item::group("Tools", 1800, tools));
     } else {
@@ -206,8 +207,18 @@ pub async fn build(db: &Db, site: &Site, viewer: &Viewer) -> Result<Vec<Section>
         }
     }
 
-    // Store → Settings → 1C exchange log, when "Catalog" is enabled.
+    // Store → Orders, when "Shop" is enabled.
     let mut shop = Vec::new();
+    if site.project.config.modules.shop {
+        let (module, url) = crate::pages::orders_url();
+        if groups::module_letter(db, &viewer.groups, module).await? >= 'R' {
+            shop.push(Item::link("Orders", 100, url));
+            let (_, rules) = crate::pages::discounts_url();
+            let rules = Item::link("Basket rules", 100, rules);
+            shop.push(Item::group("Marketing", 300, vec![rules]));
+        }
+    }
+    // Store → Settings → 1C exchange log, when "Catalog" is enabled.
     if site.project.config.modules.catalog {
         let (module, url) = crate::pages::exchange_log_url();
         if groups::module_letter(db, &viewer.groups, module).await? >= 'R' {

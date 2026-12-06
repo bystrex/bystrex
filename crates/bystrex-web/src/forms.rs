@@ -59,7 +59,7 @@ fn value<'a>(pairs: &'a [(String, String)], key: &str) -> Option<&'a str> {
 }
 
 /// The request came from a foreign site: an Origin header with another host.
-fn foreign_origin(headers: &HeaderMap) -> bool {
+pub(crate) fn foreign_origin(headers: &HeaderMap) -> bool {
     let host = headers.get(header::HOST).and_then(|v| v.to_str().ok());
     let origin = headers.get(header::ORIGIN).and_then(|v| v.to_str().ok());
     // The browser itself marks a request from a foreign site.

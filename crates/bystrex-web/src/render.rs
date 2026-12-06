@@ -18,6 +18,18 @@ const BUILTIN_BLOCKS: &[(&str, &str)] = &[
     ("news.detail", include_str!("../templates/news.detail.html")),
     ("search.page", include_str!("../templates/search.page.html")),
     ("main.share", include_str!("../templates/main.share.html")),
+    (
+        "sale.basket.basket",
+        include_str!("../templates/sale.basket.basket.html"),
+    ),
+    (
+        "sale.basket.basket.line",
+        include_str!("../templates/sale.basket.basket.line.html"),
+    ),
+    (
+        "sale.order.ajax",
+        include_str!("../templates/sale.order.ajax.html"),
+    ),
 ];
 
 /// The built-in `bx:search.title` template: the form and the suggestion response.
@@ -243,6 +255,7 @@ pub fn build_env(
     crate::migrate_text::register(&mut env);
     crate::views::register(&mut env);
     crate::chain::register(&mut env);
+    crate::jsonld::register(&mut env);
     env.add_function(
         "edit_area",
         |state: &minijinja::State, item: minijinja::Value| crate::edit_area::area(state, &item),

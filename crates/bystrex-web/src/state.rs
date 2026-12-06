@@ -96,6 +96,8 @@ impl AppState {
         if server {
             queue_worker::spawn(Arc::downgrade(&state.0));
             crate::mailer::spawn(Arc::downgrade(&state.0));
+            crate::webhooks::spawn(Arc::downgrade(&state.0));
+            crate::cdek_tracking::spawn(Arc::downgrade(&state.0));
         }
         Ok(state)
     }
@@ -222,6 +224,19 @@ impl AppState {
     /// Runs queue events that are due without waiting for the worker.
     pub async fn run_queue(&self) -> usize {
         queue_worker::run_due(&self.0).await
+    }
+
+    /// Sends webhooks that are due without waiting for the worker.
+    pub async fn run_webhooks(&self) -> usize {
+        let allow = self.site().await.project.config.webhooks.allow.clone();
+        crate::webhooks::run_due(&self.0, &allow).await
+    }
+
+    /// Reads the СДЭК statuses of parcels due for a check, as the background
+    /// worker does; returns how many parcels it asked about.
+    pub async fn run_cdek_tracking(&self) -> usize {
+        let config = self.site().await.project.config.delivery.clone();
+        crate::cdek_tracking::run_due(&self.0, &config).await
     }
 
     /// Adds (`id = None`) or updates an element with Bitrix checks and events,

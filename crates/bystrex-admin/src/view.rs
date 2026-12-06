@@ -320,6 +320,8 @@ pub struct FormView {
     pub hidden: Vec<Choice>,
     /// A form with files: `enctype="multipart/form-data"`.
     pub multipart: bool,
+    /// A view without saving: no "Save" and "Apply" buttons.
+    pub readonly: bool,
 }
 
 /// Bitrix error messages (`text<br>text<br>`), one per line.

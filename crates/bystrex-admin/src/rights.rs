@@ -90,6 +90,18 @@ pub fn modules(site: &Site) -> Vec<ModuleRights> {
                 ("W", "Full access, including the 1C exchange"),
             ],
         ));
+        if site.project.config.modules.shop {
+            out.push(module(
+                "sale",
+                "Online store",
+                &[
+                    ("D", "Access denied"),
+                    ("R", "View orders"),
+                    ("U", "Process orders"),
+                    ("W", "Full access"),
+                ],
+            ));
+        }
         out.push(module(
             "currency",
             "Currencies",

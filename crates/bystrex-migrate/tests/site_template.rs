@@ -33,7 +33,7 @@ fn header_and_footer_become_one_layout() {
         "{{ block(\"bx:breadcrumbs\", START_FROM=\"0\"",
         "<h1 class=\"page-title\">{{ seo.h1 }}</h1>",
         "{% block content %}{% endblock %}\n</main>",
-        "{# MIGRATE: component bitrix:sale.basket.basket.line is not in the Bystrex core",
+        "{# MIGRATE: component bitrix:blog.new_posts is not in the Bystrex core",
         "{{ block(\"bx:main.include\", AREA_FILE_SHOW=\"file\", PATH=site.dir ~ \"include/copyright.php\") }}",
         "{{ t(\"FOOTER_NOTE\") }}",
         // `IncludeFile`: a path not from the root is relative to the template folder.

@@ -1,7 +1,7 @@
 <?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true) die();?>
 </main>
 <footer>
-	<?$APPLICATION->IncludeComponent("bitrix:sale.basket.basket.line", "", Array("PATH_TO_BASKET" => SITE_DIR."personal/cart/"));?>
+	<?$APPLICATION->IncludeComponent("bitrix:blog.new_posts", "", Array("MESSAGE_COUNT" => "5"));?>
 	<?$APPLICATION->IncludeComponent("bitrix:main.include", "", Array("AREA_FILE_SHOW" => "file", "PATH" => SITE_DIR."include/copyright.php"));?>
 	<p class="note"><?=GetMessage("FOOTER_NOTE")?></p>
 	<p class="copy">&copy; <?=date("Y")?> <?=COption::GetOptionString("main", "site_name")?></p>

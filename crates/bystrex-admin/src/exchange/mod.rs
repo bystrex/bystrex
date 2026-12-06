@@ -9,6 +9,7 @@ mod files;
 mod job;
 mod journal;
 mod record;
+mod sale;
 
 use std::io::Write;
 use std::path::{Path, PathBuf};
@@ -131,9 +132,11 @@ async fn run(
         return Ok(None);
     }
     let query = Params::parse(uri.query().unwrap_or_default());
-    if query.get("type") != Some("catalog") {
-        return Ok(Some(Reply::failure(text::UNKNOWN_TYPE)));
-    }
+    let module = match query.get("type") {
+        Some("catalog") => "catalog",
+        Some("sale") if modules.shop => "sale",
+        _ => return Ok(Some(Reply::failure(text::UNKNOWN_TYPE))),
+    };
     let db = admin.app.db();
     bystrex_db::catalog::ensure(db).await?;
     let mode = query.get("mode").unwrap_or_default();
@@ -160,8 +163,11 @@ async fn run(
         return Ok(Some(Reply::failure(text::BAD_SOURCE)));
     }
     let user_groups = users::active_groups(db, session.user_id).await?;
-    if groups::module_letter(db, &user_groups, "catalog").await? != groups::FULL_MODULE {
+    if groups::module_letter(db, &user_groups, module).await? != groups::FULL_MODULE {
         return Ok(Some(Reply::failure(text::NO_RIGHTS)));
+    }
+    if module == "sale" {
+        return sale::run(admin, mode).await.map(Some);
     }
     let dir = exchange_dir(admin.app.root());
     let settings = &site.project.config.exchange_1c;

@@ -11,6 +11,7 @@ pub use args::{MigrateAction, MigrateArgs, ModuleAction, SchemaAction, UserActio
 mod args;
 pub mod commands;
 pub mod http;
+pub mod https;
 pub mod init;
 pub mod migrate;
 pub mod migrate_component;
@@ -228,11 +229,19 @@ pub fn run(cli: Cli) -> anyhow::Result<ExitCode> {
                     Some(MigrateAction::Verify {
                         sitemap,
                         old,
+                        export,
                         project,
                         json,
                     }),
                 ..
-            }) => migrate::verify(&project.dir, sitemap.as_deref(), old.as_deref(), json).await,
+            }) => {
+                let sources = migrate::Sources {
+                    sitemap: sitemap.as_deref(),
+                    old: old.as_deref(),
+                    export: export.as_deref(),
+                };
+                migrate::verify(&project.dir, sources, json).await
+            }
             Command::Migrate(MigrateArgs {
                 action:
                     Some(MigrateAction::Sync {

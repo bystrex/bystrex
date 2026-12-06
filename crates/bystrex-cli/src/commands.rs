@@ -53,6 +53,11 @@ pub async fn serve(root: &Path, bind: Option<String>, mode: Mode) -> anyhow::Res
     drop(project);
     let state = app_state(root, mode).await?;
     let site = state.site().await;
+    let https = site.project.config.https.clone();
+    if https.enabled() && mode == Mode::Serve && bind.is_none() {
+        drop(site);
+        return crate::https::serve(root, state, https).await;
+    }
     let bind = bind.unwrap_or_else(|| site.project.config.server.bind.clone());
     let listener = tokio::net::TcpListener::bind(&bind)
         .await

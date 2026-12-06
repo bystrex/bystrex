@@ -62,7 +62,16 @@ async fn push(
         Status::Failure => "failure",
         Status::Raw => "",
     };
-    let message = if login { "" } else { reply.text.trim_end() };
+    // The order export carries buyer data: the log keeps only its size.
+    let exported;
+    let message = if login {
+        ""
+    } else if mode == "query" {
+        exported = format!("{} bytes of orders", reply.text.len());
+        exported.as_str()
+    } else {
+        reply.text.trim_end()
+    };
     let step = Step {
         session: session.as_deref(),
         user_id,

@@ -28,6 +28,15 @@ toml.workspace = true
 crc32fast.workspace = true
 encre-css.workspace = true
 getrandom.workspace = true
+sha2.workspace = true
+bystrex-commerce.workspace = true
+reqwest.workspace = true
+instant-acme.workspace = true
+rcgen.workspace = true
+rustls.workspace = true
+x509-parser.workspace = true
+tokio-rustls.workspace = true
+futures-util.workspace = true
 percent-encoding.workspace = true
 pulldown-cmark.workspace = true
 serde.workspace = true
@@ -42,3 +51,11 @@ tracing.workspace = true
 bystrex-migrate.workspace = true
 http-body-util.workspace = true
 tempfile.workspace = true
+sqlx.workspace = true
+axum = { workspace = true, features = ["json"] }
+base64.workspace = true
+hyper.workspace = true
+hyper-util.workspace = true
+rcgen = { workspace = true, features = ["x509-parser"] }
+time = "0.3"
+tower.workspace = true

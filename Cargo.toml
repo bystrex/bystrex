@@ -16,6 +16,7 @@ categories = ["web-programming::http-server", "command-line-utilities"]
 [workspace.dependencies]
 bystrex-1c = { path = "crates/bystrex-1c", version = "0.0.1" }
 bystrex-admin = { path = "crates/bystrex-admin", version = "0.0.1" }
+bystrex-commerce = { path = "crates/bystrex-commerce", version = "0.0.1" }
 bystrex-core = { path = "crates/bystrex-core", version = "0.0.1" }
 bystrex-db = { path = "crates/bystrex-db", version = "0.0.1" }
 bystrex-js = { path = "crates/bystrex-js", version = "0.0.1" }
@@ -30,6 +31,7 @@ argon2 = "0.6"
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "query"] }
 encre-css = "0.21"
 getrandom = "0.4"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
 clap = { version = "4", features = ["derive", "env"] }
 http-body-util = "0.1"
 hyper = { version = "1", features = ["server", "http1"] }
@@ -37,6 +39,11 @@ hyper-util = { version = "0.1", features = ["tokio", "server-graceful", "service
 lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "pool", "hostname", "tokio1-rustls-tls"] }
 minijinja = { version = "3", features = ["json", "serde", "preserve_order", "loop_controls"] }
 percent-encoding = "2"
+instant-acme = { version = "0.8.5", default-features = false, features = ["ring", "hyper-rustls", "rcgen"] }
+rcgen = { version = "0.14", default-features = false, features = ["ring", "pem"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+x509-parser = { version = "0.18", default-features = false }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12", "logging"] }
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
 rquickjs = { version = "0.14", default-features = false, features = ["std"] }
 pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }

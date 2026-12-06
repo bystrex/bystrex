@@ -23,6 +23,9 @@ pub const BLOCKS: &[&str] = &[
     "search.title",
     "main.share",
     "main.include",
+    "sale.basket.basket",
+    "sale.basket.basket.line",
+    "sale.order.ajax",
 ];
 
 /// Bitrix components that have a different name in the core.
@@ -133,6 +136,11 @@ pub fn ignored_param(block: &str, key: &str) -> bool {
         // The menu type is the `name` parameter; see [`param_alias`].
         return false;
     }
+    // Basket blocks take their data from the visitor's basket: the dozens of
+    // display parameters of the Bitrix components are accepted as they are.
+    if block.starts_with("sale.") {
+        return is_bitrix_param(key);
+    }
     let (prefixes, names) = compatible(block);
     COMMON.contains(&key)
         || names.contains(&key)
@@ -140,6 +148,14 @@ pub fn ignored_param(block: &str, key: &str) -> bool {
             .iter()
             .chain(prefixes)
             .any(|p| key.starts_with(p))
+}
+
+/// A Bitrix-style parameter name: `PATH_TO_BASKET`, `SHOW_NUM_PRODUCTS`.
+fn is_bitrix_param(key: &str) -> bool {
+    key.starts_with(|c: char| c.is_ascii_uppercase())
+        && key
+            .bytes()
+            .all(|b| b.is_ascii_uppercase() || b.is_ascii_digit() || b == b'_')
 }
 
 /// A Bitrix parameter that has a different name in the block: `ROOT_MENU_TYPE` → `name`.
@@ -170,5 +186,11 @@ mod tests {
         assert!(!ignored_param("menu", "name"));
         assert!(!ignored_param("form", "MAX_LEVEL"));
         assert_eq!(param_alias("menu", "ROOT_MENU_TYPE"), Some("name"));
+        assert_eq!(
+            resolve("bitrix:sale.basket.basket.line"),
+            Some("sale.basket.basket.line")
+        );
+        assert!(ignored_param("sale.basket.basket", "PATH_TO_ORDER"));
+        assert!(!ignored_param("sale.basket.basket", "template"));
     }
 }

@@ -6,6 +6,7 @@
 {%- for v in prop.DISPLAY_VALUE %}{{ v|safe }}{% if not loop.last %} / {% endif %}{% endfor -%}
 {%- else %}{{ prop.DISPLAY_VALUE|safe }}{% endif -%}
 {%- endmacro %}
+{{ ld_article(arResult) }}
 <article class="bx-news-detail">
   {% if arParams.DISPLAY_PICTURE != "N" and arResult.DETAIL_PICTURE %}
   <img src="{{ arResult.DETAIL_PICTURE.SRC }}" width="{{ arResult.DETAIL_PICTURE.WIDTH }}" height="{{ arResult.DETAIL_PICTURE.HEIGHT }}" alt="{{ arResult.DETAIL_PICTURE.ALT|safe }}" title="{{ arResult.DETAIL_PICTURE.TITLE|safe }}">

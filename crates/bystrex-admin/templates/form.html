@@ -36,10 +36,12 @@
   </section>
   {% endfor %}
   <div class="bx-form-buttons">
+    {%- if not form.readonly %}
     <button type="submit" name="save" value="Y" class="bx-btn bx-primary">Save</button>
     <button type="submit" name="apply" value="Y" class="bx-btn">Apply</button>
     {% if form.save_and_add %}<button type="submit" name="save_and_add" value="Y" class="bx-btn">Save and add</button>{% endif %}
-    <a class="bx-btn bx-ghost" href="{{ form.back_url }}">Cancel</a>
+    {%- endif %}
+    <a class="bx-btn bx-ghost" href="{{ form.back_url }}">{{ "Back" if form.readonly else "Cancel" }}</a>
   </div>
 </form>
 {% endblock %}

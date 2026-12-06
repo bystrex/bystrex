@@ -351,7 +351,7 @@ async fn verify_compares_with_old_site_live() {
             .await
             .ok()
     });
-    let code = bystrex_cli::migrate::verify(&dir, None, Some(&old), false)
+    let code = bystrex_cli::migrate::verify(&dir, sources(Some(&old)), false)
         .await
         .unwrap();
     // A title mismatch is not a lost address.
@@ -365,8 +365,18 @@ async fn verify_compares_with_old_site_live() {
     assert!(!report.contains("h1: on the old site"), "{report}");
 
     for bad in ["ftp://old.test", "https://u:p@old.test", "not a url"] {
-        assert!(bystrex_cli::migrate::verify(&dir, None, Some(bad), false)
-            .await
-            .is_err());
+        assert!(
+            bystrex_cli::migrate::verify(&dir, sources(Some(bad)), false)
+                .await
+                .is_err()
+        );
+    }
+}
+
+fn sources(old: Option<&str>) -> bystrex_cli::migrate::Sources<'_> {
+    bystrex_cli::migrate::Sources {
+        sitemap: None,
+        old,
+        export: None,
     }
 }

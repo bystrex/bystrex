@@ -46,6 +46,9 @@ pub(crate) async fn load_site(
     if project.config.modules.catalog {
         bystrex_db::catalog::ensure(db).await?;
     }
+    if project.config.modules.shop {
+        bystrex_db::sale::ensure(db).await?;
+    }
     let previous = previous.and_then(|p| p.search.clone());
     let search = indexer::open(root, &project, db, previous).await;
     let source = Arc::new(DbSource {

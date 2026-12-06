@@ -67,6 +67,18 @@ pub async fn serve_with(
     shutdown: impl Future<Output = ()>,
     limits: Limits,
 ) -> std::io::Result<()> {
+    serve_tls(listener, router, shutdown, limits, None).await
+}
+
+/// [`serve_with`] over TLS when `tls` is given: the handshake must finish
+/// within the header read time.
+pub async fn serve_tls(
+    listener: TcpListener,
+    router: Router,
+    shutdown: impl Future<Output = ()>,
+    limits: Limits,
+    tls: Option<tokio_rustls::TlsAcceptor>,
+) -> std::io::Result<()> {
     let router = router
         .layer(TimeoutLayer::with_status_code(
             StatusCode::REQUEST_TIMEOUT,
@@ -104,17 +116,43 @@ pub async fn serve_with(
                 request.extensions_mut().insert(ConnectInfo(peer));
                 request
             });
-        let connection = http1::Builder::new()
-            .timer(TokioTimer::new())
-            .header_read_timeout(limits.header_read)
-            .serve_connection(TokioIo::new(stream), TowerToHyperService::new(service));
-        let connection = graceful.watch(connection);
-        tokio::spawn(async move {
-            if let Err(error) = connection.await {
-                tracing::debug!(%error, %peer, "connection closed with an error");
+        let header_read = limits.header_read;
+        let builder = move || {
+            let mut b = http1::Builder::new();
+            b.timer(TokioTimer::new()).header_read_timeout(header_read);
+            b
+        };
+        let service = TowerToHyperService::new(service);
+        match &tls {
+            None => {
+                let connection =
+                    graceful.watch(builder().serve_connection(TokioIo::new(stream), service));
+                tokio::spawn(async move {
+                    if let Err(error) = connection.await {
+                        tracing::debug!(%error, %peer, "connection closed with an error");
+                    }
+                    drop(permit);
+                });
             }
-            drop(permit);
-        });
+            Some(acceptor) => {
+                let acceptor = acceptor.clone();
+                let watcher = graceful.watcher();
+                let handshake = limits.header_read;
+                tokio::spawn(async move {
+                    let stream =
+                        match tokio::time::timeout(handshake, acceptor.accept(stream)).await {
+                            Ok(Ok(stream)) => stream,
+                            _ => return,
+                        };
+                    let connection =
+                        watcher.watch(builder().serve_connection(TokioIo::new(stream), service));
+                    if let Err(error) = connection.await {
+                        tracing::debug!(%error, %peer, "TLS connection closed with an error");
+                    }
+                    drop(permit);
+                });
+            }
+        }
     }
     drop(listener);
     tokio::select! {

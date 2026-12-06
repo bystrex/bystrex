@@ -268,10 +268,12 @@ fn run(
                 } else {
                     Json::Array(Vec::new())
                 };
+                let ld = crate::jsonld::breadcrumbs(state, &items).unwrap_or_default();
                 let extra = minijinja::context! { items };
-                return compat_blocks::render_folder(
+                let html = compat_blocks::render_folder(
                     project, source, state, &name, &folder, result, &params, extra,
-                );
+                )?;
+                return Ok(Value::from_safe_string(format!("{html}{ld}")));
             }
             "iblock.list" | "iblock.sections" => {
                 let code: String = kwargs.get("iblock")?;
@@ -300,6 +302,9 @@ fn run(
                 }
             }
             "main.share" => return crate::share_block::run(state, kwargs),
+            "sale.basket.basket" | "sale.basket.basket.line" | "sale.order.ajax" => {
+                crate::shop::block_data(state)
+            }
             "news.list" | "news.detail" | "search.page" | "search.title" => {
                 return crate::component_block::run(project, source, state, &name, kwargs);
             }

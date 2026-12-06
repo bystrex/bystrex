@@ -28,6 +28,7 @@ bystrex-admin.workspace = true
 bystrex-core.workspace = true
 bystrex-migrate.workspace = true
 bystrex-db.workspace = true
+tokio-rustls.workspace = true
 bystrex-mcp.workspace = true
 bystrex-web.workspace = true
 anyhow.workspace = true

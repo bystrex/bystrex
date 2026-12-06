@@ -116,7 +116,7 @@ async fn view(
     } else {
         v.sections.clone()
     };
-    let tabs = vec![
+    let mut tabs = vec![
         Tab::new("edit1", "Element", main),
         Tab::new(
             "edit5",
@@ -178,6 +178,9 @@ async fn view(
                 .required(required(ib, "IBLOCK_SECTION"))],
         ),
     ];
+    if super::element_catalog::applies(page, ib.id).await? {
+        tabs.push(super::element_catalog::tab(page, id).await?);
+    }
     let mut links = vec![Link::new("Element list", ib.list_url())];
     if let Some(id) = id.filter(|_| ib.can_write()) {
         links.push(Link::new("Copy", copy_url(ib, id)));
@@ -208,6 +211,7 @@ async fn view(
             .to_owned(),
         hidden: Vec::new(),
         multipart: false,
+        readonly: false,
     })
 }
 
@@ -299,6 +303,17 @@ pub(crate) async fn show(page: &Page<'_>) -> Result<Response, AdminError> {
     if form.text("action") == "delete" {
         return element_site::delete(page, &ib, id).await;
     }
+    let sizes = if super::element_catalog::applies(page, ib.id).await? {
+        match super::element_catalog::parse(form) {
+            Ok(sizes) => Some(sizes),
+            Err(errors) => {
+                let view = view(page, &ib, id, &from_form(form), errors).await?;
+                return page.form(&view).await;
+            }
+        }
+    } else {
+        None
+    };
     let result = page
         .admin
         .app
@@ -321,6 +336,9 @@ pub(crate) async fn show(page: &Page<'_>) -> Result<Response, AdminError> {
             return page.form(&view).await;
         }
     };
+    if let Some(sizes) = &sizes {
+        bystrex_db::sale::delivery::set_sizes(page.db, saved, sizes).await?;
+    }
     let action = if id.is_some() {
         "element.update"
     } else {

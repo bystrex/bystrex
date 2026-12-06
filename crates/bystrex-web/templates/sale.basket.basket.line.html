@@ -1,0 +1,5 @@
+{#- Built-in `bx:sale.basket.basket.line` template: the basket link with the number
+    of products and the total. A site template replaces this one with its own:
+    components/bx/sale.basket.basket.line/.default/template.html. -#}
+<a class="bx-basket-line" href="{{ basket_url }}">Basket
+{%- if basket.count %}: {{ basket.count }} · {{ basket.total_formatted }}{% endif %}</a>

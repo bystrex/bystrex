@@ -8,8 +8,7 @@ use axum::extract::{Request, State};
 use axum::http::{header, HeaderMap, HeaderValue, Method, StatusCode, Uri};
 use axum::middleware::{self, Next};
 use axum::response::{IntoResponse, Response};
-use axum::routing::get;
-use axum::Extension;
+use axum::routing::{get, post};
 use axum::Router;
 use bystrex_core::events::EventCtx;
 use bystrex_core::layout;
@@ -42,9 +41,11 @@ pub fn router(state: AppState) -> Router {
     let upload = state.root().join("data").join("upload");
     let metrics_state = state.clone();
     let security_state = state.clone();
+    let shop_state = state.clone();
     Router::new()
         .route("/healthz", get(|| async { "ok" }))
         .route("/metrics", get(metrics))
+        .route(crate::shop::NOTIFY_PATH, post(crate::shop::notify_route))
         .nest("/api", crate::api::router())
         .nest(&format!("/{}", layout::TEMPLATES), templates)
         .nest_service(
@@ -55,6 +56,10 @@ pub fn router(state: AppState) -> Router {
         )
         .fallback(site_handler)
         .with_state(state)
+        .layer(middleware::from_fn_with_state(
+            shop_state,
+            crate::shop::layer,
+        ))
         .layer(CompressionLayer::new())
         .layer(CatchPanicLayer::new())
         .layer(middleware::from_fn_with_state(
@@ -182,10 +187,14 @@ async fn site_handler(
     method: Method,
     headers: HeaderMap,
     uri: Uri,
-    edit: Option<Extension<EditMode>>,
-    client: Option<Extension<crate::security::ClientIp>>,
+    ext: axum::http::Extensions,
     body: Bytes,
 ) -> Response {
+    if method == Method::GET {
+        if let Some(feed) = crate::yml::serve(&state, uri.path()).await {
+            return feed;
+        }
+    }
     let site = state.site().await;
     let path = decode_path(uri.path());
     let host = headers
@@ -201,7 +210,22 @@ async fn site_handler(
         post: None,
     };
     let mut form_state = crate::forms::page_state(&request.params);
-    if method == Method::POST && is_search_form(&site, &request.path, &headers) {
+    let visitor = ext.get::<crate::shop::Visitor>().cloned();
+    let client_ip = ext.get::<crate::security::ClientIp>().and_then(|c| c.0);
+    let mut order_form = None;
+    if let Some(pairs) = (method == Method::POST)
+        .then(|| crate::shop::posted(&headers, &body))
+        .flatten()
+    {
+        let (path, ip) = (&request.path, client_ip);
+        match crate::shop::handle(&state, path, &headers, ip, visitor.as_ref(), &pairs).await {
+            Ok(response) => return response,
+            Err(form) => order_form = Some(form),
+        }
+    }
+    if order_form.is_some() {
+        // A refused checkout: the page is shown again with the form state.
+    } else if method == Method::POST && is_search_form(&site, &request.path, &headers) {
         // The Bitrix search suggestion sends a POST form request to the search page.
         let form = String::from_utf8_lossy(&body);
         request.params.extend(query_params(Some(&form)));
@@ -213,7 +237,7 @@ async fn site_handler(
         .flatten()
     {
         // A web form is submitted to the page where it is placed.
-        let ip = client.and_then(|c| c.0 .0);
+        let ip = client_ip;
         match crate::forms::submit(&state, &site, &request.path, &headers, ip, &pairs).await {
             Outcome::Redirect(to) => return redirect(&to, 303),
             Outcome::Rejected(reason) => return error_page::message(StatusCode::FORBIDDEN, reason),
@@ -262,11 +286,25 @@ async fn site_handler(
         return error_page::message(StatusCode::FORBIDDEN, reason);
     }
     let mut ctx = event.data;
-    if let (Some(_), Some(map)) = (edit, ctx.as_object_mut()) {
+    if let (Some(_), Some(map)) = (ext.get::<EditMode>(), ctx.as_object_mut()) {
         map.insert(edit_area::CTX_KEY.to_owned(), true.into());
     }
     if let (Some(data), Some(map)) = (form_state, ctx.as_object_mut()) {
         map.insert(crate::forms::CTX_KEY.to_owned(), data);
+    }
+    if let (Some(visitor), Some(map)) = (&visitor, ctx.as_object_mut()) {
+        if let Err(error) = crate::shop::page_vars(
+            state.db(),
+            visitor,
+            &request.params,
+            order_form,
+            &site.project.config,
+            map,
+        )
+        .await
+        {
+            return db_error(error);
+        }
     }
     let view = View { ctx, ..view };
 

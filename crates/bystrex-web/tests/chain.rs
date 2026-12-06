@@ -108,3 +108,36 @@ async fn hostile_chain_items_are_contained() {
     assert!(reply.status.is_server_error(), "{}", reply.status);
     assert_eq!(get(&state, "/evil/").await.status, StatusCode::OK);
 }
+
+#[tokio::test(flavor = "multi_thread")]
+async fn breadcrumbs_carry_json_ld_that_a_title_cannot_break() {
+    let site = TestSite::new().await;
+    put(&site, "pages/shop/_section.toml", "name = \"Shop\"\n");
+    put(
+        &site,
+        "pages/shop/evil.html",
+        "---\ntitle: Evil\n---\n{{ block(\"bx:breadcrumbs\") }}\
+         {{ bx_chain_add(\"</script><script>alert(1)</script>\", \"javascript:alert(1)\") }}\
+         {{ ld_json({\"name\": \"<!-- x\"}) }}",
+    );
+    let state = site.state(Mode::Dev).await;
+    let reply = get(&state, "/shop/evil/").await;
+    assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
+    let body = &reply.body;
+    let ld = body
+        .split("<script type=\"application/ld+json\">")
+        .nth(1)
+        .and_then(|s| s.split("</script>").next())
+        .expect("a JSON-LD block");
+    let v: serde_json::Value = serde_json::from_str(ld).unwrap();
+    assert_eq!(v["@type"], "BreadcrumbList");
+    let list = v["itemListElement"].as_array().unwrap();
+    let shop = list.iter().find(|i| i["name"] == "Shop").expect("section");
+    assert!(shop["item"].as_str().unwrap().ends_with("/shop/"), "{v}");
+    // A script link is not an address of the list; the title stays text.
+    let last = list.last().unwrap();
+    assert!(last["name"].as_str().unwrap().contains("alert"), "{v}");
+    assert!(last.get("item").is_none(), "{v}");
+    assert!(!body.contains("<script>alert(1)"), "{body}");
+    assert!(!body.contains("\"<!-- x"), "{body}");
+}

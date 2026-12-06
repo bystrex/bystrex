@@ -76,7 +76,16 @@ pub async fn run(dir: &Path, token: &str, finish: bool) -> anyhow::Result<ExitCo
             .await
             .context("changes not imported")?;
         println!();
-        let verified = crate::migrate::verify(dir, None, None, false).await?;
+        let verified = crate::migrate::verify(
+            dir,
+            crate::migrate::Sources {
+                sitemap: None,
+                old: None,
+                export: None,
+            },
+            false,
+        )
+        .await?;
         ok = problems.is_empty() && imported == ExitCode::SUCCESS && verified == ExitCode::SUCCESS;
     }
     // The changes file holds site records: after import there is no reason to keep it on disk.

@@ -11,7 +11,10 @@ pub mod currency;
 pub mod currency_edit;
 pub mod exchange;
 pub mod exchange_log;
+pub mod feed;
 mod read;
+pub mod rounding;
+pub mod verify_prices;
 
 pub use read::{offers_of, prices, product, store_amounts, Price, Product, StoreAmount};
 
@@ -22,6 +25,8 @@ const MIGRATIONS: &[(i64, &str)] = &[
     (3, currency::SCHEMA),
     (4, currency::RATES_BASE),
     (5, exchange_log::SCHEMA),
+    (6, rounding::SCHEMA),
+    (7, crate::sale::delivery::PRODUCT_SIZES),
 ];
 
 const V1: &str = r#"

@@ -1,0 +1,72 @@
+{#- Built-in `bx:sale.order.ajax` template: the checkout form for the visitor's
+    basket, or the placed order after `ORDER_ID`. Data: `basket`, `sessid`,
+    `order` (the placed order of this visitor) and `form` (error and entered
+    values after a refused checkout). A site template replaces this one with
+    its own: components/bx/sale.order.ajax/.default/template.html. -#}
+<div class="bx-order">
+{%- if order %}
+  <h2>Order No. {{ order.id }} is placed</h2>
+  {%- if order.canceled %}<p class="bx-order-canceled">The order is canceled.</p>{% endif %}
+  <table class="bx-order-table">
+    <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Sum</th></tr></thead>
+    <tbody>
+    {%- for line in order.lines %}
+      <tr><td>{{ line.name }}</td><td>{{ line.price_formatted }}</td><td>{{ line.quantity }}</td><td>{{ line.sum_formatted }}</td></tr>
+    {%- endfor %}
+    </tbody>
+  </table>
+  {%- if order.delivery %}
+  <p class="bx-order-delivery">Delivery: {{ order.delivery.price_formatted }}, {{ order.delivery.days }} day(s){% if order.delivery.point %}, pickup point {{ order.delivery.point }}{% endif %}</p>
+  {%- endif %}
+  <p class="bx-order-total">Total: <strong>{{ order.price_formatted }}</strong></p>
+  {%- if order.paid %}<p class="bx-order-paid">The order is paid.</p>{% endif %}
+  {%- if order.can_pay %}
+  {%- if order.pay_error %}<p class="bx-order-error" role="alert">The payment could not be started. Try again later.</p>{% endif %}
+  <form method="post" action="{{ request.path }}">
+    <input type="hidden" name="sessid" value="{{ sessid }}">
+    <input type="hidden" name="PAY_ORDER" value="{{ order.id }}">
+    <button type="submit">Pay</button>
+  </form>
+  {%- endif %}
+{%- elif not basket.count %}
+  <p class="bx-order-empty">Your basket is empty. <a href="{{ basket_url }}">Go to the basket</a></p>
+{%- else %}
+  {%- set v = form.values if form else {} %}
+  {%- set zip = delivery.zip if delivery else v.zip %}
+  {%- if has_delivery %}
+  <form method="get" action="{{ request.path }}" class="bx-order-zip">
+    <label>Postal code <input name="ORDER_PROP_ZIP" value="{{ zip }}" required pattern="[0-9]{6}" inputmode="numeric" autocomplete="postal-code"></label>
+    <button type="submit">Show delivery options</button>
+  </form>
+  {%- endif %}
+  <form method="post" action="{{ request.path }}">
+    <input type="hidden" name="sessid" value="{{ sessid }}">
+    <input type="hidden" name="confirmorder" value="Y">
+    {%- if form %}<p class="bx-order-error" role="alert">{{ form.error }}</p>{% endif %}
+    {%- if has_delivery %}
+    <input type="hidden" name="ORDER_PROP_ZIP" value="{{ zip }}">
+    {%- if delivery and delivery.offers %}
+    <fieldset class="bx-order-delivery"><legend>Delivery</legend>
+      {%- for o in delivery.offers %}
+      <label><input type="radio" name="DELIVERY_ID" value="{{ o.id }}" required{% if loop.first %} checked{% endif %}> {{ o.title }}: {{ o.price_formatted }}, {{ o.days }} day(s)</label>
+      {%- endfor %}
+      {%- if delivery.points %}
+      <label>Pickup point <select name="CDEK_POINT">
+        {%- for p in delivery.points %}<option value="{{ p.code }}">{{ p.address }}{% if p.work_time %} ({{ p.work_time }}){% endif %}</option>{% endfor %}
+      </select></label>
+      {%- endif %}
+    </fieldset>
+    {%- elif delivery %}
+    <p class="bx-order-error" role="alert">No delivery to this postal code.</p>
+    {%- endif %}
+    {%- endif %}
+    <label>Name <input name="ORDER_PROP_NAME" value="{{ v.name }}" required maxlength="200" autocomplete="name"></label>
+    <label>Email <input type="email" name="ORDER_PROP_EMAIL" value="{{ v.email }}" required maxlength="254" autocomplete="email"></label>
+    <label>Phone <input type="tel" name="ORDER_PROP_PHONE" value="{{ v.phone }}" maxlength="40" autocomplete="tel"></label>
+    <label>Address <textarea name="ORDER_PROP_ADDRESS" maxlength="1000" autocomplete="street-address">{{ v.address }}</textarea></label>
+    <label>Comment <textarea name="ORDER_DESCRIPTION" maxlength="2000">{{ v.comment }}</textarea></label>
+    <p class="bx-order-total">{{ basket.count }} item(s), total <strong>{{ basket.total_formatted }}</strong></p>
+    <button type="submit">Place order</button>
+  </form>
+{%- endif %}
+</div>

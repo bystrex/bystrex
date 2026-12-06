@@ -186,6 +186,7 @@ async fn view(
             .to_owned(),
         hidden: Vec::new(),
         multipart: false,
+        readonly: false,
     })
 }
 

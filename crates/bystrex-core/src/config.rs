@@ -29,6 +29,39 @@ pub struct Config {
     pub security: crate::security::SecurityConfig,
     #[serde(default)]
     pub exchange_1c: crate::exchange_1c::ExchangeConfig,
+    #[serde(default)]
+    pub payment: crate::payment::PaymentConfig,
+    #[serde(default)]
+    pub feed: FeedConfig,
+    #[serde(default)]
+    pub webhooks: WebhooksConfig,
+    #[serde(default)]
+    pub delivery: crate::delivery::DeliveryConfig,
+    #[serde(default)]
+    pub https: crate::https::HttpsConfig,
+}
+
+/// `[webhooks]`: outgoing notifications. Addresses of the internal network are
+/// refused unless listed in `allow` (exact IP addresses, for example a service
+/// on the same host).
+#[derive(Debug, Clone, Default, Deserialize, Serialize, PartialEq)]
+#[serde(deny_unknown_fields)]
+pub struct WebhooksConfig {
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub allow: Vec<std::net::IpAddr>,
+}
+
+/// `[feed]`: the YML product feed for marketplaces and price aggregators.
+#[derive(Debug, Clone, Default, Deserialize, Serialize, PartialEq)]
+#[serde(deny_unknown_fields)]
+pub struct FeedConfig {
+    /// The feed address, for example the former `/bitrix/catalog_export/yandex.php`;
+    /// without it there is no feed. Requires the catalog.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub yml: Option<String>,
+    /// `<company>` of the feed; the site name by default.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub company: Option<String>,
 }
 
 /// Site search. Without `url` there is no search page; the filter index is built anyway.
@@ -129,6 +162,11 @@ impl Default for Config {
             sms: crate::mail::SmsConfig::default(),
             security: crate::security::SecurityConfig::default(),
             exchange_1c: crate::exchange_1c::ExchangeConfig::default(),
+            payment: crate::payment::PaymentConfig::default(),
+            feed: FeedConfig::default(),
+            webhooks: WebhooksConfig::default(),
+            delivery: crate::delivery::DeliveryConfig::default(),
+            https: crate::https::HttpsConfig::default(),
         }
     }
 }
@@ -214,6 +252,7 @@ impl Config {
         if self.modules.shop && !self.modules.catalog {
             out.push("modules.shop requires modules.catalog = true".to_owned());
         }
+        out.extend(self.https.problems());
         out
     }
 }

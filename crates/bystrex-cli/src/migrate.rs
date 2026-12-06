@@ -14,12 +14,19 @@ use crate::commands::app_state;
 /// No more than this much of `sitemap.xml` is read: protection against a planted huge file.
 const MAX_SITEMAP: u64 = 64 * 1024 * 1024;
 
-pub async fn verify(
-    root: &Path,
-    sitemap: Option<&Path>,
-    old: Option<&str>,
-    json: bool,
-) -> anyhow::Result<ExitCode> {
+/// What the new site is compared with besides its own records.
+pub struct Sources<'a> {
+    pub sitemap: Option<&'a Path>,
+    pub old: Option<&'a str>,
+    pub export: Option<&'a Path>,
+}
+
+pub async fn verify(root: &Path, sources: Sources<'_>, json: bool) -> anyhow::Result<ExitCode> {
+    let Sources {
+        sitemap,
+        old,
+        export,
+    } = sources;
     let state = app_state(root, Mode::Serve).await?;
     let (mut targets, skipped) = verify::targets(&state).await?;
     if let Some(file) = sitemap {
@@ -45,6 +52,11 @@ pub async fn verify(
         }
     }
     let mut report = verify::verify(&state, targets, skipped).await?;
+    if let Some(file) = export {
+        let reader = bystrex_core::migrate::Reader::open(file)
+            .with_context(|| format!("reading {}", file.display()))?;
+        report.prices = Some(bystrex_db::catalog::verify_prices::check(state.db(), reader).await?);
+    }
     let compared = match old {
         Some(old) => Some(crate::migrate_old::compare(&state, old, &mut report).await?),
         None => None,
@@ -71,6 +83,20 @@ pub async fn verify(
                 check.final_status,
                 check.problems.join("; ")
             );
+        }
+        if let Some(p) = &report.prices {
+            for d in &p.diffs {
+                println!(
+                    "PRICE {}/{} {} from {}: {}, expected {}",
+                    d.iblock,
+                    d.xml_id,
+                    d.price_type,
+                    d.quantity_from,
+                    d.actual.as_deref().unwrap_or("missing"),
+                    d.expected
+                );
+            }
+            println!("Prices: checked {}, differing {}", p.checked, p.differing);
         }
         if let Some(c) = &compared {
             println!(

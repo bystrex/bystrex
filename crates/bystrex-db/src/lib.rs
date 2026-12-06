@@ -23,6 +23,7 @@ pub mod pool;
 pub mod project_import;
 pub mod queue;
 pub mod references;
+pub mod sale;
 pub mod schema_plan;
 pub mod section_write;
 pub mod sections;
@@ -33,6 +34,7 @@ pub mod stop_list;
 pub mod urls;
 pub mod user_options;
 pub mod users;
+pub mod webhooks;
 
 pub use error::DbError;
 pub use pool::Db;

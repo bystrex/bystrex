@@ -28,6 +28,7 @@ const MIGRATIONS: &[(i64, &str)] = &[
     (20, crate::import::group::SCHEMA),
     (21, crate::references::SCHEMA),
     (22, sql::V22),
+    (23, crate::webhooks::SCHEMA),
 ];
 
 /// Schema version this build knows.

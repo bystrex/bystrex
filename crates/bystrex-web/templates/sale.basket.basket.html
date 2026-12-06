@@ -1,0 +1,51 @@
+{#- Built-in `bx:sale.basket.basket` template: the visitor's basket with quantities,
+    "Delay" and removal. Data: `basket` (items, delayed, count, total,
+    total_formatted) and `sessid`. A site template replaces this one with its own:
+    components/bx/sale.basket.basket/.default/template.html. -#}
+<div class="bx-basket">
+{%- if not basket.items and not basket.delayed %}
+  <p class="bx-basket-empty">Your basket is empty.</p>
+{%- else %}
+  <form method="post" action="{{ request.path }}">
+    <input type="hidden" name="sessid" value="{{ sessid }}">
+    <input type="hidden" name="BasketRefresh" value="Y">
+    {%- for group in [basket.items, basket.delayed] if group %}
+    {%- if loop.index == 2 %}<h3 class="bx-basket-delayed">Delayed</h3>{% endif %}
+    <table class="bx-basket-table">
+      <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Sum</th><th></th></tr></thead>
+      <tbody>
+      {%- for item in group %}
+        <tr{% if not item.can_buy %} class="bx-basket-unavailable"{% endif %}>
+          <td>{% if item.url %}<a href="{{ item.url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}
+            {%- if not item.can_buy %} <small>not available</small>{% endif %}</td>
+          <td>{% if item.base_price_formatted %}<s>{{ item.base_price_formatted }}</s> {% endif %}{{ item.price_formatted }}</td>
+          <td><input type="number" name="QUANTITY_{{ item.id }}" value="{{ item.quantity }}" min="0.0001" step="any" aria-label="Quantity"></td>
+          <td>{{ item.sum_formatted }}</td>
+          <td>
+            <label><input type="checkbox" name="DELETE_{{ item.id }}" value="Y"> remove</label>
+            <input type="hidden" name="DELAY_{{ item.id }}" value="{{ 'Y' if item.delay else 'N' }}">
+            <button type="submit" name="DELAY_{{ item.id }}" value="{{ 'N' if item.delay else 'Y' }}">{{ 'Back to basket' if item.delay else 'Delay' }}</button>
+          </td>
+        </tr>
+      {%- endfor %}
+      </tbody>
+    </table>
+    {%- endfor %}
+    <div class="bx-basket-coupon">
+      <label>Promo code <input name="coupon" maxlength="32" autocomplete="off"></label>
+      {%- if coupon_status == "not_found" %}<p role="alert">The promo code is not found.</p>
+      {%- elif coupon_status == "unusable" %}<p role="alert">The promo code cannot be used.</p>
+      {%- elif coupon_status == "too_many" %}<p role="alert">Too many promo codes in the basket.</p>{% endif %}
+      {%- for c in basket.coupons %}
+      <p class="bx-basket-coupon-item">{{ c.coupon }} — {{ "applied" if c.applied else ("not applied" if c.usable else "cannot be used") }}
+        <button type="submit" name="delete_coupon" value="{{ c.coupon }}">remove</button></p>
+      {%- endfor %}
+    </div>
+    <p class="bx-basket-total">Total: <strong>{{ basket.total_formatted }}</strong></p>
+    <button type="submit">Update</button>
+  </form>
+  {%- if basket.count %}
+  <p class="bx-basket-checkout"><a href="{{ order_url }}">Checkout</a></p>
+  {%- endif %}
+{%- endif %}
+</div>

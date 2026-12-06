@@ -148,6 +148,12 @@ async fn links_titles_and_chain_follow_folder() {
             "{link}\n{chain}"
         );
     }
+    // The news is an Article for search engines, with its absolute address.
+    assert!(body.contains("\"@type\":\"Article\""), "{body}");
+    assert!(
+        body.contains(&format!("\"url\":\"http://localhost:8080{path}\"")),
+        "{body}"
+    );
 }
 
 #[tokio::test(flavor = "multi_thread")]

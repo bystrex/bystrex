@@ -5,9 +5,12 @@ mod area_edit;
 mod backup;
 mod block_params;
 mod code_translit;
+mod coupons;
 mod currencies;
 mod currency_rates;
 mod desktop;
+mod discounts;
+mod element_catalog;
 mod element_columns;
 mod element_form;
 mod element_group;
@@ -36,6 +39,7 @@ mod medialib_collections;
 mod menu_edit;
 mod module_page;
 mod module_settings;
+mod orders;
 mod page_edit;
 mod page_props;
 mod partner_modules;
@@ -46,6 +50,7 @@ mod section_form;
 mod sections;
 mod security;
 mod security_filter;
+mod shipments;
 mod site_form;
 mod sites;
 mod socserv;
@@ -55,6 +60,7 @@ mod user_form;
 mod user_reauth;
 mod user_socserv;
 mod users;
+mod webhooks;
 
 use axum::http::StatusCode;
 use axum::response::Response;
@@ -103,6 +109,10 @@ pub(crate) fn reference_urls(site: &Site) -> (&'static str, Vec<(String, String)
     (references::MODULE, out)
 }
 
+pub(crate) fn webhooks_url() -> String {
+    webhooks::list_url()
+}
+
 pub(crate) fn api_keys_url() -> String {
     api_keys::list_url()
 }
@@ -128,6 +138,15 @@ pub(crate) fn site_urls() -> (Links, Links) {
 /// "Settings → Currencies": permission module and list address.
 pub(crate) fn currencies_url() -> (&'static str, String) {
     (currencies::MODULE, currencies::list_url())
+}
+
+/// "Store → Orders": permission module and list address.
+pub(crate) fn discounts_url() -> (&'static str, String) {
+    (orders::MODULE, discounts::list_url())
+}
+
+pub(crate) fn orders_url() -> (&'static str, String) {
+    (orders::MODULE, orders::list_url())
 }
 
 /// "Store → Settings → 1C exchange log": permission module and address.
@@ -183,6 +202,9 @@ pub(crate) async fn route(page: &Page<'_>) -> Result<Response, AdminError> {
         "fileman_medialib_collections.php" => medialib_collections::list(page).await,
         "fileman_medialib_collection_edit.php" => medialib_collections::edit(page).await,
         "rest_keys.php" => api_keys::list(page).await,
+        "webhooks.php" => webhooks::list(page).await,
+        "webhook_edit.php" => webhooks::edit(page).await,
+        "webhook_log.php" => webhooks::log(page).await,
         "rest_key_edit.php" => api_keys::edit(page).await,
         "form_list.php" => forms::list(page).await,
         "security_panel.php" => security::panel(page).await,
@@ -213,6 +235,12 @@ pub(crate) async fn route(page: &Page<'_>) -> Result<Response, AdminError> {
         "culture_admin.php" => langs::cultures(page).await,
         "exchange_1c_log.php" => exchange_log::show(page).await,
         "currencies.php" => currencies::list(page).await,
+        "sale_order.php" => orders::list(page).await,
+        "sale_order_view.php" => orders::view(page).await,
+        "sale_discount.php" => discounts::list(page).await,
+        "sale_discount_edit.php" => discounts::edit(page).await,
+        "sale_discount_coupons.php" => coupons::list(page).await,
+        "sale_discount_coupon_edit.php" => coupons::add_page(page).await,
         "currency_edit.php" => currencies::edit(page).await,
         "currencies_rates.php" => currency_rates::list(page).await,
         "currency_rate_edit.php" => currency_rates::edit(page).await,

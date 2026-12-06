@@ -36,6 +36,9 @@ pub enum MigrateAction {
         /// Address of the previous site: title, h1 and description are compared with it live
         #[arg(long)]
         old: Option<String>,
+        /// The export file of the migration: its prices are compared with the catalog
+        #[arg(long)]
+        export: Option<PathBuf>,
         #[command(flatten)]
         project: ProjectArgs,
         #[arg(long)]
