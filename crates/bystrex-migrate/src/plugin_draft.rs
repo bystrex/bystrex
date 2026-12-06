@@ -86,7 +86,7 @@ pub fn draft(file: &str, src: &str, analysis: &Analysis, allowed: &dyn Fn(&str) 
     let _ = writeln!(out, "// Draft from {file} (bystrex migrate plugin).");
     let _ = writeln!(
         out,
-        "// MIGRATE marks the places a developer or an AI agent moves by hand; the original PHP is"
+        "// MIGRATE marks the places a developer or an AI agent ports by hand; the original PHP is"
     );
     let _ = writeln!(
         out,

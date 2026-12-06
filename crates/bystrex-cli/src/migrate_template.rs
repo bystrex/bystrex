@@ -149,7 +149,7 @@ pub fn run(
             println!("  MIGRATE {file}:{} — {}", note.line, note.text);
         }
         if report.notes.is_empty() {
-            println!("Moved without manual edits.");
+            println!("Migrated without manual edits.");
         }
     }
     Ok(if report.notes.is_empty() {

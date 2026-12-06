@@ -46,7 +46,7 @@ impl Report {
     pub fn markdown(&self, title: &str) -> String {
         let mut out = format!("## {title}\n\n");
         if self.notes.is_empty() {
-            out.push_str("Moved without manual edits.\n");
+            out.push_str("Migrated without manual edits.\n");
         }
         for (file, note) in &self.notes {
             let text = note.text.replace('`', "'");
