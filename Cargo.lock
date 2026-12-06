@@ -336,7 +336,7 @@ checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
 
 [[package]]
 name = "bystrex-1c"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "bystrex-core",
  "encoding_rs",
@@ -352,7 +352,7 @@ dependencies = [
 
 [[package]]
 name = "bystrex-admin"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "argon2",
  "axum",
@@ -384,7 +384,7 @@ dependencies = [
 
 [[package]]
 name = "bystrex-cli"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "anyhow",
  "axum",
@@ -416,7 +416,7 @@ dependencies = [
 
 [[package]]
 name = "bystrex-commerce"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -431,7 +431,7 @@ dependencies = [
 
 [[package]]
 name = "bystrex-core"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "percent-encoding",
  "semver",
@@ -446,7 +446,7 @@ dependencies = [
 
 [[package]]
 name = "bystrex-db"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "bystrex-core",
  "getrandom 0.4.3",
@@ -463,7 +463,7 @@ dependencies = [
 
 [[package]]
 name = "bystrex-js"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "bystrex-core",
  "rquickjs",
@@ -477,7 +477,7 @@ dependencies = [
 
 [[package]]
 name = "bystrex-mcp"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "bystrex-core",
  "bystrex-db",
@@ -491,7 +491,7 @@ dependencies = [
 
 [[package]]
 name = "bystrex-migrate"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "bystrex-core",
  "serde",
@@ -503,7 +503,7 @@ dependencies = [
 
 [[package]]
 name = "bystrex-search"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "bystrex-core",
  "serde",
@@ -516,7 +516,7 @@ dependencies = [
 
 [[package]]
 name = "bystrex-web"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "ammonia",
  "axum",
@@ -2215,9 +2215,9 @@ dependencies = [
 
 [[package]]
 name = "pin-project-lite"
-version = "0.2.18"
+version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "pkg-config"

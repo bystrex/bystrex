@@ -61,7 +61,11 @@ async fn order_is_sent_to_cdek_and_tracked() {
     let site = TestSite::new().await;
     let config = site.root().join("bystrex.toml");
     let text = std::fs::read_to_string(&config).unwrap();
-    let text = text.replacen("catalog = false", "catalog = true\nshop = true", 1);
+    let text = text.replace("shop = false", "").replacen(
+        "catalog = false",
+        "catalog = true\nshop = true",
+        1,
+    );
     std::fs::write(
         &config,
         format!("{text}\n[delivery.cdek]\naccount = \"acc\"\nsecret_env = \"{SECRET_ENV}\"\napi = \"{api}\"\nfrom_postal = \"101000\"\nshipment_point = \"MSK1\"\nto_point = 136\n"),

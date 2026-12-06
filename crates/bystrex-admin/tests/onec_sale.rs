@@ -23,7 +23,11 @@ async fn shop_site() -> TestSite {
     let text = std::fs::read_to_string(&config).unwrap();
     std::fs::write(
         &config,
-        text.replacen("catalog = true", "catalog = true\nshop = true", 1),
+        text.replace("shop = false", "").replacen(
+            "catalog = true",
+            "catalog = true\nshop = true",
+            1,
+        ),
     )
     .unwrap();
     site.state.reload().await.unwrap();

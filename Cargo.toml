@@ -3,7 +3,7 @@ resolver = "2"
 members = ["crates/*"]
 
 [workspace.package]
-version = "0.0.1"
+version = "0.0.2"
 edition = "2021"
 rust-version = "1.94"
 license = "MIT"
@@ -14,16 +14,16 @@ keywords = ["cms", "bitrix", "1c", "sqlite", "website"]
 categories = ["web-programming::http-server", "command-line-utilities"]
 
 [workspace.dependencies]
-bystrex-1c = { path = "crates/bystrex-1c", version = "0.0.1" }
-bystrex-admin = { path = "crates/bystrex-admin", version = "0.0.1" }
-bystrex-commerce = { path = "crates/bystrex-commerce", version = "0.0.1" }
-bystrex-core = { path = "crates/bystrex-core", version = "0.0.1" }
-bystrex-db = { path = "crates/bystrex-db", version = "0.0.1" }
-bystrex-js = { path = "crates/bystrex-js", version = "0.0.1" }
-bystrex-search = { path = "crates/bystrex-search", version = "0.0.1" }
-bystrex-mcp = { path = "crates/bystrex-mcp", version = "0.0.1" }
-bystrex-migrate = { path = "crates/bystrex-migrate", version = "0.0.1" }
-bystrex-web = { path = "crates/bystrex-web", version = "0.0.1" }
+bystrex-1c = { path = "crates/bystrex-1c", version = "0.0.2" }
+bystrex-admin = { path = "crates/bystrex-admin", version = "0.0.2" }
+bystrex-commerce = { path = "crates/bystrex-commerce", version = "0.0.2" }
+bystrex-core = { path = "crates/bystrex-core", version = "0.0.2" }
+bystrex-db = { path = "crates/bystrex-db", version = "0.0.2" }
+bystrex-js = { path = "crates/bystrex-js", version = "0.0.2" }
+bystrex-search = { path = "crates/bystrex-search", version = "0.0.2" }
+bystrex-mcp = { path = "crates/bystrex-mcp", version = "0.0.2" }
+bystrex-migrate = { path = "crates/bystrex-migrate", version = "0.0.2" }
+bystrex-web = { path = "crates/bystrex-web", version = "0.0.2" }
 
 ammonia = "4"
 anyhow = "1"

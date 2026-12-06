@@ -1,4 +1,4 @@
-Content sites, import, legacy URLs and redirects, search and faceted filter, plugins, MCP server, admin panel with permissions, template conversion and 1C exchange. No online store yet.
+Content sites, import, legacy URLs and redirects, search and faceted filter, plugins, MCP server, admin panel with permissions, template conversion and 1C exchange. An online store: cart, checkout, orders, discounts, YooKassa payments with 54-FZ receipts, CDEK delivery and order export to 1C.
 
 ## Installation
 

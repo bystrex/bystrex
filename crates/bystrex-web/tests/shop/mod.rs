@@ -23,7 +23,11 @@ pub async fn shop() -> (TestSite, AppState, i64, i64) {
     let toml = std::fs::read_to_string(site.root().join("bystrex.toml")).unwrap();
     site.write(
         "bystrex.toml",
-        &toml.replacen("catalog = false", "catalog = true\nshop = true", 1),
+        &toml.replace("shop = false", "").replacen(
+            "catalog = false",
+            "catalog = true\nshop = true",
+            1,
+        ),
     );
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/catalog.json");
     let opts = Options {

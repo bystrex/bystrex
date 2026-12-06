@@ -48,7 +48,11 @@ async fn basket_order_payment_and_1c_export() {
     let site = onec::site().await;
     let config = site.root().join("bystrex.toml");
     let text = std::fs::read_to_string(&config).unwrap();
-    let text = text.replacen("catalog = true", "catalog = true\nshop = true", 1);
+    let text = text.replace("shop = false", "").replacen(
+        "catalog = true",
+        "catalog = true\nshop = true",
+        1,
+    );
     std::fs::write(
         &config,
         format!("{text}\n[payment]\nprovider = \"yookassa\"\nshop_id = \"100500\"\nsecret_env = \"{SECRET_ENV}\"\napi = \"{api}\"\n"),
