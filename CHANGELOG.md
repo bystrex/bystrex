@@ -2,6 +2,20 @@
 
 The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/). Before 1.0, breaking changes may come in any minor version; they are listed under "Changed".
 
+## [Unreleased]
+
+### Added
+
+- The shop module: cart, checkout and orders with prices fixed at ordering, discounts, coupons and price rounding; YooKassa payments with 54-FZ receipts, confirmed by asking the provider; CDEK delivery with quotes and pickup points at checkout, parcels from the orders list and status tracking; signed outgoing webhooks; order export to 1C (`type=sale`, CommerceML 2.08); a YML feed and Product JSON-LD; admin pages for orders, discounts, coupons and webhooks.
+- Built-in HTTPS with ACME certificates, renewed in the background.
+- A page cache for visitors who are not signed in, dropped as soon as data or site files change.
+- Agent skills matching the installed version, written into every site.
+
+### Changed
+
+- Uncached pages are served without database round trips: read results are kept in memory while the data is unchanged. The demo home page went from about 550 to about 8,000 requests per second.
+- Migrated projects pass `bystrex check`.
+
 ## [0.0.1] - 2026-12-01
 
 First release.

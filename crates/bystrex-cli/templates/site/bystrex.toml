@@ -23,6 +23,7 @@ url = "/search/"       # site search page (template search.html in the site temp
 
 [modules]
 catalog = false        # the "Catalog" module: currencies, prices, warehouses, stock
+shop = false           # the "Shop" module: cart, checkout, orders, payment; requires catalog
 exchange_1c = false    # 1C exchange: /bitrix/admin/1c_exchange.php; requires catalog
 
 [mail]
