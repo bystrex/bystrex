@@ -15,7 +15,8 @@ pub(crate) const END: &str = "<!-- /bystrex:auto -->";
 
 const NEW_FILE: &str = "# AGENTS.md — for an AI agent working on this site\n\n\
 The site runs on Bystrex, compatible with 1C-Bitrix. Check with `bystrex check`, \
-the dev server is `bystrex dev`.\n";
+the dev server is `bystrex dev`. Read the matching skill in \
+`.agents/skills/` first: it describes the installed version.\n";
 
 /// The generated block together with its markers.
 pub(crate) fn block(project: &Project) -> String {

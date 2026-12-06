@@ -1,5 +1,5 @@
 //! Generated hints for the developer and AI agent: `local/php_interface/bystrex.d.ts`
-//! and a block in `AGENTS.md`. A file is written only if its text changed; otherwise
+//! a block in `AGENTS.md` and the agent skills in `.agents/skills/`. A file is written only if its text changed; otherwise
 //! the dev server would reread the project in a loop.
 
 use std::path::{Path, PathBuf};
@@ -9,6 +9,9 @@ use crate::Project;
 mod agents;
 mod dts;
 mod dts_compat;
+mod skills;
+
+pub use skills::DIR as SKILLS_DIR;
 
 pub use dts::render as dts;
 
@@ -21,7 +24,7 @@ pub fn agents_block(project: &Project) -> String {
     agents::block(project)
 }
 
-/// Updates both files; returns those that actually changed.
+/// Updates the generated files; returns those that actually changed.
 pub fn write(project: &Project) -> std::io::Result<Vec<PathBuf>> {
     let root = &project.root;
     let mut changed = Vec::new();
@@ -35,6 +38,7 @@ pub fn write(project: &Project) -> std::io::Result<Vec<PathBuf>> {
     if write_if_changed(&dts_path, &dts::render(project))? {
         changed.push(dts_path);
     }
+    changed.extend(skills::write(root)?);
     Ok(changed)
 }
 

@@ -25,6 +25,14 @@ The site runs on Bystrex: a content management system in Rust, compatible with 1
 
 Templates are MiniJinja (Jinja2 syntax). Page variables: `site`, `seo`, `breadcrumbs`; an infoblock has `iblock`, `elements`, `sections`, `section`, `pagination`, `filter`; an element has `element`, `section`.
 
+## Skills
+
+Read the matching skill in `.agents/skills/` before the work; they are written by the installed `bystrex` and describe exactly this version. Do not guess APIs from PHP Bitrix or other CMSs.
+
+- `writing-bystrex-sites` — templates, components, pages, schemas, forms.
+- `site-code-and-events` — `local/php_interface/*.js`, events, `CIBlockElement`.
+- `migrating-from-bitrix` — `migrate template`, `migrate plugin`, `migrate verify`, `migrate sync`.
+
 ## How to check your work
 
 ```bash
