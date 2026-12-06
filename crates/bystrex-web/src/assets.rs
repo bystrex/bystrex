@@ -11,7 +11,6 @@
 
 use std::cell::RefCell;
 use std::path::Path;
-use std::time::UNIX_EPOCH;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum Asset {
@@ -155,14 +154,7 @@ pub(crate) fn with_views<T>(f: impl FnOnce(&mut crate::views::Views) -> T) -> Op
 
 /// `?<time><size>` and the file name: the `.min` version if it is non-empty and newer.
 fn versioned(dir: &Path, name: &str, min: &str) -> Option<(String, String)> {
-    let stamp = |file: &str| -> Option<(u64, u64)> {
-        let meta = std::fs::symlink_metadata(dir.join(file)).ok()?;
-        if !meta.is_file() {
-            return None;
-        }
-        let time = meta.modified().ok()?.duration_since(UNIX_EPOCH).ok()?;
-        Some((time.as_secs(), meta.len()))
-    };
+    let stamp = |file: &str| crate::file_stamps::stamp(&dir.join(file), false);
     let base = stamp(name)?;
     let (file, (time, size)) = match stamp(min) {
         Some(m) if m.1 > 0 && m.0 >= base.0 => (min, m),

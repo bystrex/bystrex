@@ -37,6 +37,10 @@ const VOLATILE: &[&str] = &[
     "security_stop_list",
 ];
 
+/// A read started within this time after a data change may not see it: the
+/// change may still be committing. Its result is not kept.
+pub const GRACE_MS: u64 = 1000;
+
 /// The data version shared by all clones of a [`crate::Db`].
 #[derive(Debug, Default)]
 pub struct Changes {
@@ -60,6 +64,13 @@ impl Changes {
     /// When the version last grew, in milliseconds since the Unix epoch.
     pub fn changed_at_ms(&self) -> u64 {
         self.at_ms.load(Ordering::Acquire)
+    }
+
+    /// The current version if the last change is older than [`GRACE_MS`]:
+    /// a read started now sees every change counted in it.
+    pub fn settled_epoch(&self) -> Option<u64> {
+        let epoch = self.epoch();
+        (now_ms() >= self.changed_at_ms().saturating_add(GRACE_MS)).then_some(epoch)
     }
 
     /// Counts a change made outside the database, for example a restore.

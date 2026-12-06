@@ -2,6 +2,7 @@
 
 mod api;
 pub mod assets;
+mod blocking;
 pub mod blocks;
 mod cdek_tracking;
 mod chain;
@@ -13,11 +14,13 @@ mod compat_menu;
 mod component_block;
 mod component_effects;
 mod currency_api;
+mod db_source;
 pub mod edit_area;
 mod element_api;
 pub mod error;
 mod error_page;
 mod facet_names;
+mod file_stamps;
 mod forms;
 pub mod hardening;
 pub mod https;

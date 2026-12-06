@@ -37,6 +37,13 @@ fn watched(options: SqlitePoolOptions, changes: &Arc<Changes>) -> SqlitePoolOpti
 /// Overall SQLite memory limit per process, in bytes (64 MB).
 const SQLITE_HEAP_LIMIT: &str = "67108864";
 
+/// Pool options shared by every pool. A local SQLite connection does not
+/// drop, so the default check before each use (a round trip to the
+/// connection thread, the cost of a whole query) is skipped.
+fn pool_options() -> SqlitePoolOptions {
+    SqlitePoolOptions::new().test_before_acquire(false)
+}
+
 fn base_options() -> SqliteConnectOptions {
     SqliteConnectOptions::new()
         .foreign_keys(true)
@@ -77,11 +84,11 @@ impl Db {
             .journal_mode(SqliteJournalMode::Wal)
             .synchronous(SqliteSynchronous::Normal);
         let changes = Arc::new(Changes::default());
-        let write = watched(SqlitePoolOptions::new(), &changes)
+        let write = watched(pool_options(), &changes)
             .max_connections(1)
             .connect_with(options.clone().create_if_missing(true))
             .await?;
-        let read = SqlitePoolOptions::new()
+        let read = pool_options()
             .max_connections(READ_CONNECTIONS)
             .connect_with(options.read_only(true))
             .await?;
@@ -97,7 +104,7 @@ impl Db {
 
     /// Opens an existing database read-only, without migrations, for `bystrex check`.
     pub async fn open_read_only(path: &Path) -> Result<Self, DbError> {
-        let pool = SqlitePoolOptions::new()
+        let pool = pool_options()
             .max_connections(2)
             .connect_with(base_options().filename(path).read_only(true))
             .await?;
@@ -113,7 +120,7 @@ impl Db {
     /// so reading and writing go through one pool.
     pub async fn memory() -> Result<Self, DbError> {
         let changes = Arc::new(Changes::default());
-        let pool = watched(SqlitePoolOptions::new(), &changes)
+        let pool = watched(pool_options(), &changes)
             .max_connections(1)
             .min_connections(1)
             .idle_timeout(None)
@@ -134,6 +141,10 @@ impl Db {
 
     pub fn read(&self) -> &SqlitePool {
         &self.read
+    }
+
+    pub(crate) fn changes_arc(&self) -> Arc<Changes> {
+        self.changes.clone()
     }
 
     /// Data version for caches: grows on every write that may change a page.

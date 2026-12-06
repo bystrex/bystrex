@@ -18,6 +18,7 @@ pub mod iblocks;
 pub mod import;
 pub mod mail;
 pub mod media;
+pub mod memo;
 mod migrations;
 pub mod paths;
 pub mod pool;

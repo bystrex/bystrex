@@ -250,6 +250,16 @@ pub fn build_env(
             }
         }
     }
+    // Pages from `pages/` are compiled once, not on every request.
+    for page in project
+        .pages
+        .iter()
+        .filter(|p| p.format == PageFormat::Html)
+    {
+        let name = format!("{PAGE_PREFIX}{}", page.file);
+        // A page that does not compile reports its error when requested.
+        let _ = env.add_template_owned(name, page.body.clone());
+    }
     env.add_function("block", block_function(project, source));
     crate::migrate_fns::register(&mut env, vec![dir.clone(), shared.clone()]);
     crate::migrate_text::register(&mut env);
@@ -312,7 +322,7 @@ fn render_body(
     match body {
         Body::Template(name) => env
             .get_template(name)
-            .and_then(|t| t.render(Serde(ctx)))
+            .and_then(|t| t.render(Value::from(Serde(ctx))))
             .map_err(|e| RenderError::from_jinja(&e, 0, template)),
         Body::Page(index) => match project.pages.get(*index) {
             Some(page) => render_page(env, page, ctx, template),
@@ -353,22 +363,28 @@ fn render_page(
     ctx: &Json,
     template: &str,
 ) -> Result<String, RenderError> {
+    // The context is converted for the templates once: the body and the layout share it.
+    let value = Value::from(Serde(ctx));
     let content = match page.format {
         PageFormat::Markdown => markdown(&page.body),
         PageFormat::Html => {
             let name = format!("{PAGE_PREFIX}{}", page.file);
-            env.template_from_named_str(&name, &page.body)
-                .and_then(|t| t.render(Serde(ctx)))
+            // Compiled with the environment; compiled here only to report its error.
+            env.get_template(&name)
+                .or_else(|_| env.template_from_named_str(&name, &page.body))
+                .and_then(|t| t.render(&value))
                 .map_err(|e| RenderError::from_jinja(&e, page.body_line_offset, template))?
         }
     };
     let content = Value::from_safe_string(content);
     // The title and meta tags set by body components.
     let meta = crate::assets::with_meta(|m| m.clone()).unwrap_or_default();
-    let patched = crate::component_effects::seo(ctx, &meta);
-    let ctx = patched.as_ref().unwrap_or(ctx);
+    let value = match crate::component_effects::seo(ctx, &meta) {
+        Some(patched) => Value::from(Serde(&patched)),
+        None => value,
+    };
     env.get_template(page.layout())
-        .and_then(|t| t.render(minijinja::context! { content, ..Value::from(Serde(ctx)) }))
+        .and_then(|t| t.render(minijinja::context! { content, ..value }))
         .map_err(|e| RenderError::from_jinja(&e, 0, template))
 }
 

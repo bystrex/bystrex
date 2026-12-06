@@ -450,6 +450,7 @@ version = "0.0.1"
 dependencies = [
  "bystrex-core",
  "getrandom 0.4.3",
+ "moka",
  "serde",
  "serde_json",
  "sha2",

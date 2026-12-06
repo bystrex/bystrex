@@ -5,6 +5,7 @@ use bystrex_core::schema::{IblockHeader, IblockSchema};
 use bystrex_core::seo::{SeoData, SeoEntity, SeoTemplate};
 use bystrex_core::sites::SiteConfig;
 use bystrex_db::elements::ElementRow;
+use bystrex_db::memo::{json_weight, Memo};
 use bystrex_db::sections::{self, SectionRow};
 use bystrex_db::{Db, DbError};
 use serde_json::{json, Map, Value as Json};
@@ -29,6 +30,7 @@ pub struct RequestInfo {
     pub post: Option<String>,
 }
 
+#[derive(Debug, Clone)]
 pub struct View {
     pub body: Body,
     pub ctx: Json,
@@ -184,6 +186,48 @@ pub fn not_found(site: &Site, req: &RequestInfo) -> View {
         ctx: Json::Object(ctx),
         status: StatusCode::NOT_FOUND,
         push_url: None,
+    }
+}
+
+/// Page views of a site version by site, list page, address and query
+/// (decoded whole and by parameter: two different queries may decode to the
+/// same text, and the page number is read from the raw query), see
+/// [`bystrex_db::memo`]. Only `GET` views are kept: they depend on nothing
+/// else.
+pub type Views = Memo<ViewKey, View>;
+type ViewKey = (usize, u64, String, Option<String>, Vec<(String, String)>);
+/// Memory for kept views, bytes.
+pub const VIEWS: u64 = 64 << 20;
+/// A request with a longer address is not memoized: no link leads to it.
+const VIEW_KEY: usize = 2048;
+
+/// [`build`], or the view kept for the same address.
+pub async fn build_cached(
+    site: &Site,
+    db: &Db,
+    target: Target,
+    req: &RequestInfo,
+) -> Result<View, DbError> {
+    let size = req.path.len()
+        + req.query.as_ref().map_or(0, String::len)
+        + req
+            .params
+            .iter()
+            .map(|(k, v)| k.len() + v.len())
+            .sum::<usize>();
+    match (&site.views, &req.post) {
+        (Some(views), None) if size <= VIEW_KEY => {
+            let key = (
+                req.site,
+                req.page,
+                req.path.clone(),
+                req.query.clone(),
+                req.params.clone(),
+            );
+            let weigh = |view: &View| json_weight(&view.ctx) + size;
+            views.get_or(key, weigh, build(site, db, target, req)).await
+        }
+        _ => build(site, db, target, req).await,
     }
 }
 

@@ -33,6 +33,10 @@ pub struct Site {
     pub search: Option<Arc<SearchIndex>>,
     /// Tailwind CSS per template: `<template>/tailwind.css`.
     pub styles: crate::tailwind::Styles,
+    /// Resolved request addresses; `None` resolves every request anew.
+    pub routes: Option<crate::resolve::Routes>,
+    /// Built page views; `None` builds every view anew.
+    pub views: Option<crate::view::Views>,
 }
 
 impl Site {
@@ -85,6 +89,8 @@ impl Site {
             page_folders,
             search: None,
             styles,
+            routes: None,
+            views: None,
         }
     }
 }

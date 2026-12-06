@@ -6,6 +6,7 @@ use std::collections::BTreeMap;
 use bystrex_core::filter::{split_path, value_keys, FilterSpec, LegacyFilter};
 use bystrex_core::schema::{FilterUrls, IblockSchema};
 use bystrex_db::elements::{self, ElementRow};
+use bystrex_db::memo::Memo;
 use bystrex_db::paths::{self, KIND_ELEMENT, KIND_SECTION};
 use bystrex_db::sections::{self, SectionRow};
 use bystrex_db::{Db, DbError};
@@ -13,7 +14,7 @@ use bystrex_search::ListQuery;
 
 use crate::site::{list_url, Site};
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum Target {
     Redirect {
         to: String,
@@ -32,7 +33,7 @@ pub enum Target {
     NotFound,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct FilterTarget {
     /// The infoblock index in `project.iblocks`.
     pub index: usize,
@@ -46,6 +47,13 @@ pub struct FilterTarget {
     pub from_query: bool,
 }
 
+/// Resolved addresses of a site version, see [`bystrex_db::memo`].
+pub type Routes = Memo<(String, Option<String>), Target>;
+/// Memory for kept addresses, bytes.
+pub const ROUTES: u64 = 8 << 20;
+/// A longer address is resolved every time: it is not one a link leads to.
+const ROUTE_KEY: usize = 512;
+
 /// `path` is the decoded request path, `query` the query string without `?`.
 pub async fn resolve(
     site: &Site,
@@ -53,6 +61,20 @@ pub async fn resolve(
     path: &str,
     query: Option<&str>,
 ) -> Result<Target, DbError> {
+    let len = path.len() + query.map_or(0, str::len);
+    match &site.routes {
+        Some(routes) if len <= ROUTE_KEY => {
+            let key = (path.to_owned(), query.map(str::to_owned));
+            let weigh = |_: &Target| len + 1024;
+            routes
+                .get_or(key, weigh, lookup(site, db, path, query))
+                .await
+        }
+        _ => lookup(site, db, path, query).await,
+    }
+}
+
+async fn lookup(site: &Site, db: &Db, path: &str, query: Option<&str>) -> Result<Target, DbError> {
     let query = query.filter(|q| !q.is_empty());
     let with_query = query.map(|q| format!("{path}?{q}"));
 

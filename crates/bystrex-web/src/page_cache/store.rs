@@ -9,11 +9,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use axum::body::Bytes;
 use axum::http::{HeaderMap, StatusCode};
 use bystrex_core::cache::CacheConfig;
-use bystrex_db::changes::Changes;
-
-/// A page rendered within this time after a data change is not stored: the
-/// change may still be committing, and the page may show the data before it.
-pub(crate) const GRACE_MS: u64 = 1000;
+use bystrex_db::changes::{Changes, GRACE_MS};
 
 /// What a request may see: the data version and the site files version.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

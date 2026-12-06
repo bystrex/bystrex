@@ -63,6 +63,7 @@ pub struct PageRequest<'a> {
 }
 
 /// Component template data: `arResult` and `arParams`.
+#[derive(Debug, Clone)]
 pub struct ComponentData {
     pub result: Value,
     pub params: Map<String, Value>,

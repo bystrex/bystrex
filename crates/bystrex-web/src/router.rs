@@ -273,7 +273,7 @@ async fn site_handler(
     let view = match target {
         Target::Redirect { to, code } => return redirect(&to, code),
         Target::NotFound => view::not_found(&site, &request),
-        target => match view::build(&site, state.db(), target, &request).await {
+        target => match view::build_cached(&site, state.db(), target, &request).await {
             Ok(view) => view,
             Err(error) => return db_error(error),
         },
@@ -324,7 +324,7 @@ async fn site_handler(
         .site_at(request.site)
         .template_for(&request.path, &request.params)
         .to_owned();
-    let rendered = tokio::task::spawn_blocking(move || {
+    let rendered = crate::blocking::run(move || {
         let env = site.env_of(&template);
         let dir = bystrex_core::layout::template_dir(&template);
         let block = fragment
@@ -386,7 +386,7 @@ async fn site_handler(
 /// The site's 404 page instead of an already rendered one (a detail page's `SHOW_404="Y"`).
 async fn not_found_page(site: Arc<Site>, template: String, request: &RequestInfo) -> Response {
     let view = view::not_found(&site, request);
-    let rendered = tokio::task::spawn_blocking(move || {
+    let rendered = crate::blocking::run(move || {
         let env = site.env_of(&template);
         let dir = layout::template_dir(&template);
         render_page_with_effects(env, &site.project, &dir, &view.body, &view.ctx)

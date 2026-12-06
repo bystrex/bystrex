@@ -56,6 +56,7 @@ pub(crate) async fn load_site(
         handle: tokio::runtime::Handle::current(),
         scripts: scripts.clone(),
         search: search.clone(),
+        kept: crate::db_source::Kept::new(db),
     });
     let mut site = Site::build(project, diagnostics, source, false);
     for row in iblocks::list(db).await? {
@@ -69,5 +70,7 @@ pub(crate) async fn load_site(
         }
     }
     site.search = search;
+    site.routes = Some(crate::resolve::Routes::new(db, crate::resolve::ROUTES));
+    site.views = Some(crate::view::Views::new(db, crate::view::VIEWS));
     Ok(site)
 }

@@ -15,7 +15,7 @@ use crate::own_component::Registry;
 pub(crate) fn folder(root: &Path, candidates: &[String]) -> Option<String> {
     candidates
         .iter()
-        .find(|c| root.join(c).join("template.html").is_file())
+        .find(|c| crate::file_stamps::stamp(&root.join(c).join("template.html"), true).is_some())
         .cloned()
 }
 

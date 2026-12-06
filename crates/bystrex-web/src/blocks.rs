@@ -8,7 +8,6 @@ use std::sync::Arc;
 use bystrex_core::core_blocks;
 use bystrex_core::menu::MenuItem;
 use bystrex_core::Project;
-use bystrex_db::{elements, iblocks, sections, Db};
 use minijinja::value::{Kwargs, Serde};
 use minijinja::{Error, ErrorKind, State, Value};
 use serde_json::{json, Map, Value as Json};
@@ -16,7 +15,6 @@ use serde_json::{json, Map, Value as Json};
 use crate::compat::{ComponentData, PageRequest};
 use crate::compat_blocks;
 use crate::edit_area;
-use crate::view::{element_json, section_json};
 
 /// Where blocks get data: from the database (server) or from a sample (`bystrex check`).
 pub trait DataSource: Send + Sync + 'static {
@@ -71,92 +69,7 @@ pub trait DataSource: Send + Sync + 'static {
     }
 }
 
-/// Data from the database. Templates render in a blocking thread (`spawn_blocking`),
-/// so queries run through `Handle::block_on`.
-pub struct DbSource {
-    pub db: Db,
-    pub handle: tokio::runtime::Handle,
-    pub(crate) scripts: crate::own_component::Scripts,
-    /// The site search index for `bx:search.page`.
-    pub search: Option<Arc<bystrex_search::SearchIndex>>,
-}
-
-impl DataSource for DbSource {
-    fn own_component(&self, name: &str, params: &Json) -> Option<Result<Json, String>> {
-        crate::own_component::call(&self.scripts.components, &self.handle, name, params)
-    }
-
-    fn modify(&self, folder: &str, result: Json, params: &Json) -> Result<Option<Json>, String> {
-        let modifiers = &self.scripts.modifiers;
-        crate::result_modifier::call(modifiers, &self.handle, folder, result, params).map(Some)
-    }
-
-    fn elements(&self, iblock: &str, limit: u32) -> Result<Vec<Json>, String> {
-        self.handle.block_on(async {
-            let Some(row) = iblocks::by_code(&self.db, iblock).await.map_err(text)? else {
-                return Ok(Vec::new());
-            };
-            let rows = elements::list(&self.db, row.id, None, limit, 0)
-                .await
-                .map_err(text)?;
-            Ok(rows.iter().map(element_json).collect())
-        })
-    }
-
-    fn iblock_id(&self, iblock: &str) -> Option<i64> {
-        self.handle
-            .block_on(iblocks::by_code(&self.db, iblock))
-            .ok()
-            .flatten()
-            .map(|row| row.id)
-    }
-
-    fn component(
-        &self,
-        project: &Project,
-        name: &str,
-        given: &Map<String, Json>,
-        request: &PageRequest<'_>,
-    ) -> Result<Option<ComponentData>, String> {
-        self.handle
-            .block_on(crate::compat::component(
-                &self.db,
-                project,
-                self.search.as_deref(),
-                name,
-                given,
-                request,
-            ))
-            .map_err(text)
-    }
-
-    fn sections(&self, iblock: &str) -> Result<Vec<Json>, String> {
-        self.handle.block_on(async {
-            let Some(row) = iblocks::by_code(&self.db, iblock).await.map_err(text)? else {
-                return Ok(Vec::new());
-            };
-            let rows = sections::children(&self.db, row.id, None)
-                .await
-                .map_err(text)?;
-            Ok(rows.iter().map(section_json).collect())
-        })
-    }
-
-    fn menu_sections(&self, iblock: &str, depth: usize) -> Result<Vec<MenuItem>, String> {
-        self.handle.block_on(async {
-            let Some(row) = iblocks::by_code(&self.db, iblock).await.map_err(text)? else {
-                return Ok(Vec::new());
-            };
-            let tree = sections::tree(&self.db, row.id).await.map_err(text)?;
-            Ok(crate::menu_sections::items(&tree, depth))
-        })
-    }
-}
-
-fn text(e: impl std::fmt::Display) -> String {
-    e.to_string()
-}
-
+pub(crate) use crate::db_source::DbSource;
 pub use bystrex_core::core_blocks::BLOCKS;
 
 pub(crate) fn invalid(message: String) -> Error {

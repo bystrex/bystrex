@@ -359,6 +359,7 @@ impl AppState {
             let mut slot = self.0.site.write().unwrap_or_else(|e| e.into_inner());
             *slot = (fresh.clone(), mark);
         }
+        crate::file_stamps::clear();
         self.0.page_cache.site_reloaded();
         self.0.bus.set_modules(fresh.project.config.modules.clone());
         self.reload_plugins().await;
